@@ -22,6 +22,10 @@
       "inLanguage": "ru-RU",
       "isPartOf": { "@id": "{{ config.base_url }}#website" },
       "about": { "@id": "{{ config.base_url }}#business" },
+      "hasPart": [
+        { "@id": "{{ config.base_url }}#lead" },
+        { "@id": "{{ config.base_url }}#tutoring" }
+      ],
       "mainEntity": [{% for f in config.extra.faq %}{% if not loop.first %},{% endif %}
         {
           "@type": "Question",
@@ -73,10 +77,16 @@
     },
     {
       "@type": "Service",
-      "@id": "{{ config.base_url }}#service-it",
+      "@id": "{{ config.base_url }}#lead",
       "name": "Бэкенд, серверы и решение проблем",
       "serviceType": "Разработка и поддержка бэкенда, PostgreSQL, серверов и деплоя",
+      "url": "{{ config.base_url }}#lead",
       "provider": { "@id": "{{ config.base_url }}#business" },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ],
       "offers": [{% set_global itn = 0 %}{% for p in config.extra.prices %}{% if p.group == "it" %}{% set_global itn = itn + 1 %}{% if itn > 1 %},{% endif %}
         {
           "@type": "Offer",
@@ -92,11 +102,17 @@
       ]
     },
     {
-      "@type": "Service",
-      "@id": "{{ config.base_url }}#service-tutoring",
+      "@type": "EducationalService",
+      "@id": "{{ config.base_url }}#tutoring",
       "name": "Репетиторство и IT-наставничество",
       "serviceType": "Подготовка к ЕГЭ и ОГЭ, выбор IT-направления, помощь студентам 1–2 курса",
+      "url": "{{ config.base_url }}#tutoring",
       "provider": { "@id": "{{ config.base_url }}#business" },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ],
       "audience": [
         { "@type": "Audience", "audienceType": "Школьники 9–11 классов" },
         { "@type": "Audience", "audienceType": "Студенты 1–2 курса IT-специальностей" }
@@ -161,36 +177,42 @@
     <h2 id="services-title">Услуги</h2>
     {% if config.extra.services_intro %}<p class="section__lead">{{ config.extra.services_intro }}</p>{% endif %}
 
-    {% if config.extra.it_services %}
-    <h3 class="services__group">Как инженер-программист</h3>
-    <div class="grid grid--3 services__grid">
-      {% for s in config.extra.it_services %}
-      <article class="card service">
-        <h4>{{ s.title }}</h4>
-        <p class="card__audience">{{ s.audience }}</p>
-        <ul class="card__list">
-          {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
-        </ul>
-        <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
-      </article>
-      {% endfor %}
-    </div>
-    {% endif %}
+    <section id="lead" class="services__section" aria-labelledby="lead-title">
+      <h3 id="lead-title" class="services__group">Как инженер-программист</h3>
+      {% if config.extra.it_services %}
+      <div class="grid grid--3 services__grid">
+        {% for s in config.extra.it_services %}
+        <article class="card service">
+          <h4>{{ s.title }}</h4>
+          <p class="card__audience">{{ s.audience }}</p>
+          <ul class="card__list">
+            {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+          <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="services__cta"><a class="btn btn--accent" href="/lead-it/">Заявка на IT-услуги</a></p>
+      {% endif %}
+    </section>
 
-    <h3 class="services__group">Как репетитор и наставник</h3>
-    {% if config.extra.tutoring_intro %}<p class="section__lead services__lead">{{ config.extra.tutoring_intro }}</p>{% endif %}
-    <div class="grid grid--3 services__grid">
-      {% for s in config.extra.services %}
-      <article class="card service">
-        <h4>{{ s.title }}</h4>
-        <p class="card__audience">{{ s.audience }}</p>
-        <ul class="card__list">
-          {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
-        </ul>
-        <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
-      </article>
-      {% endfor %}
-    </div>
+    <section id="tutoring" class="services__section" aria-labelledby="tutoring-title">
+      <h3 id="tutoring-title" class="services__group">Как репетитор и наставник</h3>
+      {% if config.extra.tutoring_intro %}<p class="section__lead services__lead">{{ config.extra.tutoring_intro }}</p>{% endif %}
+      <div class="grid grid--3 services__grid">
+        {% for s in config.extra.services %}
+        <article class="card service">
+          <h4>{{ s.title }}</h4>
+          <p class="card__audience">{{ s.audience }}</p>
+          <ul class="card__list">
+            {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+          <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="services__cta"><a class="btn btn--outline" href="/lead-tutoring/">Записаться на диагностику</a></p>
+    </section>
   </div>
 </section>
 

@@ -124,7 +124,7 @@ def check_jsonld(ld, page_checker):
     types = [node.get("@type") for node in graph]
     expected = [
         "WebSite", ["WebPage", "FAQPage"], "Person",
-        "ProfessionalService", "Service", "Service",
+        "ProfessionalService", "Service", "EducationalService",
     ]
     if types != expected:
         problems.append(f"JSON-LD types = {types}")
@@ -151,6 +151,9 @@ def check_jsonld(ld, page_checker):
             answer = question.get("acceptedAnswer", {})
             if not question.get("name") or not answer.get("text"):
                 problems.append(f"incomplete FAQ entry: {question.get('name')!r}")
+        parts = {part.get("@id") for part in page.get("hasPart", [])}
+        if not {base + "#lead", base + "#tutoring"} <= parts:
+            problems.append(f"WebPage hasPart = {parts}")
 
     if person:
         same_as = person.get("sameAs", [])
@@ -173,7 +176,7 @@ def check_jsonld(ld, page_checker):
         if address.get("addressLocality") != "Тула" or address.get("addressCountry") != "RU":
             problems.append(f"business address = {address}")
 
-    for suffix, offer_count in (("#service-it", 4), ("#service-tutoring", 2)):
+    for suffix, offer_count in (("#lead", 4), ("#tutoring", 2)):
         service = by_id.get(base + suffix)
         if not service:
             problems.append(f"missing service {suffix}")
@@ -246,6 +249,7 @@ def main():
         "https://github.com/inpdev134",
         "form-action 'self'",
         'href="/lead-it/"', 'href="/lead-tutoring/"',
+        'id="lead"', 'id="tutoring"',
     ):
         if marker not in html:
             failures.append(f"missing marker: {marker}")

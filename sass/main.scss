@@ -238,6 +238,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .services__group:first-of-type { margin-top: 32px; }
 .services__lead { margin: 0 0 24px; }
 .services__grid { margin-top: 0; }
+.services__section { margin-top: 24px; }
+.services__cta { margin: 24px 0 0; }
 
 .card {
   display: flex;

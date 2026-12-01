@@ -3,6 +3,77 @@
 {% block title %}{{ page.title }} — inpdev{% endblock title %}
 {% block description %}{{ page.description }}{% endblock description %}
 {% block canonical %}{{ page.permalink }}{% endblock canonical %}
+{% block og_title %}{{ page.title }} — inpdev{% endblock og_title %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
+{% block og_url %}{{ page.permalink }}{% endblock og_url %}
+{% block twitter_title %}{{ page.title }} — inpdev{% endblock twitter_title %}
+{% block twitter_description %}{{ page.description }}{% endblock twitter_description %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.permalink }}#webpage",
+      "url": "{{ page.permalink }}",
+      "name": {{ (page.title ~ " — inpdev") | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "inLanguage": "ru-RU",
+      "about": { "@id": "{{ page.permalink }}#service" },
+      "breadcrumb": { "@id": "{{ page.permalink }}#breadcrumb" }
+    },
+    {
+      "@type": "{% if page.extra.lead_type == "tutoring" %}EducationalService{% else %}Service{% endif %}",
+      "@id": "{{ page.permalink }}#service",
+      "name": {{ page.title | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "serviceType": {{ page.extra.service_type | json_encode | safe }},
+      "url": "{{ page.permalink }}",
+      "provider": { "@id": "{{ config.base_url }}#business" },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ]{% if page.extra.lead_type == "tutoring" %},
+      "audience": [
+        { "@type": "Audience", "audienceType": "Школьники 9–11 классов" },
+        { "@type": "Audience", "audienceType": "Студенты 1–2 курса IT-специальностей" },
+        { "@type": "Audience", "audienceType": "Родители" }
+      ]{% endif %},
+      "offers": [{% set_global n = 0 %}{% for p in config.extra.prices %}{% if p.group == page.extra.price_group %}{% set_global n = n + 1 %}{% if n > 1 %},{% endif %}
+        {
+          "@type": "Offer",
+          "name": {{ p.name | json_encode | safe }},
+          "availability": "https://schema.org/InStock",
+          {% if p.from %}"priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "RUB",
+            "minPrice": {{ p.value }}
+          }{% else %}"price": {{ p.value }},
+          "priceCurrency": "RUB"{% endif %}
+        }{% endif %}{% endfor %}
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ config.base_url }}#business",
+      "name": "inpdev — бэкенд, серверы и IT-наставничество",
+      "url": "{{ config.base_url }}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page.permalink }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "{{ config.base_url }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | json_encode | safe }}, "item": "{{ page.permalink }}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock head_extra %}
 
 {% block content %}
 <section class="section" aria-labelledby="lead-title">
