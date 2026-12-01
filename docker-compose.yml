@@ -1,0 +1,99 @@
+name: inpdev
+
+services:
+  site:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.nginx
+    image: inpdev-site:local
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8100:8100"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/http.d/default.conf:ro
+      - ./deploy/headers.conf:/etc/nginx/snippets/headers.conf:ro
+      - ./deploy/lead-location.conf:/etc/nginx/snippets/lead-location.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+      - certbot-www:/var/www/certbot:ro
+    depends_on:
+      - php
+
+  php:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.php
+    image: inpdev-php:local
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-https://inpdev.ru}
+      APP_ALLOWED_HOSTS: ${APP_ALLOWED_HOSTS:-inpdev.ru,localhost,127.0.0.1,192.168.0.105}
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-secret-change-me}
+      MYSQL_DATABASE: inpdev
+      MYSQL_USER: inpdev
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-demo-secret-change-me}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  builder:
+    profiles: ["build"]
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.build
+    image: inpdev-builder:local
+    user: "${BUILD_UID:-1000}:${BUILD_GID:-1000}"
+    volumes:
+      - .:/site
+
+  verify:
+    profiles: ["verify"]
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.verify
+    environment:
+      SITE_URL: "https://site/"
+    volumes:
+      - ./public:/public:ro
+    depends_on:
+      - site
+
+  certbot:
+    image: certbot/certbot:v5.10.0
+    volumes:
+      - ./deploy/letsencrypt:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+
+  renewer:
+    profiles: ["deploy"]
+    image: certbot/certbot:v5.10.0
+    restart: unless-stopped
+    volumes:
+      - ./deploy/letsencrypt:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+      - ./deploy/certs:/etc/nginx/certs
+      - ./deploy/renewer.sh:/usr/local/bin/renewer.sh:ro
+    entrypoint: ["/bin/sh", "/usr/local/bin/renewer.sh"]
+
+volumes:
+  certbot-www:
+  db-data:

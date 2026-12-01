@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="canonical" href="{{ config.base_url }}">
+  <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
+  <meta name="theme-color" content="#15181E">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="inpdev">
+  <meta property="og:title" content="{{ config.title }}">
+  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:url" content="{{ config.base_url }}">
+  <meta property="og:image" content="{{ config.base_url }}img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ config.title }}">
+  <meta name="twitter:description" content="{{ config.description }}">
+  <meta name="twitter:image" content="{{ config.base_url }}img/og.jpg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; form-action 'self'">
+  <link rel="preload" href="{{ config.extra.assets.font_heading }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ config.extra.assets.font_body }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ config.extra.assets.css }}">
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header__inner">
+      <a class="wordmark" href="{{ config.base_url }}" aria-label="inpdev — на главную">inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <span class="nav__sep" aria-hidden="true">·</span>
+        <a href="#prices">Цены</a>
+        <span class="nav__sep" aria-hidden="true">·</span>
+        <a href="#about">Обо мне</a>
+        <span class="nav__sep" aria-hidden="true">·</span>
+        <a href="#contacts">Контакты</a>
+        {% if config.extra.telegram %}
+        <a class="btn btn--small btn--accent nav__cta" href="{{ config.extra.telegram }}">Telegram</a>
+        {% endif %}
+      </nav>
+
+      <details class="mobile-menu">
+        <summary>Меню</summary>
+        <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
+          <a href="#services">Услуги</a>
+          <a href="#prices">Цены</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contacts">Контакты</a>
+          {% if config.extra.telegram %}
+          <a href="{{ config.extra.telegram }}">Telegram</a>
+          {% endif %}
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">{% block content %}{% endblock content %}</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <p>{{ config.extra.legacy }}{% if config.extra.inn %} · ИНН {{ config.extra.inn }}{% endif %}</p>
+      {% if config.extra.github %}<p><a href="{{ config.extra.github }}">GitHub: inpdev134</a></p>{% endif %}
+      <p><a href="{{ get_url(path='privacy') }}">Политика обработки данных</a></p>
+      <p>© {{ config.extra.copyright_year }} {{ config.extra.name }}</p>
+    </div>
+  </footer>
+</body>
+</html>

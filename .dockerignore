@@ -1,0 +1,9 @@
+public/
+deploy/certs/
+deploy/letsencrypt/
+deploy/checks/out/
+backend/vendor/
+backend/storage/logs/
+backend/bootstrap/cache/
+.git/
+*.log

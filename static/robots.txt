@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inpdev.ru/sitemap.xml

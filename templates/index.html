@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ config.base_url }}#website",
+      "url": "{{ config.base_url }}",
+      "name": "inpdev — Иван, инженер и IT-наставник",
+      "inLanguage": "ru-RU",
+      "publisher": { "@id": "{{ config.base_url }}#person" }
+    },
+    {
+      "@type": ["WebPage", "FAQPage"],
+      "@id": "{{ config.base_url }}#webpage",
+      "url": "{{ config.base_url }}",
+      "name": {{ config.title | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": "ru-RU",
+      "isPartOf": { "@id": "{{ config.base_url }}#website" },
+      "about": { "@id": "{{ config.base_url }}#business" },
+      "mainEntity": [{% for f in config.extra.faq %}{% if not loop.first %},{% endif %}
+        {
+          "@type": "Question",
+          "name": {{ f.q | json_encode | safe }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ f.a | json_encode | safe }}
+          }
+        }{% endfor %}
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ config.base_url }}#person",
+      "name": "Иван",
+      "jobTitle": "Инженер-программист, IT-наставник и репетитор по информатике",
+      "url": "{{ config.base_url }}",
+      "worksFor": { "@id": "{{ config.base_url }}#business" },
+      "knowsAbout": [
+        "Python", "PHP", "Rust", "PostgreSQL", "Docker",
+        "бэкенд-разработка", "администрирование серверов",
+        "информатика", "ЕГЭ и ОГЭ", "IT-наставничество"
+      ]{% if config.extra.email %},
+      "email": "{{ config.extra.email }}"{% endif %},
+      "sameAs": [{% if config.extra.telegram %}"{{ config.extra.telegram }}"{% if config.extra.github %},{% endif %}{% endif %}{% if config.extra.github %}"{{ config.extra.github }}"{% endif %}]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ config.base_url }}#business",
+      "name": "inpdev — бэкенд, серверы и IT-наставничество",
+      "url": "{{ config.base_url }}",
+      "image": "{{ config.base_url }}img/og.jpg",
+      "priceRange": {{ config.extra.price_range | json_encode | safe }},
+      "founder": { "@id": "{{ config.base_url }}#person" },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{ config.extra.city }}",
+        "addressRegion": "{{ config.extra.region }}",
+        "addressCountry": "RU"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ]{% if config.extra.phone %},
+      "telephone": "{{ config.extra.phone }}"{% endif %}{% if config.extra.email %},
+      "email": "{{ config.extra.email }}"{% endif %},
+      "sameAs": [{% if config.extra.telegram %}"{{ config.extra.telegram }}"{% if config.extra.github %},{% endif %}{% endif %}{% if config.extra.github %}"{{ config.extra.github }}"{% endif %}]
+    },
+    {
+      "@type": "Service",
+      "@id": "{{ config.base_url }}#service-it",
+      "name": "Бэкенд, серверы и решение проблем",
+      "serviceType": "Разработка и поддержка бэкенда, PostgreSQL, серверов и деплоя",
+      "provider": { "@id": "{{ config.base_url }}#business" },
+      "offers": [{% set_global itn = 0 %}{% for p in config.extra.prices %}{% if p.group == "it" %}{% set_global itn = itn + 1 %}{% if itn > 1 %},{% endif %}
+        {
+          "@type": "Offer",
+          "name": {{ p.name | json_encode | safe }},
+          "availability": "https://schema.org/InStock",
+          {% if p.from %}"priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "RUB",
+            "minPrice": {{ p.value }}
+          }{% else %}"price": {{ p.value }},
+          "priceCurrency": "RUB"{% endif %}
+        }{% endif %}{% endfor %}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "{{ config.base_url }}#service-tutoring",
+      "name": "Репетиторство и IT-наставничество",
+      "serviceType": "Подготовка к ЕГЭ и ОГЭ, выбор IT-направления, помощь студентам 1–2 курса",
+      "provider": { "@id": "{{ config.base_url }}#business" },
+      "audience": [
+        { "@type": "Audience", "audienceType": "Школьники 9–11 классов" },
+        { "@type": "Audience", "audienceType": "Студенты 1–2 курса IT-специальностей" }
+      ],
+      "offers": [{% set_global tutn = 0 %}{% for p in config.extra.prices %}{% if p.group == "tutoring" %}{% set_global tutn = tutn + 1 %}{% if tutn > 1 %},{% endif %}
+        {
+          "@type": "Offer",
+          "name": {{ p.name | json_encode | safe }},
+          "availability": "https://schema.org/InStock",
+          {% if p.from %}"priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "RUB",
+            "minPrice": {{ p.value }}
+          }{% else %}"price": {{ p.value }},
+          "priceCurrency": "RUB"{% endif %}
+        }{% endif %}{% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock head_extra %}
+
+{% block content %}
+
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      {% if config.extra.hero_kicker %}<p class="hero__kicker">{{ config.extra.hero_kicker }}</p>{% endif %}
+      <h1 id="hero-title">{{ config.extra.headline }}</h1>
+      <p class="hero__subhead">{{ config.extra.subhead }}</p>
+      <p class="hero__proofline">{{ config.extra.proofline }}</p>
+      <div class="hero__actions">
+        {% if config.extra.telegram %}
+        <a class="btn btn--accent" href="{{ config.extra.telegram }}">{{ config.extra.cta_primary }}</a>
+        {% endif %}
+        <a class="btn btn--outline" href="#services">{{ config.extra.cta_secondary }}</a>
+        {% if config.extra.github %}
+        <a class="btn btn--outline" href="{{ config.extra.github }}" aria-label="Профиль GitHub inpdev134">{{ config.extra.cta_github }}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      {% if config.extra.portrait.avif and config.extra.portrait.webp %}
+      <picture>
+        <source srcset="{{ config.base_url }}{{ config.extra.portrait.avif }}" type="image/avif">
+        <source srcset="{{ config.base_url }}{{ config.extra.portrait.webp }}" type="image/webp">
+        <img src="{{ config.base_url }}{{ config.extra.portrait.webp }}" width="{{ config.extra.portrait.width }}" height="{{ config.extra.portrait.height }}" alt="{{ config.extra.portrait.alt }}" decoding="async" fetchpriority="high">
+      </picture>
+      {% else %}
+      <div class="portrait-fallback" role="img" aria-label="Монограмма И">
+        <span class="portrait-fallback__letter" aria-hidden="true">И</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 id="services-title">Услуги</h2>
+    {% if config.extra.services_intro %}<p class="section__lead">{{ config.extra.services_intro }}</p>{% endif %}
+
+    {% if config.extra.it_services %}
+    <h3 class="services__group">Как инженер-программист</h3>
+    <div class="grid grid--3 services__grid">
+      {% for s in config.extra.it_services %}
+      <article class="card service">
+        <h4>{{ s.title }}</h4>
+        <p class="card__audience">{{ s.audience }}</p>
+        <ul class="card__list">
+          {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h3 class="services__group">Как репетитор и наставник</h3>
+    {% if config.extra.tutoring_intro %}<p class="section__lead services__lead">{{ config.extra.tutoring_intro }}</p>{% endif %}
+    <div class="grid grid--3 services__grid">
+      {% for s in config.extra.services %}
+      <article class="card service">
+        <h4>{{ s.title }}</h4>
+        <p class="card__audience">{{ s.audience }}</p>
+        <ul class="card__list">
+          {% for item in s.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="card__price"><span>{{ s.price }}</span><a href="#prices" aria-label="Смотреть цены: {{ s.title }}">Цены →</a></p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 id="process-title">Как я работаю</h2>
+    <ol class="steps">
+      {% for s in config.extra.steps %}
+      <li class="steps__item">
+        <span class="steps__num">{{ loop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <h2 id="prices-title">Цены</h2>
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead><tr><th scope="col">Услуга</th><th scope="col">Цена</th></tr></thead>
+        <tbody>
+          {% for p in config.extra.prices %}
+          <tr><td>{{ p.name }}</td><td class="price-table__value">{{ p.price }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{{ config.extra.cancellation }}</p>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <h2 id="about-title">Обо мне</h2>
+    <p class="about__text">{{ config.extra.about_text }}</p>
+    {% if config.extra.music_url %}
+    <p class="about__music">{{ config.extra.about_music }} — <a href="{{ config.extra.music_url }}">слушать</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="proofs" aria-labelledby="proofs-title">
+  <div class="wrap">
+    <h2 id="proofs-title">Доказательства</h2>
+    <div class="proof-layout">
+      <div class="grid grid--3 proof-layout__tiles">
+        {% for p in config.extra.proofs %}
+        <article class="card proof">
+          <p class="proof__label">Задача</p>
+          <p class="proof__text">{{ p.task }}</p>
+          <p class="proof__label">Решение</p>
+          <p class="proof__text">{{ p.solution }}</p>
+          <p class="proof__label">Результат</p>
+          <p class="proof__text proof__text--result">{{ p.result }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% if config.extra.video.src %}
+      <div class="video-block">
+        <video controls preload="none" {% if config.extra.video.poster %}poster="{{ config.base_url }}{{ config.extra.video.poster }}"{% endif %} width="{{ config.extra.video.poster_width }}" height="{{ config.extra.video.poster_height }}">
+          <source src="{{ config.base_url }}{{ config.extra.video.src }}" type="video/mp4">
+        </video>
+        <p class="note">Разбор задания 27</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <h2 id="faq-title">FAQ</h2>
+    <div class="faq__list">
+      {% for f in config.extra.faq %}
+      <details class="faq__item">
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="wrap contacts">
+    <h2 id="contacts-title">Контакты</h2>
+    <form class="lead-form" method="post" action="/lead">
+      <p class="lead-form__row"><label for="lead-name">Имя</label><input id="lead-name" name="name" required maxlength="80" autocomplete="name"></p>
+      <p class="lead-form__row"><label for="lead-contact">Telegram, почта или телефон</label><input id="lead-contact" name="contact" required maxlength="255"></p>
+      <p class="lead-form__row"><label for="lead-service">Услуга</label><select id="lead-service" name="service"><option value="">Не указана</option><option>Бэкенд и серверы</option><option>Репетиторство</option><option>Студентам 1–2 курса</option></select></p>
+      <p class="lead-form__row"><label for="lead-message">Что нужно сделать?</label><textarea id="lead-message" name="message" rows="3" required maxlength="2000"></textarea></p>
+      <div class="lead-form__hp" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn--accent" type="submit">Отправить заявку</button>
+    </form>
+    <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="{{ get_url(path='privacy') }}">обработкой данных</a>.</p>
+    <ul class="contacts__list">
+      {% if config.extra.email %}<li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>{% endif %}
+      {% if config.extra.phone %}<li><span>Телефон</span><a href="{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>{% endif %}
+      {% if config.extra.github %}<li><span>GitHub</span><a href="{{ config.extra.github }}">inpdev134</a></li>{% endif %}
+    </ul>
+    <p class="contacts__place">{{ config.extra.location_line }}</p>
+  </div>
+</section>
+
+{% endblock content %}
