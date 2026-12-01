@@ -1,0 +1,43 @@
+# Файл: public_html/.htaccess (корень бесплатного хостинга reg.ru)
+# Корень (/) обслуживает заглушку, /inpdev/ — настоящий сайт за секретным ключом.
+
+Options -Indexes
+
+# Заглушка вместо корня сайта
+DirectoryIndex stub.html index.html
+
+# ---- Секретная зона /inpdev ----
+# Вариант A (если хостинг даёт mod_authz_external — уточните в панели/поддержке):
+<IfModule mod_authz_external.c>
+  <LocationMatch "^/inpdev">
+    AuthType External
+    AuthName "gate"
+    AuthExternal gate
+    Require valid-user
+  </LocationMatch>
+  # gate → /gate.php?k=%{QUERY_STRING}, см. документацию Apache mod_authz_external
+</IfModule>
+
+# Вариант B (универсальный, статика): все страницы собраны с path = "/inpdev/"
+# и физически лежат в public_html/inpdev/. Тогда прямой доступ к файлам закрыт,
+# а вход идёт через public_html/inpdev/index.php?k=... (см. DEPLOY-REGRU.md).
+<Files "gate.php">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</Files>
+
+# Защита служебных файлов
+<FilesMatch "\.(key|env|sql|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# Кэш статики
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
