@@ -83,6 +83,25 @@
 {% endblock head_extra %}
 
 {% block content %}
+{# 0. Тёмный «хлеб» с двумя услугами — сразу после шапки, в фиолетовой теме главной #}
+<nav class="svc-strip" aria-label="Услуги">
+  <div class="wrap svc-strip__inner">
+    <a class="svc-strip__item" href="/lead/">
+      <span class="svc-strip__num" aria-hidden="true">01</span>
+      <span class="svc-strip__name">IT-услуги</span>
+      <span class="svc-strip__desc">Бэкенд · PostgreSQL · серверы</span>
+      <span class="svc-strip__arrow" aria-hidden="true">→</span>
+    </a>
+    <span class="svc-strip__sep" aria-hidden="true"></span>
+    <a class="svc-strip__item" href="/tutoring/">
+      <span class="svc-strip__num" aria-hidden="true">02</span>
+      <span class="svc-strip__name">Наставничество</span>
+      <span class="svc-strip__desc">ЕГЭ/ОГЭ · вход в IT</span>
+      <span class="svc-strip__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</nav>
+
 {# 1. Первый экран: кто я и чем помогаю #}
 <section class="section hero-home" id="profile" aria-labelledby="profile-title">
   <div class="wrap hero-home__grid">
