@@ -500,3 +500,70 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
     transition-duration: .01ms !important;
   }
 }
+
+// Главная: личная страница, отдельная от маркетинговых разделов.
+body.home {
+  --bg: #0E0A18;
+  --surface: #171322;
+  --surface-2: #211A30;
+  --border: #332947;
+  --text: #F2ECFF;
+  --muted: #B9A9D4;
+  --accent: #A78BFA;
+  --accent-hi: #C4B5FD;
+  --ok: #8BD5C7;
+  --warn: #F0C96B;
+  background: radial-gradient(900px 520px at 50% -10%, #24133F 0%, var(--bg) 70%) fixed;
+}
+body.home::before { opacity: .015; }
+body.home .section { padding: 72px 0; }
+body.home .section--tight { padding: 48px 0; }
+
+.profile { display: grid; place-items: center; min-height: min(72vh, 640px); }
+.profile__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  gap: 32px;
+  align-items: start;
+  width: 100%;
+}
+.profile__kicker {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: .85rem;
+}
+.profile h1 { margin-bottom: 10px; font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.profile__nick { margin-bottom: 18px; color: var(--accent); font-weight: 500; }
+.profile__lede { max-width: 58ch; color: var(--muted); }
+.profile__facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.profile__facts dt { color: var(--muted); font-size: .85rem; }
+.profile__facts dd { margin: 4px 0 0; }
+.profile-links__grid { display: grid; gap: 24px; }
+.profile-links__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.profile-links__nav a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.profile-links__nav a:hover { border-color: var(--accent); color: var(--accent-hi); }
+.profile-contacts .wrap { max-width: 720px; }
+
+@media (max-width: 760px) {
+  body.home .section { padding: 56px 0; }
+  .profile__grid { grid-template-columns: 1fr; }
+  .profile-links__nav { grid-template-columns: 1fr; }
+}

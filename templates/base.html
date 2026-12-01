@@ -7,7 +7,7 @@
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
   <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
-  <meta name="theme-color" content="#15181E">
+  <meta name="theme-color" content="{% block theme_color %}#15181E{% endblock theme_color %}">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="inpdev">
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="{{ config.extra.assets.css }}">
   {% block head_extra %}{% endblock head_extra %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock body_class %}">
   <a class="skip-link" href="#main">К содержимому</a>
 
   <header class="site-header">
@@ -35,28 +35,22 @@
       <a class="wordmark" href="{{ config.base_url }}" aria-label="inpdev — на главную">inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>
 
       <nav class="nav" aria-label="Основная навигация">
-        <a href="#services">Услуги</a>
+        <a href="{{ config.base_url }}">Главная</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="#prices">Цены</a>
+        <a href="/lead/">IT-услуги</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="#about">Обо мне</a>
+        <a href="/tutoring/">Наставничество</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="#contacts">Контакты</a>
-        {% if config.extra.telegram %}
-        <a class="btn btn--small btn--accent nav__cta" href="{{ config.extra.telegram }}">Telegram</a>
-        {% endif %}
+        <a href="{{ config.base_url }}#contacts">Контакты</a>
       </nav>
 
       <details class="mobile-menu">
         <summary>Меню</summary>
         <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
-          <a href="#services">Услуги</a>
-          <a href="#prices">Цены</a>
-          <a href="#about">Обо мне</a>
-          <a href="#contacts">Контакты</a>
-          {% if config.extra.telegram %}
-          <a href="{{ config.extra.telegram }}">Telegram</a>
-          {% endif %}
+          <a href="{{ config.base_url }}">Главная</a>
+          <a href="/lead/">IT-услуги</a>
+          <a href="/tutoring/">Наставничество</a>
+          <a href="{{ config.base_url }}#contacts">Контакты</a>
         </nav>
       </details>
     </div>

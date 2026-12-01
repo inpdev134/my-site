@@ -54,8 +54,7 @@ class Chrome:
         return result["result"].get("value")
 
     def key(self, key, code, vk):
-        base = {"key": key, "code": code,
-                "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk}
+        base = {"key": key, "code": code, "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk}
         self.call("Input.dispatchKeyEvent", dict(base, type="rawKeyDown"))
         if key == "Enter":
             self.call("Input.dispatchKeyEvent", dict(base, type="char", text="\r"))
@@ -74,8 +73,7 @@ def main():
     try:
         for width in WIDTHS:
             chrome.call("Emulation.setDeviceMetricsOverride", {
-                "width": width, "height": 900, "deviceScaleFactor": 1,
-                "mobile": width < 760,
+                "width": width, "height": 900, "deviceScaleFactor": 1, "mobile": width < 760,
             })
             chrome.call("Page.navigate", {"url": URL})
             for _ in range(60):
@@ -115,30 +113,20 @@ def main():
                 if a["sm"] != a["need"]:
                     failures.append(f"{width}px: {a['id']} scroll-margin {a['sm']} != {a['need']}")
 
-            groups = chrome.js("[...document.querySelectorAll('.services__group')].map(h => h.textContent.trim())")
-            if groups != ["Как инженер-программист", "Как репетитор и наставник"]:
-                failures.append(f"{width}px: service groups = {groups}")
-
-            lead = chrome.js("""(() => {
-              return [...document.querySelectorAll('.contacts__cta a')].map(a => a.getAttribute('href'));
-            })()""")
-            if set(lead) != {"/lead/", "/tutoring/"}:
-                failures.append(f"{width}px: lead CTAs = {lead}")
-
-            faq = chrome.js("""(() => {
-              const items = [...document.querySelectorAll('.faq__item')];
-              return {count: items.length, withP: items.every(i => i.querySelector('p')?.textContent.trim().length > 10)};
-            })()""")
-            if faq["count"] != 7 or not faq["withP"]:
-                failures.append(f"{width}px: FAQ count/content = {faq}")
-
-            chrome.js("document.querySelector('.faq__item summary').focus()")
-            chrome.key("Enter", "Enter", 13)
-            opened = chrome.js("document.querySelector('.faq__item').open")
-            chrome.key("Enter", "Enter", 13)
-            closed = chrome.js("!document.querySelector('.faq__item').open")
-            if not (opened and closed):
-                failures.append(f"{width}px: FAQ keyboard toggle opened={opened} closed={closed}")
+            profile = chrome.js("""(() => ({
+              h1: document.querySelectorAll('h1').length,
+              name: document.querySelector('h1')?.textContent.trim(),
+              text: document.body.innerText,
+              links: [...document.querySelectorAll('.profile-links__nav a, .nav a')].map(a => a.getAttribute('href'))
+            }))()""")
+            if profile["h1"] != 1 or profile["name"] != "Иван Николаевич Попов":
+                failures.append(f"{width}px: profile H1 = {profile}")
+            if "Ник: inpdev" not in profile["text"] or "inpdev" not in profile["text"]:
+                failures.append(f"{width}px: profile info missing")
+            if not {"/lead/", "/tutoring/"} <= set(profile["links"]):
+                failures.append(f"{width}px: section links = {profile['links']}")
+            if profile["text"].count("Записаться") or profile["text"].count("Цены"):
+                failures.append(f"{width}px: marketing on homepage")
 
             if width < 760:
                 menu_visible = chrome.js("getComputedStyle(document.querySelector('.mobile-menu')).display !== 'none'")
