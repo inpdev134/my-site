@@ -82,7 +82,7 @@
     <h1 id="lead-title">{{ page.title }}</h1>
     {% if page.extra.lead %}<p class="section__lead">{{ page.extra.lead }}</p>{% endif %}
 
-    <form class="lead-form" method="post" action="/lead">
+    <form class="lead-form" method="post" action="{{ config.extra.lead_endpoint }}">
       <input type="hidden" name="lead_type" value="{{ page.extra.lead_type }}">
       <p class="lead-form__row"><label for="lead-name">{{ page.extra.name_label }}</label><input id="lead-name" name="name" required maxlength="80" autocomplete="name"></p>
       <p class="lead-form__row"><label for="lead-contact">{{ page.extra.contact_label }}</label><input id="lead-contact" name="contact" required maxlength="255"></p>
@@ -97,7 +97,7 @@
       <div class="lead-form__hp" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn--accent" type="submit">{{ page.extra.submit_label }}</button>
     </form>
-    <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="{{ get_url(path='privacy') }}">обработкой данных</a>. <a href="/#contacts">Вернуться на сайт</a>.</p>
+    <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="{{ get_url(path='privacy') }}">обработкой данных</a>. <a href="{{ config.base_url }}#contacts">Вернуться на сайт</a>.</p>
   </div>
 </section>
 {% endblock content %}

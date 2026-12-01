@@ -37,9 +37,9 @@
       <nav class="nav" aria-label="Основная навигация">
         <a href="{{ config.base_url }}">Главная</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="/lead/">IT-услуги</a>
+        <a href="{{ config.base_url }}lead/">IT-услуги</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="/tutoring/">Наставничество</a>
+        <a href="{{ config.base_url }}tutoring/">Наставничество</a>
         <span class="nav__sep" aria-hidden="true">·</span>
         <a href="{{ config.base_url }}#contacts">Контакты</a>
       </nav>
@@ -48,8 +48,8 @@
         <summary>Меню</summary>
         <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
           <a href="{{ config.base_url }}">Главная</a>
-          <a href="/lead/">IT-услуги</a>
-          <a href="/tutoring/">Наставничество</a>
+          <a href="{{ config.base_url }}lead/">IT-услуги</a>
+          <a href="{{ config.base_url }}tutoring/">Наставничество</a>
           <a href="{{ config.base_url }}#contacts">Контакты</a>
         </nav>
       </details>
