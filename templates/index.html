@@ -83,42 +83,82 @@
 {% endblock head_extra %}
 
 {% block content %}
-<section class="section profile" id="profile" aria-labelledby="profile-title">
-  <div class="wrap profile__grid">
-    <div class="profile__intro">
-      <p class="profile__kicker">inpdev</p>
-      <h1 id="profile-title">Иван Николаевич Попов</h1>
-      <p class="profile__nick">Ник: inpdev</p>
-      <p class="profile__lede">Инженер-программист и IT-наставник. Пишу бэкенд, разбираю базы данных и серверы, учу и наставляю. Тула, Новомосковск и онлайн.</p>
+{# 1. Первый экран: кто я и чем помогаю #}
+<section class="section hero-home" id="profile" aria-labelledby="profile-title">
+  <div class="wrap hero-home__grid">
+    <div class="hero-home__intro">
+      <p class="hero-home__status"><span class="dot" aria-hidden="true"></span>{{ config.extra.location_line }}</p>
+      <h1 id="profile-title">Привет, я&nbsp;Иван Попов<span class="hero-home__dash" aria-hidden="true"> —</span> <span class="hero-home__alias">inpdev</span></h1>
+      <p class="hero-home__role">Инженер-программист и&nbsp;IT-наставник</p>
+      <p class="hero-home__lede">Пишу и&nbsp;чиню бэкенд, разбираюсь с&nbsp;PostgreSQL и&nbsp;серверами, а&nbsp;ещё помогаю школьникам и&nbsp;студентам войти в&nbsp;IT. Работаю в&nbsp;Туле, Новомосковске и&nbsp;онлайн по&nbsp;всей России.</p>
+      <div class="hero-home__tags" role="list" aria-label="Основной стек">
+        <span role="listitem">Python</span><span role="listitem">PHP</span><span role="listitem">Rust</span><span role="listitem">PostgreSQL</span><span role="listitem">Docker</span><span role="listitem">10+&nbsp;лет опыта</span>
+      </div>
+      <div class="hero-home__actions">
+        <a class="btn btn--accent" href="/lead/">IT-услуги</a>
+        <a class="btn btn--outline" href="/tutoring/">Наставничество</a>
+      </div>
     </div>
 
-    <dl class="profile__facts">
-      <div><dt>Имя</dt><dd>Иван Николаевич Попов</dd></div>
-      <div><dt>Ник</dt><dd>inpdev</dd></div>
-      <div><dt>Деятельность</dt><dd>Бэкенд, PostgreSQL, серверы; информатика и IT-наставничество</dd></div>
-      <div><dt>Опыт</dt><dd>10+ лет в разработке</dd></div>
-      <div><dt>Регионы</dt><dd>Тула, Новомосковск, онлайн по всей России</dd></div>
-    </dl>
+    <aside class="terminal" aria-label="Краткая справка обо мне">
+      <div class="terminal__bar" aria-hidden="true">
+        <span class="terminal__dots"><i></i><i></i><i></i></span>
+        <span class="terminal__title">whoami</span>
+      </div>
+      <pre class="terminal__body"><code><span class="cmd">$ whoami</span>
+<span class="out">Иван Николаевич Попов</span>
+<span class="cmd">$ cat роль.txt</span>
+<span class="out">бэкенд · базы данных · серверы
+наставник по IT и информатике</span>
+<span class="cmd">$ ./experience --count</span>
+<span class="out">10+ лет в разработке</span>
+<span class="cmd">$ whereis me</span>
+<span class="out">Тула · Новомосковск · онлайн</span></code></pre>
+    </aside>
   </div>
 </section>
 
-<section class="section section--tight profile-links" id="sections" aria-labelledby="sections-title">
-  <div class="wrap profile-links__grid">
-    <h2 id="sections-title">Разделы</h2>
-    <nav class="profile-links__nav" aria-label="Разделы сайта">
-      <a href="/lead/"><span>IT-услуги</span><span aria-hidden="true">→</span></a>
-      <a href="/tutoring/"><span>Наставничество</span><span aria-hidden="true">→</span></a>
-    </nav>
-  </div>
-</section>
-
-<section class="section profile-contacts" id="contacts" aria-labelledby="contacts-title">
+{# 2. Чем могу помочь: две линии деятельности #}
+<section class="section section--tight what" id="sections" aria-labelledby="what-title">
   <div class="wrap">
-    <h2 id="contacts-title">Контакты</h2>
+    <p class="what__kicker">Чем занимаюсь</p>
+    <h2 id="what-title">Две линии работы</h2>
+    <div class="what__grid">
+      <a class="what__card" href="/lead/">
+        <span class="what__num" aria-hidden="true">01</span>
+        <h3>IT-услуги</h3>
+        <p>Бэкенд и&nbsp;API, парсеры и&nbsp;автоматизация, PostgreSQL, администрирование серверов и&nbsp;разбор проблем. От&nbsp;консультации до&nbsp;готового решения.</p>
+        <span class="what__cta">Смотреть услуги <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="what__card" href="/tutoring/">
+        <span class="what__num" aria-hidden="true">02</span>
+        <h3>Наставничество и&nbsp;репетиторство</h3>
+        <p>Выбор IT-направления, подготовка к&nbsp;ЕГЭ и&nbsp;ОГЭ по&nbsp;информатике, помощь студентам 1–2&nbsp;курса и&nbsp;сопровождение до&nbsp;первой работы.</p>
+        <span class="what__cta">Подробнее <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# 3. Мини-био #}
+<section class="section story" aria-labelledby="story-title">
+  <div class="wrap story__grid">
+    <h2 id="story-title">Коротко о&nbsp;себе</h2>
+    <div class="story__text">
+      <p>{{ config.extra.about_text }}</p>
+      <p class="story__music">{{ config.extra.about_music }}.</p>
+    </div>
+  </div>
+</section>
+
+{# 4. Контакты #}
+<section class="section section--tight profile-contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="wrap">
+    <h2 id="contacts-title">Написать мне</h2>
     <ul class="contacts__list">
+      {% if config.extra.telegram %}<li><span>Telegram</span><a href="{{ config.extra.telegram }}">Быстрее всего</a></li>{% endif %}
       {% if config.extra.email %}<li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>{% endif %}
       {% if config.extra.phone %}<li><span>Телефон</span><a href="{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>{% endif %}
-      {% if config.extra.telegram %}<li><span>Telegram</span><a href="{{ config.extra.telegram }}">Telegram</a></li>{% endif %}
       {% if config.extra.github %}<li><span>GitHub</span><a href="{{ config.extra.github }}">inpdev134</a></li>{% endif %}
     </ul>
     <p class="contacts__place">{{ config.extra.location_line }}</p>
