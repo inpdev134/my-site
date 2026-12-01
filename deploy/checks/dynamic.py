@@ -122,7 +122,7 @@ def main():
             lead = chrome.js("""(() => {
               return [...document.querySelectorAll('.contacts__cta a')].map(a => a.getAttribute('href'));
             })()""")
-            if set(lead) != {"/lead-it/", "/lead-tutoring/"}:
+            if set(lead) != {"/lead/", "/tutoring/"}:
                 failures.append(f"{width}px: lead CTAs = {lead}")
 
             faq = chrome.js("""(() => {

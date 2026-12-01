@@ -248,13 +248,13 @@ def main():
         "Новомосковск", "выбор IT-направления", "Студентам 1–2 курса IT",
         "https://github.com/inpdev134",
         "form-action 'self'",
-        'href="/lead-it/"', 'href="/lead-tutoring/"',
+        'href="/lead/"', 'href="/tutoring/"',
         'id="lead"', 'id="tutoring"',
     ):
         if marker not in html:
             failures.append(f"missing marker: {marker}")
 
-    for page, lead_type in (("lead-it/index.html", "it"), ("lead-tutoring/index.html", "tutoring")):
+    for page, lead_type in (("lead/index.html", "it"), ("tutoring/index.html", "tutoring")):
         path = PUB / page
         if not path.exists():
             failures.append(f"missing lead page: {page}")
