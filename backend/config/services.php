@@ -38,10 +38,14 @@ return [
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
         'chat_id' => env('TELEGRAM_CHAT_ID'),
+        'it_chat_id' => env('TELEGRAM_IT_CHAT_ID'),
+        'tutoring_chat_id' => env('TELEGRAM_TUTORING_CHAT_ID'),
     ],
 
     'lead' => [
         'email_to' => env('LEAD_EMAIL_TO'),
+        'it_email_to' => env('LEAD_IT_EMAIL_TO'),
+        'tutoring_email_to' => env('LEAD_TUTORING_EMAIL_TO'),
     ],
 
 ];

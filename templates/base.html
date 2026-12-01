@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
-  <link rel="canonical" href="{{ config.base_url }}">
+  <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
   <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
   <meta name="theme-color" content="#15181E">
   <meta name="color-scheme" content="dark">

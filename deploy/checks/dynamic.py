@@ -120,22 +120,10 @@ def main():
                 failures.append(f"{width}px: service groups = {groups}")
 
             lead = chrome.js("""(() => {
-              const f = document.querySelector('.lead-form');
-              const hp = document.querySelector('.lead-form__hp');
-              const trap = document.querySelector('[name="website"]');
-              return {
-                action: f?.getAttribute('action'), method: f?.getAttribute('method'),
-                hpDisplay: hp ? getComputedStyle(hp).display : 'missing',
-                trapTabindex: trap?.getAttribute('tabindex'),
-                required: [...(f?.querySelectorAll('[required]') || [])].map(el => el.name)
-              };
+              return [...document.querySelectorAll('.contacts__cta a')].map(a => a.getAttribute('href'));
             })()""")
-            if lead["action"] != "/lead" or lead["method"] != "post":
-                failures.append(f"{width}px: lead form action/method = {lead}")
-            if lead["hpDisplay"] != "none" or lead["trapTabindex"] != "-1":
-                failures.append(f"{width}px: honeypot is not hidden: {lead}")
-            if set(lead["required"]) != {"name", "contact", "message"}:
-                failures.append(f"{width}px: required fields = {lead['required']}")
+            if set(lead) != {"/lead-it/", "/lead-tutoring/"}:
+                failures.append(f"{width}px: lead CTAs = {lead}")
 
             faq = chrome.js("""(() => {
               const items = [...document.querySelectorAll('.faq__item')];

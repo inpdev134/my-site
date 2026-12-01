@@ -422,6 +422,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .contacts__list span { color: var(--muted); font-size: .9rem; }
 .contacts__list a { font-family: "JetBrains Mono", monospace; font-size: .92rem; word-break: break-all; }
 .contacts__place { margin-top: 24px; color: var(--muted); font-size: .92rem; }
+.contacts__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 16px; }
 
 // Форма заявки (без JavaScript)
 .lead-form { display: grid; gap: 16px; margin-top: 32px; max-width: 560px; }

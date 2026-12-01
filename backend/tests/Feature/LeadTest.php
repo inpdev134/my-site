@@ -12,22 +12,43 @@ class LeadTest extends TestCase
     private function payload(array $override = []): array
     {
         return array_merge([
+            'lead_type' => 'it',
             'name' => 'Иван Петров',
             'contact' => '@ivan',
-            'message' => 'Нужна помощь с API',
             'service' => 'Бэкенд и серверы',
+            'message' => 'Нужна помощь с API',
         ], $override);
     }
 
-    public function test_it_stores_a_lead(): void
+    public function test_it_stores_an_it_lead(): void
     {
         $response = $this->post('/lead', $this->payload(), ['Origin' => 'http://localhost']);
 
         $response->assertOk()->assertSee('Заявка принята');
         $this->assertDatabaseHas('leads', [
+            'lead_type' => 'it',
             'name' => 'Иван Петров',
             'contact' => '@ivan',
             'message' => 'Нужна помощь с API',
+        ]);
+    }
+
+    public function test_it_stores_a_tutoring_lead_separately(): void
+    {
+        $response = $this->post('/lead', $this->payload([
+            'lead_type' => 'tutoring',
+            'service' => 'Старшеклассникам (ОГЭ/ЕГЭ)',
+            'audience' => '10 класс',
+            'format' => 'online',
+            'message' => 'Подтянуть информатику',
+        ]), ['Origin' => 'http://localhost']);
+
+        $response->assertOk();
+        $this->assertDatabaseHas('leads', [
+            'lead_type' => 'tutoring',
+            'audience' => '10 класс',
+            'format' => 'online',
+            'message' => 'Подтянуть информатику',
         ]);
     }
 
@@ -36,6 +57,14 @@ class LeadTest extends TestCase
         $response = $this->post('/lead', ['name' => ''], ['Origin' => 'http://localhost']);
 
         $response->assertStatus(422)->assertSee('Заполните поле');
+        $this->assertDatabaseCount('leads', 0);
+    }
+
+    public function test_invalid_lead_type_is_rejected(): void
+    {
+        $response = $this->post('/lead', $this->payload(['lead_type' => 'other']), ['Origin' => 'http://localhost']);
+
+        $response->assertStatus(422);
         $this->assertDatabaseCount('leads', 0);
     }
 

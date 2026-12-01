@@ -244,11 +244,24 @@ def main():
         "Как инженер-программист", "Как репетитор и наставник",
         "Новомосковск", "выбор IT-направления", "Студентам 1–2 курса IT",
         "https://github.com/inpdev134",
-        'method="post"', 'action="/lead"', 'name="website"',
         "form-action 'self'",
+        'href="/lead-it/"', 'href="/lead-tutoring/"',
     ):
         if marker not in html:
             failures.append(f"missing marker: {marker}")
+
+    for page, lead_type in (("lead-it/index.html", "it"), ("lead-tutoring/index.html", "tutoring")):
+        path = PUB / page
+        if not path.exists():
+            failures.append(f"missing lead page: {page}")
+            continue
+        text = path.read_text()
+        for marker in (
+            'method="post"', 'action="/lead"', 'name="website"',
+            f'name="lead_type" value="{lead_type}"', "form-action 'self'",
+        ):
+            if marker not in text:
+                failures.append(f"{page}: missing marker: {marker}")
 
     budgets = [
         ("index.html", 25 * 1024),

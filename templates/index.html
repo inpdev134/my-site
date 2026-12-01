@@ -281,15 +281,11 @@
 <section class="section section--contacts" id="contacts" aria-labelledby="contacts-title">
   <div class="wrap contacts">
     <h2 id="contacts-title">Контакты</h2>
-    <form class="lead-form" method="post" action="/lead">
-      <p class="lead-form__row"><label for="lead-name">Имя</label><input id="lead-name" name="name" required maxlength="80" autocomplete="name"></p>
-      <p class="lead-form__row"><label for="lead-contact">Telegram, почта или телефон</label><input id="lead-contact" name="contact" required maxlength="255"></p>
-      <p class="lead-form__row"><label for="lead-service">Услуга</label><select id="lead-service" name="service"><option value="">Не указана</option><option>Бэкенд и серверы</option><option>Репетиторство</option><option>Студентам 1–2 курса</option></select></p>
-      <p class="lead-form__row"><label for="lead-message">Что нужно сделать?</label><textarea id="lead-message" name="message" rows="3" required maxlength="2000"></textarea></p>
-      <div class="lead-form__hp" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn btn--accent" type="submit">Отправить заявку</button>
-    </form>
-    <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="{{ get_url(path='privacy') }}">обработкой данных</a>.</p>
+    <div class="contacts__cta">
+      <a class="btn btn--accent" href="/lead-it/">Заявка на IT-услуги</a>
+      <a class="btn btn--outline" href="/lead-tutoring/">Записаться на диагностику</a>
+    </div>
+    <p class="note">Заявки для проектов и аварий — отдельно; занятия и консультации — отдельно.</p>
     <ul class="contacts__list">
       {% if config.extra.email %}<li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>{% endif %}
       {% if config.extra.phone %}<li><span>Телефон</span><a href="{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>{% endif %}
