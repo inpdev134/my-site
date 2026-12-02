@@ -33,8 +33,8 @@
     {
       "@type": "Person",
       "@id": "{{ config.base_url }}#person",
-      "name": "Иван Николаевич Попов",
-      "alternateName": "inpdev",
+      "name": {{ config.extra.owner_name_full | json_encode | safe }},
+      "alternateName": {{ config.extra.name | json_encode | safe }},
       "jobTitle": {{ config.extra.home_hero_role | json_encode | safe }},
       "description": {{ config.description | json_encode | safe }},
       "url": "{{ config.base_url }}",
@@ -56,7 +56,7 @@
     {
       "@type": "ProfessionalService",
       "@id": "{{ config.base_url }}#business",
-      "name": "inpdev — Иван Николаевич Попов",
+      "name": "{{ config.extra.name }} — {{ config.extra.owner_name_full }}",
       "url": "{{ config.base_url }}",
       "founder": { "@id": "{{ config.base_url }}#person" },
       "address": {
@@ -85,7 +85,7 @@
   <div class="wrap hero-home__grid">
     <div class="hero-home__intro">
       <p class="hero-home__status"><span class="dot dot--ok" aria-hidden="true"></span>{{ config.extra.home_hero_kicker }}</p>
-      <h1 id="profile-title">Иван Попов<span class="hero-home__dash" aria-hidden="true"> — </span><span class="alias">inpdev</span></h1>
+      <h1 id="profile-title">{{ config.extra.owner_name_short }}<span class="hero-home__dash" aria-hidden="true"> — </span><span class="alias">{{ config.extra.name }}</span></h1>
       <p class="hero-home__role">{{ config.extra.home_hero_role }}</p>
       <p class="hero-home__lede">{{ config.extra.subhead }}</p>
       <div class="hero-home__actions">

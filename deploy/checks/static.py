@@ -4,11 +4,20 @@ from pathlib import Path
 import json
 import re
 import sys
+import tomllib
 from html.parser import HTMLParser
 
 _here = Path(__file__).resolve()
 ROOT = _here.parents[2] if len(_here.parents) > 2 else Path("/")
 PUB = ROOT / "public"
+_cfg = _here.parent / "config.toml"
+if not _cfg.exists():
+    _cfg = ROOT / "config.toml"
+with _cfg.open("rb") as _fh:
+    CFG = tomllib.load(_fh)
+EXTRA = CFG["extra"]
+OWNER_SHORT = EXTRA["owner_name_short"]
+OWNER_FULL = EXTRA["owner_name_full"]
 
 PALETTE = {
     "bg": "#15181E", "surface": "#1C2027", "surface-2": "#222732",
@@ -128,7 +137,7 @@ def check_home_jsonld(ld, c):
             problems.append(f"WebPage hasPart = {parts}")
 
     if person:
-        if person.get("name") != "Иван Николаевич Попов":
+        if person.get("name") != OWNER_FULL:
             problems.append(f"Person name = {person.get('name')}")
         if person.get("alternateName") != "inpdev":
             problems.append(f"Person alternateName = {person.get('alternateName')}")
@@ -226,7 +235,7 @@ def main():
         failures.append(f"inline handlers = {c.inline}")
     if len(c.description) > 160:
         failures.append(f"description length = {len(c.description)}")
-    if c.title != "Иван Николаевич Попов — inpdev":
+    if c.title != CFG["title"]:
         failures.append(f"title = {c.title}")
     for img in c.imgs:
         if "width" not in img or "height" not in img:
@@ -250,7 +259,7 @@ def main():
             failures.extend(check_home_jsonld(ld, c))
 
     for marker in (
-        "Иван Николаевич Попов", "Ник: inpdev", "https://github.com/inpdev134",
+        OWNER_FULL, "Ник: inpdev", "https://github.com/inpdev134",
         "form-action 'self'", 'href="/lead/"', 'href="/tutoring/"',
         "body class=\"home\"", '<meta name="theme-color" content="#0E0A18">',
     ):

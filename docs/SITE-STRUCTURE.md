@@ -64,3 +64,5 @@ cd /home/nevermind/Projects/inpdev134.ru && BUILD_UID=$(id -u) BUILD_GID=$(id -g
 Минификатор и скрипт сборки вшиты в образ builder (COPY): после правки deploy/minify_html.py или deploy/build-site.sh сначала docker compose --profile build build builder, иначе изменения не попадут в сборку. Минификатор сохраняет закрывающий p перед строчным элементом (иначе цена и кнопка в .dir-card проваливаются в абзац).
 
 Кэширование: nginx отдаёт /main.css с Cache-Control immutable на год, имя файла не версионировано — после изменения стилей браузер не обновит CSS (дефект развёртывания, требует решения: версионирование имени файла или must-revalidate для css). При ручной проверке — обходить кэш.
+
+Имя владельца: config.extra.owner_name_short (Иван Попов — h1 главной, заглушка stub.html) и config.extra.owner_name_full (Попов Иван Николаевич — JSON-LD Person и ProfessionalService). В шаблонах и front matter имя буквами не писать; тексты формулировать в именительном падеже (Tera не склоняет). deploy/checks читают ожидаемое имя из config.toml.

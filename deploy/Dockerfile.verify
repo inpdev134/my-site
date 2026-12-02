@@ -3,5 +3,6 @@ RUN apk add --no-cache chromium
 RUN pip install --no-cache-dir websocket-client
 COPY deploy/checks/static.py /checks/static.py
 COPY deploy/checks/dynamic.py /checks/dynamic.py
+COPY config.toml /checks/config.toml
 WORKDIR /checks
 CMD ["sh", "-c", "python static.py && python dynamic.py"]

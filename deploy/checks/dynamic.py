@@ -5,13 +5,27 @@ import os
 import subprocess
 import sys
 import time
+import tomllib
 import urllib.request
+from pathlib import Path
 
 from websocket import create_connection
 
 URL = os.environ.get("SITE_URL", "https://site/")
 WIDTHS = [360, 768, 1280, 1920]
 CDP = "http://127.0.0.1:9222"
+
+_here = Path(__file__).resolve()
+ROOT = _here.parents[2] if len(_here.parents) > 2 else Path("/")
+_cfg = _here.parent / "config.toml"
+if not _cfg.exists():
+    _cfg = ROOT / "config.toml"
+with _cfg.open("rb") as _fh:
+    CFG = tomllib.load(_fh)
+EXTRA = CFG["extra"]
+OWNER_SHORT = EXTRA["owner_name_short"]
+OWNER_FULL = EXTRA["owner_name_full"]
+OWNER_H1 = OWNER_SHORT + " — " + EXTRA["name"]
 
 
 class Chrome:
@@ -119,7 +133,7 @@ def main():
               text: document.body.innerText,
               links: [...document.querySelectorAll('.profile-links__nav a, .nav a')].map(a => a.getAttribute('href'))
             }))()""")
-            if profile["h1"] != 1 or profile["name"] != "Иван Николаевич Попов":
+            if profile["h1"] != 1 or profile["name"] != OWNER_H1:
                 failures.append(f"{width}px: profile H1 = {profile}")
             if "Ник: inpdev" not in profile["text"] or "inpdev" not in profile["text"]:
                 failures.append(f"{width}px: profile info missing")

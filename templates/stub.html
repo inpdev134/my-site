@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>inpdev — сайт в разработке</title>
-  <meta name="description" content="inpdev.ru — личный сайт Ивана Попова (inpdev): IT-услуги и наставничество. Сайт находится в разработке.">
+  <meta name="description" content="inpdev.ru — личный сайт: {{ config.extra.owner_name_short }} ({{ config.extra.name }}), IT-услуги и наставничество. Сайт находится в разработке.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0E0A18">
@@ -17,7 +17,7 @@
       <p class="stub__status"><span class="stub__dot" aria-hidden="true"></span>Сайт в разработке</p>
       <h1 class="stub__title">inpdev<span class="stub__dotmark">.</span></h1>
       <p class="stub__text">
-        Личный сайт Ивана Попова: инженерные IT-услуги (бэкенд, серверы, базы данных)
+        Личный сайт: {{ config.extra.owner_name_short }} ({{ config.extra.name }}) — инженерные IT-услуги (бэкенд, серверы, базы данных)
         и IT-наставничество. Здесь скоро появится полноценная версия.
       </p>
       <ul class="stub__links" role="list">
