@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block body_class %}it{% endblock body_class %}
+{% block theme_color %}#0E0A18{% endblock theme_color %}
+{% block title %}{{ page.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block canonical %}{{ page.permalink }}{% endblock canonical %}
+{% block og_title %}{{ page.title }}{% endblock og_title %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
+{% block og_url %}{{ page.permalink }}{% endblock og_url %}
+{% block twitter_title %}{{ page.title }}{% endblock twitter_title %}
+{% block twitter_description %}{{ page.description }}{% endblock twitter_description %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.permalink }}#webpage",
+      "url": "{{ page.permalink }}",
+      "name": {{ page.title | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "inLanguage": "ru-RU",
+      "isPartOf": { "@id": "{{ config.base_url }}#website" },
+      "about": { "@id": "{{ page.permalink }}#service" },
+      "breadcrumb": { "@id": "{{ page.permalink }}#breadcrumb" }
+    },
+    {
+      "@type": "Service",
+      "@id": "{{ page.permalink }}#service",
+      "name": {{ page.title | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "serviceType": {{ page.extra.service_type | json_encode | safe }},
+      "url": "{{ page.permalink }}",
+      "provider": { "@id": "{{ config.base_url }}#business" },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": {{ config.extra.it_hero_kicker | json_encode | safe }},
+        "itemListElement": [{% set_global n = 0 %}{% for p in config.extra.prices %}{% if p.group == page.extra.price_group %}{% if n > 0 %},{% endif %}
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": {{ p.name | json_encode | safe }} },
+            "priceCurrency": "RUB",{% if p.from %}
+            "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "RUB", "minPrice": {{ p.value }} }{% else %}
+            "price": {{ p.value }}{% endif %}
+          }{% set_global n = 1 %}{% endif %}{% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ config.base_url }}#business",
+      "name": "inpdev — Иван Николаевич Попов",
+      "url": "{{ config.base_url }}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page.permalink }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "{{ config.base_url }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ config.extra.it_hero_kicker | json_encode | safe }}, "item": "{{ page.permalink }}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock head_extra %}
+
+{% block content %}
+{# 1. Герой: заголовок, лид, кнопки, карточка фактов со стеком #}
+<section class="l-hero it-hero" aria-labelledby="it-title">
+  <img class="it-hero__mark" src="{{ config.extra.assets.tuning_fork }}" width="380" height="380" alt="" aria-hidden="true">
+  <div class="wrap l-hero__grid">
+    <div class="l-hero__main">
+      <p class="l-kicker">{{ config.extra.it_hero_kicker }}</p>
+      <h1 class="l-hero__title" id="it-title">{{ config.extra.it_hero_title }}</h1>
+      <p class="l-hero__lede">{{ config.extra.it_hero_lede }}</p>
+      <div class="l-hero__actions">
+        <a class="btn btn--accent" href="#request">{{ config.extra.it_hero_cta }}</a>
+        <a class="btn btn--outline" href="#steps">{{ config.extra.it_hero_cta_secondary }}</a>
+      </div>
+    </div>
+    <aside class="l-hero__aside" aria-label="Кратко об услугах">
+      <ul class="l-facts">
+        {% for f in config.extra.it_facts %}
+        <li class="l-fact"><span class="l-fact__value">{{ f.value }}</span><span class="l-fact__label">{{ f.label }}</span></li>
+        {% endfor %}
+      </ul>
+      <ul class="l-tags" aria-label="Основной стек">
+        {% for t in config.extra.it_stack %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{# 2. Услуги #}
+<section class="l-section it-services" id="services" aria-labelledby="it-services-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.it_services_kicker }}</p>
+      <h2 id="it-services-title">{{ config.extra.it_services_title }}</h2>
+      <p class="l-section__lead">{{ config.extra.it_services_lead }}</p>
+    </div>
+    <div class="l-grid">
+      {% for svc in config.extra.it_services %}
+      <article class="l-card">
+        <span class="l-card__num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+        <h3 class="l-card__title">{{ svc.title }}</h3>
+        {% if svc.audience %}<p class="l-card__aud">{{ svc.audience }}</p>{% endif %}
+        <ul class="l-card__list">
+          {% for item in svc.items %}
+          <li><img class="wave-marker" src="{{ config.extra.assets.waves_marker }}" width="20" height="20" alt="" aria-hidden="true"><span>{{ item }}</span></li>
+          {% endfor %}
+        </ul>
+        {% if svc.price %}<p class="l-card__price">{{ svc.price }}</p>{% endif %}
+        <a class="l-card__cta" href="#request">Обсудить</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 3. Как проходит работа #}
+<section class="l-section l-section--tight" id="steps" aria-labelledby="it-steps-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.it_steps_kicker }}</p>
+      <h2 id="it-steps-title">{{ config.extra.it_steps_title }}</h2>
+    </div>
+    <ol class="l-steps">
+      {% for s in config.extra.steps_it %}
+      <li class="l-step">
+        <span class="l-step__num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+        <h3 class="l-step__title">{{ s.title }}</h3>
+        <p class="l-step__text">{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 4. Кейсы #}
+<section class="l-section l-section--tight it-cases" id="cases" aria-labelledby="it-cases-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.it_cases_kicker }}</p>
+      <h2 id="it-cases-title">{{ config.extra.it_cases_title }}</h2>
+    </div>
+    <div class="l-cases">
+      {% for p in config.extra.proofs %}{% if p.group == "it" %}
+      <article class="l-case">
+        <p class="l-case__task">{{ p.task }}</p>
+        <p class="l-case__solution">{{ p.solution }}</p>
+        <p class="l-case__result">{{ p.result }}</p>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 5. Цены #}
+<section class="l-section l-section--tight" id="prices" aria-labelledby="it-prices-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.it_prices_kicker }}</p>
+      <h2 id="it-prices-title">{{ config.extra.it_prices_title }}</h2>
+    </div>
+    <ul class="l-prices">
+      {% for p in config.extra.prices %}{% if p.group == "it" %}
+      <li class="l-price"><span class="l-price__name">{{ p.name }}</span><span class="l-price__value">{{ p.price }}</span></li>
+      {% endif %}{% endfor %}
+    </ul>
+    <p class="l-prices__note">{{ config.extra.it_prices_note }}</p>
+  </div>
+</section>
+
+{# 6. Вопросы #}
+<section class="l-section l-section--tight" id="faq" aria-labelledby="it-faq-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.it_faq_kicker }}</p>
+      <h2 id="it-faq-title">{{ config.extra.it_faq_title }}</h2>
+    </div>
+    <div class="l-faq">
+      {% for f in config.extra.faq %}{% if f.scope == "it" or f.scope == "all" %}
+      <details class="l-faq__item">
+        <summary class="l-faq__q">{{ f.q }}</summary>
+        <p class="l-faq__a">{{ f.a }}</p>
+      </details>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 7. Заявка #}
+<section class="l-cta" id="request" aria-labelledby="it-cta-title">
+  <div class="wrap l-cta__grid">
+    <div class="l-cta__text">
+      <p class="l-kicker">{{ config.extra.it_hero_kicker }}</p>
+      <h2 class="l-cta__title" id="it-cta-title">{{ config.extra.it_cta_title }}</h2>
+      <p class="l-cta__lead">{{ config.extra.it_cta_text }}</p>
+      <p class="l-cta__note">{{ config.extra.location_line }} · {{ config.extra.legacy }}</p>
+    </div>
+    <div class="l-cta__form">
+      {% include "partials/lead-form.html" %}
+      {% include "partials/lead-note.html" %}
+    </div>
+  </div>
+</section>
+{% endblock content %}
+
+{% block footer %}
+<div class="wrap">
+  <img class="footer-runes" src="{{ config.extra.assets.runes_strip }}" width="1200" height="40" alt="" aria-hidden="true">
+</div>
+{{ super() }}
+{% endblock footer %}

@@ -32,7 +32,14 @@ def minify(path: Path) -> None:
     html = re.sub(r">\s+<", "><", html)
     html = re.sub(r"[ \t\r\f\v]+", " ", html)
     html = html.replace("\n", "")
-    html = re.sub(r"</(?:li|p|td|tr)>", "", html)
+    # Optional end tags are safe to drop only when the next token cannot be
+    # absorbed by the still-open element. For <p> that means a block-level
+    # start tag or the parent end tag; an inline element (span, a, img...)
+    # would otherwise be swallowed into the paragraph. </li> is kept when
+    # followed by anything other than another <li> or the parent end tag.
+    html = re.sub(r"</p>(?=<(?:p|ul|ol|li|div|section|article|aside|figure|figcaption|form|details|summary|blockquote|table|h[1-6]|dl|dt|dd|hr|/))", "", html)
+    html = re.sub(r"</li>(?=<(?:li|/))", "", html)
+    html = re.sub(r"</(?:td|tr)>", "", html)
 
     for index, block in enumerate(blocks):
         html = html.replace(f"\x00LD{index}\x00", block)

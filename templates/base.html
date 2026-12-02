@@ -28,29 +28,34 @@
   {% block head_extra %}{% endblock head_extra %}
 </head>
 <body class="{% block body_class %}{% endblock body_class %}">
+{% set comps = [] %}
+{% if page is defined %}{% set comps = page.components %}{% endif %}
+{% if section is defined %}{% set comps = section.components %}{% endif %}
+{% set nav_root = "./" %}
+{% if comps | length > 0 %}{% set nav_root = "../" %}{% endif %}
   <a class="skip-link" href="#main">К содержимому</a>
 
   <header class="site-header">
     <div class="wrap header__inner">
-      <a class="wordmark" href="{{ config.base_url }}" aria-label="inpdev — на главную">inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>
+      <a class="wordmark" href="{{ nav_root }}" aria-label="inpdev — на главную">{% block brand_extra %}<img class="brand-fork" src="{{ config.extra.assets.tuning_fork }}" width="22" height="22" alt="" aria-hidden="true">{% endblock brand_extra %}inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>
 
       <nav class="nav" aria-label="Основная навигация">
-        <a href="{{ config.base_url }}">Главная</a>
+        <a href="{{ nav_root }}">Главная</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ config.base_url }}lead/">IT-услуги</a>
+        <a href="{{ nav_root }}it/">IT-услуги</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ config.base_url }}tutoring/">Наставничество</a>
+        <a href="{{ nav_root }}tutoring/">Наставничество</a>
         <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ config.base_url }}#contacts">Контакты</a>
+        <a href="{{ nav_root }}#contacts">Контакты</a>
       </nav>
 
       <details class="mobile-menu">
         <summary>Меню</summary>
         <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
-          <a href="{{ config.base_url }}">Главная</a>
-          <a href="{{ config.base_url }}lead/">IT-услуги</a>
-          <a href="{{ config.base_url }}tutoring/">Наставничество</a>
-          <a href="{{ config.base_url }}#contacts">Контакты</a>
+          <a href="{{ nav_root }}">Главная</a>
+          <a href="{{ nav_root }}it/">IT-услуги</a>
+          <a href="{{ nav_root }}tutoring/">Наставничество</a>
+          <a href="{{ nav_root }}#contacts">Контакты</a>
         </nav>
       </details>
     </div>
@@ -58,13 +63,15 @@
 
   <main id="main">{% block content %}{% endblock content %}</main>
 
+  {% block footer %}
   <footer class="site-footer">
     <div class="wrap footer__inner">
       <p>{{ config.extra.legacy }}{% if config.extra.inn %} · ИНН {{ config.extra.inn }}{% endif %}</p>
       {% if config.extra.github %}<p><a href="{{ config.extra.github }}">GitHub: inpdev134</a></p>{% endif %}
-      <p><a href="{{ get_url(path='privacy') }}">Политика обработки данных</a></p>
+      <p><a href="{{ nav_root }}privacy/">Политика обработки данных</a></p>
       <p>© {{ config.extra.copyright_year }} {{ config.extra.name }}</p>
     </div>
   </footer>
+  {% endblock footer %}
 </body>
 </html>

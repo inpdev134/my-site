@@ -26,7 +26,7 @@
       "isPartOf": { "@id": "{{ config.base_url }}#website" },
       "about": { "@id": "{{ config.base_url }}#person" },
       "hasPart": [
-        { "@id": "{{ config.base_url }}lead/#service" },
+        { "@id": "{{ config.base_url }}it/#service" },
         { "@id": "{{ config.base_url }}tutoring/#service" }
       ]
     },
@@ -35,11 +35,11 @@
       "@id": "{{ config.base_url }}#person",
       "name": "Иван Николаевич Попов",
       "alternateName": "inpdev",
-      "jobTitle": "Инженер-программист, IT-наставник и репетитор по информатике",
+      "jobTitle": {{ config.extra.home_hero_role | json_encode | safe }},
       "description": {{ config.description | json_encode | safe }},
       "url": "{{ config.base_url }}",
-      "image": "{{ config.base_url }}img/og.jpg",
-      "address": {
+{% if config.extra.portrait.webp %}      "image": "{{ config.base_url }}{{ config.extra.portrait.webp | trim }}",
+{% endif %}      "address": {
         "@type": "PostalAddress",
         "addressLocality": "{{ config.extra.city }}",
         "addressRegion": "{{ config.extra.region }}",
@@ -47,20 +47,17 @@
       },
       "worksFor": { "@id": "{{ config.base_url }}#business" },
       "knowsAbout": [
-        "Python", "PHP", "Rust", "PostgreSQL", "Docker",
-        "бэкенд-разработка", "администрирование серверов",
-        "информатика", "ЕГЭ и ОГЭ", "IT-наставничество"
-      ]{% if config.extra.email %},
-      "email": "{{ config.extra.email }}"{% endif %}{% if config.extra.phone %},
-      "telephone": "{{ config.extra.phone }}"{% endif %},
-      "sameAs": [{% if config.extra.telegram %}"{{ config.extra.telegram }}"{% if config.extra.github %},{% endif %}{% endif %}{% if config.extra.github %}"{{ config.extra.github }}"{% endif %}]
+{% set_global k = 0 %}{% for item in config.extra.knows_about %}{% if k > 0 %},{% endif %}        {{ item | json_encode | safe }}{% set_global k = 1 %}{% endfor %}
+      ],{% if config.extra.email %}
+      "email": "{{ config.extra.email }}",{% endif %}{% if config.extra.phone %}
+      "telephone": "{{ config.extra.phone }}",{% endif %}
+      "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]
     },
     {
       "@type": "ProfessionalService",
       "@id": "{{ config.base_url }}#business",
       "name": "inpdev — Иван Николаевич Попов",
       "url": "{{ config.base_url }}",
-      "image": "{{ config.base_url }}img/og.jpg",
       "founder": { "@id": "{{ config.base_url }}#person" },
       "address": {
         "@type": "PostalAddress",
@@ -72,10 +69,10 @@
         { "@type": "City", "name": "{{ config.extra.city }}" },
         { "@type": "City", "name": "{{ config.extra.city2 }}" },
         { "@type": "Country", "name": "Россия" }
-      ]{% if config.extra.phone %},
-      "telephone": "{{ config.extra.phone }}"{% endif %}{% if config.extra.email %},
-      "email": "{{ config.extra.email }}"{% endif %},
-      "sameAs": [{% if config.extra.telegram %}"{{ config.extra.telegram }}"{% if config.extra.github %},{% endif %}{% endif %}{% if config.extra.github %}"{{ config.extra.github }}"{% endif %}]
+      ],{% if config.extra.phone %}
+      "telephone": "{{ config.extra.phone }}",{% endif %}{% if config.extra.email %}
+      "email": "{{ config.extra.email }}",{% endif %}
+      "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]
     }
   ]
 }
@@ -83,104 +80,121 @@
 {% endblock head_extra %}
 
 {% block content %}
-{# 0. Тёмный «хлеб» с двумя услугами — сразу после шапки, в фиолетовой теме главной #}
-<nav class="svc-strip" aria-label="Услуги">
-  <div class="wrap svc-strip__inner">
-    <a class="svc-strip__item" href="{{ config.base_url }}lead/">
-      <span class="svc-strip__num" aria-hidden="true">01</span>
-      <span class="svc-strip__name">IT-услуги</span>
-      <span class="svc-strip__desc">Бэкенд · PostgreSQL · серверы</span>
-      <span class="svc-strip__arrow" aria-hidden="true">→</span>
-    </a>
-    <span class="svc-strip__sep" aria-hidden="true"></span>
-    <a class="svc-strip__item" href="{{ config.base_url }}tutoring/">
-      <span class="svc-strip__num" aria-hidden="true">02</span>
-      <span class="svc-strip__name">Наставничество</span>
-      <span class="svc-strip__desc">ЕГЭ/ОГЭ · вход в IT</span>
-      <span class="svc-strip__arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-</nav>
-
-{# 1. Первый экран: кто я и чем помогаю #}
+{# 1. Герой визитки: кто я и чем занимаюсь #}
 <section class="section hero-home" id="profile" aria-labelledby="profile-title">
   <div class="wrap hero-home__grid">
     <div class="hero-home__intro">
-      <p class="hero-home__status"><span class="dot" aria-hidden="true"></span>{{ config.extra.location_line }}</p>
-      <h1 id="profile-title">Привет, я&nbsp;Иван Попов<span class="hero-home__dash" aria-hidden="true"> —</span> <span class="hero-home__alias">inpdev</span></h1>
-      <p class="hero-home__role">Инженер-программист и&nbsp;IT-наставник</p>
-      <p class="hero-home__lede">Пишу и&nbsp;чиню бэкенд, разбираюсь с&nbsp;PostgreSQL и&nbsp;серверами, а&nbsp;ещё помогаю школьникам и&nbsp;студентам войти в&nbsp;IT. Работаю в&nbsp;Туле, Новомосковске и&nbsp;онлайн по&nbsp;всей России.</p>
-      <div class="hero-home__tags" role="list" aria-label="Основной стек">
-        <span role="listitem">Python</span><span role="listitem">PHP</span><span role="listitem">Rust</span><span role="listitem">PostgreSQL</span><span role="listitem">Docker</span><span role="listitem">10+&nbsp;лет опыта</span>
-      </div>
+      <p class="hero-home__status"><span class="dot dot--ok" aria-hidden="true"></span>{{ config.extra.home_hero_kicker }}</p>
+      <h1 id="profile-title">Иван Попов<span class="hero-home__dash" aria-hidden="true"> — </span><span class="alias">inpdev</span></h1>
+      <p class="hero-home__role">{{ config.extra.home_hero_role }}</p>
+      <p class="hero-home__lede">{{ config.extra.subhead }}</p>
       <div class="hero-home__actions">
-        <a class="btn btn--accent" href="{{ config.base_url }}lead/">IT-услуги</a>
-        <a class="btn btn--outline" href="{{ config.base_url }}tutoring/">Наставничество</a>
+        <a class="btn btn--accent" href="./it/">{{ config.extra.cta_secondary }}</a>
+        <a class="btn btn--outline" href="./tutoring/">{{ config.extra.home_tutoring_title }}</a>
       </div>
     </div>
-
-    <aside class="terminal" aria-label="Краткая справка обо мне">
-      <div class="terminal__bar" aria-hidden="true">
-        <span class="terminal__dots"><i></i><i></i><i></i></span>
-        <span class="terminal__title">whoami</span>
-      </div>
-      <pre class="terminal__body"><code><span class="cmd">$ whoami</span>
-<span class="out">Иван Николаевич Попов</span>
-<span class="cmd">$ cat роль.txt</span>
-<span class="out">бэкенд · базы данных · серверы
-наставник по IT и информатике</span>
-<span class="cmd">$ ./experience --count</span>
-<span class="out">10+ лет в разработке</span>
-<span class="cmd">$ whereis me</span>
-<span class="out">Тула · Новомосковск · онлайн</span></code></pre>
+    <aside class="hero-home__aside" aria-label="Кратко обо мне">
+      <ul class="l-facts">
+        {% for f in config.extra.who_facts %}
+        <li class="l-fact"><span class="l-fact__value">{{ f.value }}</span><span class="l-fact__label">{{ f.label }}</span></li>
+        {% endfor %}
+      </ul>
     </aside>
   </div>
 </section>
 
-{# 2. Чем могу помочь: две линии деятельности #}
-<section class="section section--tight what" id="sections" aria-labelledby="what-title">
+{# 2. Кто я: фото и текст #}
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <figure class="about__portrait">
+      {% if config.extra.portrait.webp or config.extra.portrait.avif %}
+      <picture>
+        {% if config.extra.portrait.avif %}<source type="image/avif" srcset="{{ config.extra.portrait.avif }}">{% endif %}
+        <img src="{{ config.extra.portrait.webp | default(value=config.extra.portrait.avif) }}" width="{{ config.extra.portrait.width }}" height="{{ config.extra.portrait.height }}" loading="lazy" alt="{{ config.extra.portrait.alt }}">
+      </picture>
+      {% else %}
+      <div class="about__portrait-fallback" aria-hidden="true">
+        <img src="{{ config.extra.assets.waves }}" width="320" height="48" alt="">
+        <span>Фотография появится позже</span>
+      </div>
+      {% endif %}
+    </figure>
+    <div class="about__col">
+      <p class="kicker">{{ config.extra.home_who_kicker }}</p>
+      <h2 id="about-title">{{ config.extra.home_who_title }}</h2>
+      <div class="about__text">
+        <p>{{ config.extra.about_text }}</p>
+        <p>{{ config.extra.home_who_more }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# 3. Направления: два входа на разделы #}
+<section class="section section--tight dirs" id="directions" aria-labelledby="dirs-title">
   <div class="wrap">
-    <p class="what__kicker">Чем занимаюсь</p>
-    <h2 id="what-title">Две линии работы</h2>
-    <div class="what__grid">
-      <a class="what__card" href="{{ config.base_url }}lead/">
-        <span class="what__num" aria-hidden="true">01</span>
-        <h3>IT-услуги</h3>
-        <p>Бэкенд и&nbsp;API, парсеры и&nbsp;автоматизация, PostgreSQL, администрирование серверов и&nbsp;разбор проблем. От&nbsp;консультации до&nbsp;готового решения.</p>
-        <span class="what__cta">Смотреть услуги <span aria-hidden="true">→</span></span>
+    <p class="kicker">{{ config.extra.home_dirs_kicker }}</p>
+    <h2 id="dirs-title">{{ config.extra.home_dirs_title }}</h2>
+    <div class="dirs__grid">
+      <a class="dir-card" href="./it/">
+        <span class="dir-card__num" aria-hidden="true">01</span>
+        <h3 class="dir-card__title">{{ config.extra.home_it_title }}</h3>
+        <p class="dir-card__desc">{{ config.extra.home_it_desc }}</p>
+        <span class="dir-card__price">{{ config.extra.home_it_price }}</span>
+        <span class="dir-card__cta">Подробнее <span aria-hidden="true">→</span></span>
       </a>
-      <a class="what__card" href="{{ config.base_url }}tutoring/">
-        <span class="what__num" aria-hidden="true">02</span>
-        <h3>Наставничество и&nbsp;репетиторство</h3>
-        <p>Выбор IT-направления, подготовка к&nbsp;ЕГЭ и&nbsp;ОГЭ по&nbsp;информатике, помощь студентам 1–2&nbsp;курса и&nbsp;сопровождение до&nbsp;первой работы.</p>
-        <span class="what__cta">Подробнее <span aria-hidden="true">→</span></span>
+      <a class="dir-card" href="./tutoring/">
+        <span class="dir-card__num" aria-hidden="true">02</span>
+        <h3 class="dir-card__title">{{ config.extra.home_tutoring_title }}</h3>
+        <p class="dir-card__desc">{{ config.extra.home_tutoring_desc }}</p>
+        <span class="dir-card__price">{{ config.extra.home_tutoring_price }}</span>
+        <span class="dir-card__cta">Подробнее <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-{# 3. Мини-био #}
-<section class="section story" aria-labelledby="story-title">
-  <div class="wrap story__grid">
-    <h2 id="story-title">Коротко о&nbsp;себе</h2>
-    <div class="story__text">
-      <p>{{ config.extra.about_text }}</p>
-      <p class="story__music">{{ config.extra.about_music }}.</p>
-    </div>
+{# 4. Вне кода: музыка #}
+{% if config.extra.music_url %}
+<section class="section section--tight music" id="music" aria-labelledby="music-title">
+  <div class="wrap">
+    <aside class="music-card">
+      <img class="music-card__fork" src="{{ config.extra.assets.tuning_fork }}" width="24" height="24" alt="" aria-hidden="true">
+      <div>
+        <p class="kicker">{{ config.extra.home_music_kicker }}</p>
+        <h2 class="music-card__title" id="music-title">{{ config.extra.music_card_title }}</h2>
+        <p class="music-card__text">{{ config.extra.about_music }}</p>
+        <a class="music-card__cta" href="{{ config.extra.music_url }}" target="_blank" rel="noopener">{{ config.extra.music_card_cta }} <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
   </div>
 </section>
+{% endif %}
 
-{# 4. Контакты #}
+{# 5. Контакты #}
 <section class="section section--tight profile-contacts" id="contacts" aria-labelledby="contacts-title">
   <div class="wrap">
-    <h2 id="contacts-title">Написать мне</h2>
+    <p class="kicker">{{ config.extra.home_contacts_kicker }}</p>
+    <h2 id="contacts-title">{{ config.extra.home_contacts_title }}</h2>
+{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email %}
+{% if has_contacts %}
     <ul class="contacts__list">
-      {% if config.extra.telegram %}<li><span>Telegram</span><a href="{{ config.extra.telegram }}">Быстрее всего</a></li>{% endif %}
-      {% if config.extra.email %}<li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>{% endif %}
-      {% if config.extra.phone %}<li><span>Телефон</span><a href="{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>{% endif %}
-      {% if config.extra.github %}<li><span>GitHub</span><a href="{{ config.extra.github }}">inpdev134</a></li>{% endif %}
-    </ul>
+{% if config.extra.telegram %}      <li><span>Telegram</span><a href="{{ config.extra.telegram }}" target="_blank" rel="noopener">Написать</a></li>
+{% endif %}{% if config.extra.max_url %}      <li><span>MAX</span><a href="{{ config.extra.max_url }}" target="_blank" rel="noopener">Написать</a></li>
+{% endif %}{% if config.extra.vk_url %}      <li><span>VK</span><a href="{{ config.extra.vk_url }}" target="_blank" rel="noopener">Написать</a></li>
+{% endif %}{% if config.extra.email %}      <li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+{% endif %}    </ul>
+{% else %}
+    <p class="contacts-empty">Контакты скоро появятся — напишите через форму на странице направления.</p>
+{% endif %}
     <p class="contacts__place">{{ config.extra.location_line }}</p>
   </div>
 </section>
 {% endblock content %}
+
+{% block footer %}
+<div class="wrap">
+  <img class="footer-runes" src="{{ config.extra.assets.runes_strip }}" width="1200" height="40" alt="" aria-hidden="true">
+</div>
+{{ super() }}
+{% endblock footer %}

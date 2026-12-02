@@ -17,3 +17,8 @@ deploy/certs/*
 deploy/letsencrypt/*
 deploy/checks/out/
 !.gitkeep
+logo.jpeg
+*.bak
+.build/
+
+screenshots/
