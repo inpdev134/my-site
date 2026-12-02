@@ -1,0 +1,22 @@
+# Структурные ключи Zola (редко меняются, не редактируются в DataGrip).
+# Остальной контент ([extra] кроме assets, а также content/*.md) генерируется
+# deploy/content_export.py из локальной content БД (MySQL, порт 3307).
+
+base_url = "https://inpdev.ru/"
+title = "Иван Николаевич Попов — inpdev"
+description = "Иван Николаевич Попов (inpdev). Инженер-программист и IT-наставник. Тула, Новомосковск, онлайн. Бэкенд, PostgreSQL, серверы; информатика и IT-наставничество."
+default_language = "ru"
+compile_sass = true
+generate_sitemap = true
+build_search_index = false
+
+[extra.assets]
+css = "/main.css"
+favicon = "/img/favicon.svg"
+og = "/img/og.jpg"
+font_heading = "/fonts/onest-700.woff2"
+font_body = "/fonts/inter-400.woff2"
+tuning_fork = "/img/uzory-tuning-fork.svg"
+waves = "/img/uzory-waves.svg"
+waves_marker = "/img/uzory-waves-marker.svg"
+runes_strip = "/img/uzory-runes-strip.svg"

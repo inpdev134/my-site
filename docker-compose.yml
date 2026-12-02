@@ -47,6 +47,8 @@ services:
       MYSQL_DATABASE: inpdev
       MYSQL_USER: inpdev
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-demo-secret-change-me}
+    ports:
+      - "127.0.0.1:3307:3306"
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
@@ -62,6 +64,15 @@ services:
       dockerfile: deploy/Dockerfile.build
     image: inpdev-builder:local
     user: "${BUILD_UID:-1000}:${BUILD_GID:-1000}"
+    env_file:
+      - backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      CONTENT_ROOT: /site
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
       - .:/site
 
