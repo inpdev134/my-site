@@ -1,15 +1,21 @@
 <?php declare(strict_types=1);
 if (PHP_SAPI === 'cli') { http_response_code(403); exit('web only'); }
 
-const DB_HOST = '127.0.0.1';
-const DB_PORT = 3307;
-const DB_USER = 'inpdev';
-const DB_PASS = 'demo-secret-change-me';
-const DB_NAME = 'inpdev';
+function env(string $k, string $default): string {
+    $v = getenv($k);
+    return ($v === false || $v === '') ? $default : $v;
+}
 
 function db(): PDO {
-    $p = new PDO('mysql:host='.DB_HOST.';port='.DB_PORT.';dbname='.DB_NAME.';charset=utf8mb4',
-        DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+    // Через nginx (docker-стек) DB задаётся fastcgi-параметрами (см. deploy/nginx.conf).
+    // При локальном запуске php -S — localhost:3307.
+    $host = env('ADMIN_DB_HOST', env('DB_HOST', '127.0.0.1'));
+    $port = env('ADMIN_DB_PORT', env('DB_PORT', '3307'));
+    $user = env('ADMIN_DB_USER', env('DB_USER', 'inpdev'));
+    $pass = env('ADMIN_DB_PASS', env('DB_PASS', 'demo-secret-change-me'));
+    $name = env('ADMIN_DB_NAME', env('DB_NAME', 'inpdev'));
+    $p = new PDO('mysql:host='.$host.';port='.$port.';dbname='.$name.';charset=utf8mb4',
+        $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     $p->exec('SET NAMES utf8mb4');
     return $p;
 }
@@ -49,13 +55,13 @@ if ($method === 'POST') {
             if (str_starts_with($key, 'faq_ids_')) continue;
             if (str_starts_with($key, 'faq_sort_')) continue;
             if (str_starts_with($key, 'faq_q_')) {
-                $id = (int) substr($key, 8);
+                $id = (int) substr($key, 6);
                 $q = (string) $v;
                 $st = $pdo->prepare('UPDATE faq SET q = ? WHERE id = ?');
                 $st->execute([$q, $id]);
             }
             if (str_starts_with($key, 'faq_a_')) {
-                $id = (int) substr($key, 8);
+                $id = (int) substr($key, 6);
                 $a = (string) $v;
                 $st = $pdo->prepare('UPDATE faq SET a = ? WHERE id = ?');
                 $st->execute([$a, $id]);

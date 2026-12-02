@@ -13,6 +13,7 @@ services:
       - "8100:8100"
     volumes:
       - ./public:/usr/share/nginx/html:ro
+      - ./deploy/admin:/var/www/admin:ro
       - ./deploy/nginx.conf:/etc/nginx/http.d/default.conf:ro
       - ./deploy/headers.conf:/etc/nginx/snippets/headers.conf:ro
       - ./deploy/lead-location.conf:/etc/nginx/snippets/lead-location.conf:ro
@@ -35,6 +36,9 @@ services:
       APP_URL: ${APP_URL:-https://inpdev.ru}
       APP_ALLOWED_HOSTS: ${APP_ALLOWED_HOSTS:-inpdev.ru,localhost,127.0.0.1,192.168.0.105}
       DB_HOST: db
+    volumes:
+      - ./deploy/admin:/var/www/admin:ro
+      - ./backend/routes/api.php:/app/routes/api.php:ro
     depends_on:
       db:
         condition: service_healthy
