@@ -269,7 +269,7 @@ def build_extra(settings, facts, services, steps, prices, cases, faq, lists, med
         "font_heading": "/fonts/onest-700.woff2", "font_body": "/fonts/inter-400.woff2",
         "tuning_fork": "/img/uzory-tuning-fork.svg", "waves": "/img/uzory-waves.svg",
         "waves_marker": "/img/uzory-waves-marker.svg", "runes_strip": "/img/uzory-runes-strip.svg",
-        "uzory_logo": "/img/uzory-logo.webp",
+        "uzory_logo": "/img/uzory-logo.png",
     }
 
     extra = {
