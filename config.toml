@@ -48,7 +48,7 @@ it_hero_cta = "Обсудить задачу"
 it_hero_cta_secondary = "Как проходит работа"
 it_services_kicker = "Услуги"
 it_services_title = "Что делаю"
-it_services_lead = "Три направления — от разового разбора до готового решения."
+it_services_lead = "От разового разбора до готового решения: инженерные направления и починка любительских проектов."
 it_steps_kicker = "Процесс"
 it_steps_title = "Как проходит работа"
 it_cases_kicker = "Кейсы"
@@ -114,10 +114,10 @@ poster_height = 720
 
 [extra.portrait]
 avif = ""
-webp = ""
+webp = "/img/portrait.webp"
 alt = "Портрет Ивана"
 width = 960
-height = 1200
+height = 1280
 
 [extra.assets]
 css = "/main.css"
@@ -183,6 +183,12 @@ title = "Серверы и деплой"
 audience = "Docker, VPS, CI/CD"
 price = "от 12 000 ₽"
 items = ["Настройка окружения и деплоя", "Мониторинг, алерты и healthcheck", "Разбор падений и узких мест"]
+
+[[extra.it_services]]
+title = "Помогу разобраться в коде, написанном без опыта, и привести проект в рабочее состояние"
+audience = "Разбор и починка любительских проектов, в том числе написанных с помощью ИИ: исправлю ошибки и заставлю работать как надо."
+price = ""
+items = []
 
 [[extra.services]]
 title = "Старшеклассникам"
