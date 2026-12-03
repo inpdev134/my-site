@@ -90,6 +90,20 @@ body::before {
   background: url("/img/grain.svg") repeat;
 }
 
+// Волны в фоне: тихий повторяющийся узор, не мешающий читать.
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .055;
+  background-image: url("/img/wave-bg.svg");
+  background-position: center top;
+  background-repeat: repeat;
+  background-size: 320px 96px;
+}
+
 body > * { position: relative; z-index: 1; }
 
 h1, h2, h3, h4 {
