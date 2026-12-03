@@ -13,9 +13,10 @@ services:
       - "8100:8100"
     volumes:
       - ./public:/usr/share/nginx/html:ro
-      - ./deploy/admin:/var/www/admin:ro
+      - ./backend/public:/var/www/laravel-public:ro
       - ./deploy/nginx.conf:/etc/nginx/http.d/default.conf:ro
       - ./deploy/headers.conf:/etc/nginx/snippets/headers.conf:ro
+      - ./deploy/headers-admin.conf:/etc/nginx/snippets/headers-admin.conf:ro
       - ./deploy/lead-location.conf:/etc/nginx/snippets/lead-location.conf:ro
       - ./deploy/certs:/etc/nginx/certs:ro
       - certbot-www:/var/www/certbot:ro
@@ -37,8 +38,27 @@ services:
       APP_ALLOWED_HOSTS: ${APP_ALLOWED_HOSTS:-inpdev.ru,localhost,127.0.0.1,192.168.0.105}
       DB_HOST: db
     volumes:
-      - ./deploy/admin:/var/www/admin:ro
-      - ./backend/routes/api.php:/app/routes/api.php:ro
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  admin:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.admin
+    image: inpdev-admin:local
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: ${APP_URL:-http://localhost:8100}
+      APP_ALLOWED_HOSTS: ${APP_ALLOWED_HOSTS:-inpdev.ru,localhost,127.0.0.1,192.168.0.105}
+      DB_HOST: db
+    volumes:
+      - ./backend:/app
     depends_on:
       db:
         condition: service_healthy

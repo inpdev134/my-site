@@ -1,0 +1,16 @@
+FROM php:8.4-fpm-alpine
+
+# Filament требует ext-intl; остальные расширения нужны Laravel и MySQL.
+RUN apk add --no-cache git unzip icu-dev oniguruma-dev libzip-dev \
+  && docker-php-ext-install pdo_mysql mbstring intl opcache zip \
+  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+
+COPY deploy/php-entrypoint.sh /usr/local/bin/php-entrypoint.sh
+RUN chmod +x /usr/local/bin/php-entrypoint.sh
+
+EXPOSE 9000
+ENTRYPOINT ["/usr/local/bin/php-entrypoint.sh"]

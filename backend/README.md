@@ -18,6 +18,41 @@ docker compose exec php php artisan migrate --force
 
 Формы доступны на `http://127.0.0.1:8100/it/` и `http://127.0.0.1:8100/tutoring/`; входы также есть в контактах на главной.
 
+## Админка контента (Filament)
+
+Контентом управляет Filament-панель `/admin` — отдельный контейнер `admin`
+(PHP 8.4 + `intl`/`zip`, образ `inpdev-admin:local`). Nginx проксирует в него
+`/admin` и `/livewire`; ассеты Filament раздаются из `backend/public`.
+
+```sh
+docker compose up -d db admin site
+docker compose exec admin php artisan db:seed --class=AdminUserSeeder
+```
+
+Логин и пароль задаются в `backend/.env`: `ADMIN_EMAIL`, `ADMIN_PASSWORD`
+(по умолчанию `admin@inpdev.local` / `inpdev-admin-2026`). Панель:
+`http://127.0.0.1:8100/admin`.
+
+Редактируются таблицы контента: `site_settings`, `pages`, `facts`, `services`
+и `service_items`, `steps`, `prices`, `cases`, `faq`, `lists` и `list_items`,
+`media`, `lead_forms` и `lead_form_options`. Заявки (`leads`) и
+`page_blocks` в админке намеренно отсутствуют: первые не относятся к контенту,
+вторые не участвуют в экспорте.
+
+## Контент и сборка
+
+Источник истины локально — MySQL `inpdev` (`127.0.0.1:3307`), схема —
+`deploy/content_db/schema.sql`. Сборка всегда идёт через builder:
+
+```sh
+docker compose --profile build run --rm builder
+```
+
+Builder экспортирует БД в `config.toml` и `content/*.md`, затем собирает Zola
+в `public/`. Файлы `config.toml` и `content/*.md` хранятся в git как снимок
+последней сборки. Не запускать `deploy/deploy.sh` и не пересобирать образы
+`site`/`php`/`db` без явной необходимости.
+
 ## Переменные окружения
 
 Файл `.env` сейчас содержит демонстрационные значения. Перед публикацией замените:
