@@ -512,6 +512,13 @@ body.home .section--tight { padding: 48px 0; }
   background: var(--surface);
 }
 .music-card__fork { flex: none; width: 28px; height: 28px; }
+.music-card__logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+}
 .music-card__title { margin: 0 0 6px; font-size: 1.2rem; }
 .music-card__text { margin: 0 0 10px; color: var(--muted); }
 .music-card__cta { font-weight: 500; }

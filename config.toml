@@ -129,6 +129,7 @@ tuning_fork = "/img/uzory-tuning-fork.svg"
 waves = "/img/uzory-waves.svg"
 waves_marker = "/img/uzory-waves-marker.svg"
 runes_strip = "/img/uzory-runes-strip.svg"
+uzory_logo = "/img/uzory-logo.webp"
 
 [[extra.who_facts]]
 value = "26 лет"
