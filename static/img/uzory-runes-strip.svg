@@ -1,43 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" fill="none" stroke="#B9A9D4" stroke-linecap="round" stroke-linejoin="round" opacity=".35">
-  <g stroke-width="3">
-    <path d="M14 32V10M14 10l10-3M14 14l9 4"/>
-    <path d="M44 10l7 20 7-20M48 21h6"/>
-    <path d="M76 30c-6-8 2-20 9-16s3 14-6 16"/>
-    <path d="M104 10v20M104 20l11-8M115 10l-11 12"/>
-    <path d="M132 30l6-20 5 14 6-14 5 20"/>
-    <path d="M172 10l8 20 8-20M176 22h12"/>
-    <path d="M210 12l-8 16M202 12l8 16"/>
-    <path d="M232 10v20M232 10l12 20M244 10v20"/>
-    <path d="M270 30c-7-9 1-21 9-17s4 15-5 17M279 13l4-4"/>
-    <path d="M304 10l6 20 6-20M307 20h7"/>
-    <path d="M336 10v20M336 20l10-9"/>
-    <path d="M362 30l5-19 5 13 5-13 5 19"/>
-    <path d="M402 11l7 19 7-19M406 23h10"/>
-    <path d="M438 12l-8 15M430 12l8 15"/>
-    <path d="M462 10v20M462 10l11 20M473 10v20"/>
-    <path d="M500 30c-6-8 2-20 9-16s3 14-6 16"/>
-    <path d="M528 10l6 20 6-20M531 21h7"/>
-    <path d="M560 10v20M560 20l10-8M570 10l-10 12"/>
-    <path d="M590 11l8 19 8-19M594 22h11"/>
-    <path d="M630 30l5-19 5 13 5-13 5 19"/>
-    <path d="M676 12l-8 16M668 12l8 16"/>
-    <path d="M700 10v20M700 10l12 20M712 10v20"/>
-    <path d="M738 30c-7-9 1-21 9-17s4 15-5 17M747 13l4-4"/>
-    <path d="M772 10l6 20 6-20M775 20h7"/>
-    <path d="M806 10v20M806 20l10-9"/>
-    <path d="M832 30l5-19 5 13 5-13 5 19"/>
-    <path d="M872 11l7 19 7-19M876 23h10"/>
-    <path d="M908 12l-8 15M900 12l8 15"/>
-    <path d="M932 10v20M932 10l11 20M943 10v20"/>
-    <path d="M970 30c-6-8 2-20 9-16s3 14-6 16"/>
-    <path d="M998 10l6 20 6-20M1001 21h7"/>
-    <path d="M1030 10v20M1030 20l10-8M1040 10l-10 12"/>
-    <path d="M1060 11l8 19 8-19M1064 22h11"/>
-    <path d="M1100 30l5-19 5 13 5-13 5 19"/>
-    <path d="M1146 12l-8 16M1138 12l8 16"/>
-    <path d="M1170 10v20M1170 10l12 20M1182 10v20"/>
-  </g>
-  <g stroke-width="2">
-    <path d="M30 30l4-6M126 8l4 4M226 31l4-5M326 9l4 5M426 31l4-5M522 8l4 4M622 31l4-5M722 9l4 4M822 31l4-5M922 8l4 5M1022 31l4-5M1122 9l4 4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" width="100%" height="100%">
+  <defs>
+    <!-- Буква У (Камертон) -->
+    <path id="l-u" fill="#FFFFFF" d="
+      M 2,2 L 4,2 L 4.5,20 C 5,24 6,25 7,26 L 7,35 L 4,35 L 4,38 L 10,38 L 10,35 L 8,35 L 8,26 C 9,25 10,24 10.5,20 L 11,2 L 9,2 L 8.5,20 C 8,23 7.5,24 6.5,24 C 5.5,24 4.5,23 4,20 Z" 
+    />
+    
+    <!-- Буква З -->
+    <path id="l-z" fill="#FFFFFF" d="
+      M 14,11 L 18,13 L 15,17 L 19,20 L 14,25 L 17,28 L 12,33 L 14,35 L 19,30 L 16,26 L 20,22 L 16,18 L 19,15 L 16,10 Z" 
+    />
+    
+    <!-- Буква О (Ромб с крестом) -->
+    <path id="l-o" fill="#FFFFFF" d="
+      M 25,15 L 30,24 L 25,33 L 20,24 Z
+      M 22,20 L 28,28 L 27,29 L 21,21 Z
+      M 28,20 L 22,28 L 23,29 L 29,21 Z" 
+    />
+    
+    <!-- Буква Р -->
+    <g id="l-r">
+      <path fill="#FFFFFF" d="
+        M 35,15 L 37,15 L 37,35 L 35,35 Z
+        M 35,15 L 40,18 L 39,23 L 35,21 Z" 
+      />
+      <circle cx="42" cy="26" r="1.5" fill="#FFFFFF" />
+    </g>
+
+    <!-- Буква Ы -->
+    <path id="l-y" fill="#FFFFFF" d="
+      M 46,15 L 48,15 L 48,35 L 46,35 Z
+      M 46,15 L 51,35 L 49,35 L 44,15 Z
+      M 51,15 L 53,15 L 53,35 L 51,35 Z
+      M 56,15 L 58,15 L 58,35 L 56,35 Z" 
+    />
+
+    <!-- Декоративные волны -->
+    <path id="l-wave-1" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" d="M 10,6 Q 15,2 20,6 T 30,6 T 40,6 T 50,6" />
+    <path id="l-wave-2" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" d="M 15,9 Q 20,5 25,9 T 35,9 T 45,9 T 55,9" />
+  </defs>
+
+  <!-- Группа элементов с нужным цветом -->
+  <g>
+    <!-- Ряд 1: Хаотичное расположение букв и волн, имитирующее стиль прошлого SVG -->
+    <use href="#l-u" x="10" y="20" transform="rotate(-5, 20, 40) scale(0.9)" />
+    <use href="#l-z" x="55" y="25" transform="rotate(8, 65, 45) scale(0.8)" />
+    <use href="#l-o" x="95" y="15" transform="rotate(-2, 105, 35) scale(0.9)" />
+    <use href="#l-r" x="135" y="22" transform="rotate(6, 145, 42) scale(0.85)" />
+    <use href="#l-y" x="180" y="18" transform="rotate(-8, 190, 38) scale(0.9)" />
+    
+    <use href="#l-wave-1" x="210" y="20" transform="rotate(5, 230, 30) scale(0.9)" />
+    
+    <use href="#l-o" x="255" y="25" transform="rotate(4, 265, 45) scale(0.8)" />
+    <use href="#l-u" x="295" y="15" transform="rotate(-6, 305, 35) scale(0.9)" />
+    <use href="#l-z" x="335" y="22" transform="rotate(7, 345, 42) scale(0.85)" />
+    <use href="#l-y" x="375" y="18" transform="rotate(-3, 385, 38) scale(0.9)" />
+    <use href="#l-r" x="425" y="26" transform="rotate(5, 435, 46) scale(0.9)" />
+    
+    <use href="#l-wave-2" x="460" y="15" transform="rotate(-4, 480, 25) scale(0.9)" />
+    
+    <use href="#l-z" x="500" y="16" transform="rotate(-7, 510, 36) scale(0.85)" />
+    <use href="#l-o" x="540" y="22" transform="rotate(8, 550, 42) scale(0.9)" />
+    <use href="#l-u" x="580" y="18" transform="rotate(-4, 590, 38) scale(0.9)" />
+    <use href="#l-r" x="625" y="25" transform="rotate(6, 635, 45) scale(0.8)" />
+    <use href="#l-y" x="665" y="14" transform="rotate(-9, 675, 34) scale(0.9)" />
+    
+    <use href="#l-wave-1" x="705" y="22" transform="rotate(7, 725, 32) scale(0.8)" />
+    
+    <use href="#l-y" x="750" y="23" transform="rotate(5, 760, 43) scale(0.9)" />
+    <use href="#l-r" x="795" y="17" transform="rotate(-6, 805, 37) scale(0.85)" />
+    <use href="#l-o" x="835" y="24" transform="rotate(7, 845, 44) scale(0.9)" />
+    <use href="#l-z" x="880" y="16" transform="rotate(-4, 890, 36) scale(0.8)" />
+    <use href="#l-u" x="920" y="21" transform="rotate(8, 930, 41) scale(0.9)" />
+    
+    <use href="#l-wave-2" x="955" y="18" transform="rotate(-5, 975, 28) scale(0.9)" />
+    
+    <use href="#l-u" x="995" y="19" transform="rotate(-5, 1005, 39) scale(0.85)" />
+    <use href="#l-o" x="1035" y="24" transform="rotate(6, 1045, 44) scale(0.9)" />
+    <use href="#l-z" x="1075" y="15" transform="rotate(-8, 1085, 35) scale(0.9)" />
+    <use href="#l-y" x="1115" y="21" transform="rotate(4, 1125, 41) scale(0.8)" />
+    <use href="#l-r" x="1155" y="26" transform="rotate(-3, 1165, 46) scale(0.9)" />
   </g>
 </svg>
