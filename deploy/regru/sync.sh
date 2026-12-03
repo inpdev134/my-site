@@ -47,7 +47,11 @@ rsync -rlptz --delete --itemize-changes \
 
 # --- приёмщик заявок ---
 printf '%s\n' "==> deploy lead receiver"
-ssh $SSH_OPTS $HOST "mkdir -p ${LEAD_DIR}/logs" $DRY
+if [ -z "$DRY" ]; then
+  ssh $SSH_OPTS $HOST "mkdir -p ${LEAD_DIR}/logs"
+else
+  printf '%s\n' '==> dry run: remote mkdir/lead.php skipped'
+fi
 
 # точка входа в web-root
 rsync -lptz --itemize-changes \

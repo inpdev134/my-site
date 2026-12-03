@@ -16,6 +16,8 @@ backend/public/storage
 deploy/certs/*
 deploy/letsencrypt/*
 deploy/checks/out/
+deploy/.deploy-queue/*
+!deploy/.deploy-queue/.gitkeep
 !.gitkeep
 logo.jpeg
 *.bak

@@ -56,9 +56,11 @@ services:
       APP_DEBUG: ${APP_DEBUG:-true}
       APP_URL: ${APP_URL:-http://localhost:8100}
       APP_ALLOWED_HOSTS: ${APP_ALLOWED_HOSTS:-inpdev.ru,localhost,127.0.0.1,192.168.0.105}
+      DEPLOY_QUEUE_DIR: /app/deploy-queue
       DB_HOST: db
     volumes:
       - ./backend:/app
+      - ./deploy/.deploy-queue:/app/deploy-queue
     depends_on:
       db:
         condition: service_healthy

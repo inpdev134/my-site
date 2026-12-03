@@ -39,6 +39,39 @@ docker compose exec admin php artisan db:seed --class=AdminUserSeeder
 `page_blocks` в админке намеренно отсутствуют: первые не относятся к контенту,
 вторые не участвуют в экспорте.
 
+## Кнопка деплоя на хостинг
+
+В админке есть страница **«Настройки → Деплой на хостинг»** (`/admin/deploy`).
+Кнопка «Залить на хостинг» ставит задачу в очередь, а «Проверка без заливки
+(dry-run)» собирает сайт и показывает, что было бы залито, не меняя хостинг.
+
+Веб-контейнер не получает SSH-ключ и Docker-сокет: он только пишет
+`request.json` в `deploy/.deploy-queue` (в контейнере — `/app/deploy-queue`).
+На хосте systemd-таймер раз в 3 секунды запускает
+`deploy/deploy-queue-worker.sh`; тот под пользователем хоста выполняет
+`deploy/regru/sync.sh`, пишет `status.json` и `last.log`. Поэтому в админке
+видны статус, время, код выхода и журнал.
+
+Однократная установка таймера (после клонирования или смены пути к проекту):
+
+```sh
+deploy/deploy-queue-setup.sh
+```
+
+Скрипт создаёт `deploy/.deploy-queue`, ставит
+`~/.config/systemd/user/inpdev-deploy-worker.{service,timer}`, включает таймер
+и `loginctl enable-linger`, чтобы он работал без открытой сессии. Проверка:
+
+```sh
+systemctl --user status inpdev-deploy-worker.timer
+systemctl --user list-timers inpdev-deploy-worker.timer
+tail -n 50 deploy/.deploy-queue/last.log
+```
+
+Для работы кнопки на хосте нужны Docker с `docker compose`, `rsync`, `ssh`
+и ключ `~/.ssh/id_rsa`, которым выполняется вход на reg.ru. В самом
+веб-контейнере этих данных нет.
+
 ## Контент и сборка
 
 Источник истины локально — MySQL `inpdev` (`127.0.0.1:3307`), схема —

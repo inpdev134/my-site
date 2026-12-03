@@ -1,0 +1,10 @@
+[Unit]
+Description=inpdev.ru deploy queue worker
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=@ROOT@/deploy/deploy-queue-worker.sh
