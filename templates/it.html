@@ -73,6 +73,7 @@
 {% endblock head_extra %}
 
 {% block content %}
+{% set fake_mark = '<span class="fake-mark" tabindex="0" data-tip="Фейковая заглушка: контент сгенерирован нейросетью для примера и будет заменён реальными данными." aria-label="Фейковая заглушка: контент сгенерирован нейросетью для примера и будет заменён реальными данными.">[ФЕЙК]</span>' %}
 <nav class="breadcrumbs wrap" aria-label="Хлебные крошки">
   <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{{ config.extra.it_hero_kicker }}</span>
 </nav>
@@ -156,13 +157,13 @@
       <p class="l-kicker">{{ config.extra.it_cases_kicker }}</p>
       <h2 id="it-cases-title">{{ config.extra.it_cases_title }}</h2>
     </div>
-    <p class="fake-note">[ФЕЙК] Все примеры ниже демонстрационные, заменить реальными перед запуском.</p>
+    <p class="fake-note"><span class="fake-mark" tabindex="0" data-tip="Фейковая заглушка: контент сгенерирован нейросетью для примера и будет заменён реальными данными." aria-label="Фейковая заглушка: контент сгенерирован нейросетью для примера и будет заменён реальными данными.">[ФЕЙК]</span> Все примеры ниже демонстрационные, заменить реальными перед запуском.</p>
     <div class="l-cases">
       {% for p in config.extra.proofs %}{% if p.group == "it" %}
       <article class="l-case">
-        <p class="l-case__task">{{ p.task }}</p>
-        <p class="l-case__solution">{{ p.solution }}</p>
-        <p class="l-case__result">{{ p.result }}</p>
+        <p class="l-case__task">{{ p.task | replace(from="[ФЕЙК]", to=fake_mark) | safe }}</p>
+        <p class="l-case__solution">{{ p.solution | replace(from="[ФЕЙК]", to=fake_mark) | safe }}</p>
+        <p class="l-case__result">{{ p.result | replace(from="[ФЕЙК]", to=fake_mark) | safe }}</p>
       </article>
       {% endif %}{% endfor %}
     </div>

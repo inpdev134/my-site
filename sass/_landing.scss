@@ -312,6 +312,47 @@
   margin: 0 0 16px;
   padding: 10px 12px;
 }
+.fake-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background: rgba(240, 201, 107, .14);
+  color: var(--warn);
+  font-weight: 700;
+  cursor: help;
+  outline: none;
+}
+.fake-mark::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: min(280px, 70vw);
+  padding: 8px 10px;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  opacity: 0;
+  transform: translateX(-50%) translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  pointer-events: none;
+}
+.fake-mark:hover::after,
+.fake-mark:focus::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 .service-lede { max-width: 68ch; color: var(--muted); }
 .service-cta { margin-top: 28px; }
 

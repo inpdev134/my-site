@@ -42,6 +42,8 @@
 {% if comps | length > 1 %}{% set nav_root = "../../" %}{% endif %}
   <a class="skip-link" href="#main">К содержимому</a>
 
+  <div class="site-dev-badge" role="note">Сайт в стадии разработки</div>
+
   <header class="site-header">
     <div class="wrap header__inner">
       <a class="wordmark" href="{{ nav_root }}" aria-label="inpdev — на главную">{% block brand_extra %}<img class="brand-fork" src="{{ config.extra.assets.tuning_fork }}" width="34" height="34" alt="" aria-hidden="true">{% endblock brand_extra %}inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>

@@ -143,6 +143,17 @@ a:hover { color: var(--accent-hi); }
   font-weight: 500;
 }
 .skip-link:focus { top: 8px; color: var(--bg); }
+.site-dev-badge {
+  position: relative;
+  z-index: 90;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--warn);
+  background: rgba(240, 201, 107, .10);
+  border-bottom: 1px solid rgba(240, 201, 107, .28);
+}
 
 // Шапка
 .site-header {
