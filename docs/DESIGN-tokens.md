@@ -79,11 +79,11 @@ body.home {
 | Сетка | l-grid, l-grid--2 | auto-fit сетка карточек, двухколоночная |
 | Карточка | l-card, l-card__num, l-card__title, l-card__aud, l-card__list, l-card__price, l-card__cta | услуга или аудитория |
 | Шаги | l-steps, l-step, l-step__num, l-step__title, l-step__text | лента из четырёх шагов |
-| Кейсы | l-cases, l-case, l-case__task, l-case__solution, l-case__result | задача, решение, результат |
+| Примеры задач | l-cases, l-case, l-case__task, l-case__solution, l-case__result | задача, решение, результат |
 | Цены | l-prices, l-price, l-price__name, l-price__value, l-prices__note | строки прайса |
 | Вопросы | l-faq, l-faq__item, l-faq__q, l-faq__a | details и summary без JavaScript |
 | Заявка | l-cta, l-cta__grid, l-cta__text, l-cta__title, l-cta__lead, l-cta__note, l-cta__form | форма через partials/lead-form.html |
 | Уникальное /it/ | it-hero, it-hero__mark | водяной камертон, номера с двумя слэшами |
-| Уникальное /tutoring/ | tut-hero, tut-hero__mark, tut-hero__title, tut-aud, tut-case | волна внизу героя, аудитории, кейс с янтарной чертой |
+| Уникальное /tutoring/ | tut-hero, tut-hero__mark, tut-hero__title, tut-aud, tut-case | волна внизу героя, аудитории, пример с янтарной чертой |
 
 Структура страниц и контент-ключи config.toml — в docs/SITE-STRUCTURE.md.

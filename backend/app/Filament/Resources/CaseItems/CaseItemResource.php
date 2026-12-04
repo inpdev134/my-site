@@ -27,15 +27,15 @@ class CaseItemResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Контент';
 
-    protected static ?string $navigationLabel = 'Кейсы';
+    protected static ?string $navigationLabel = 'Примеры задач';
 
-    protected static ?string $modelLabel = 'кейс';
+    protected static ?string $modelLabel = 'пример задачи';
 
-    protected static ?string $pluralModelLabel = 'Кейсы';
+    protected static ?string $pluralModelLabel = 'Примеры задач';
 
     protected static ?int $navigationSort = 7;
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function form(Schema $schema): Schema
     {

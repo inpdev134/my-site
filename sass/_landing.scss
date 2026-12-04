@@ -265,6 +265,56 @@
   color: var(--muted);
 }
 
+// Примеры задач/решений.
+.l-cases {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.l-case {
+  padding: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.l-case__task {
+  margin: 0 0 10px;
+  font-weight: 500;
+  color: var(--text);
+}
+.l-case__solution {
+  margin: 0 0 14px;
+  font-size: .92rem;
+  color: var(--muted);
+}
+.l-case__result {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--ok);
+}
+.l-case__result::before { content: "→ "; color: var(--accent); }
+.fake-badge,
+.fake-note {
+  color: var(--warn);
+  border: 1px dashed var(--warn);
+  border-radius: 10px;
+  background: rgba(240, 201, 107, .08);
+  font-size: .9rem;
+}
+.fake-badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+.fake-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+}
+.service-lede { max-width: 68ch; color: var(--muted); }
+.service-cta { margin-top: 28px; }
+
 // Цены: строки с разделителями.
 .l-prices {
   list-style: none;

@@ -2,14 +2,14 @@
 
 {% block body_class %}tutoring{% endblock body_class %}
 {% block theme_color %}#0E0A18{% endblock theme_color %}
-{% block title %}{{ page.title }}{% endblock title %}
-{% block description %}{{ page.description }}{% endblock description %}
-{% block canonical %}{{ page.permalink }}{% endblock canonical %}
-{% block og_title %}{{ page.title }}{% endblock og_title %}
-{% block og_description %}{{ page.description }}{% endblock og_description %}
-{% block og_url %}{{ page.permalink }}{% endblock og_url %}
-{% block twitter_title %}{{ page.title }}{% endblock twitter_title %}
-{% block twitter_description %}{{ page.description }}{% endblock twitter_description %}
+{% block title %}{{ section.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block canonical %}{{ section.permalink }}{% endblock canonical %}
+{% block og_title %}{{ section.title }}{% endblock og_title %}
+{% block og_description %}{{ section.description }}{% endblock og_description %}
+{% block og_url %}{{ section.permalink }}{% endblock og_url %}
+{% block twitter_title %}{{ section.title }}{% endblock twitter_title %}
+{% block twitter_description %}{{ section.description }}{% endblock twitter_description %}
 
 {% block head_extra %}
 <script type="application/ld+json">
@@ -18,23 +18,23 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "{{ page.permalink }}#webpage",
-      "url": "{{ page.permalink }}",
-      "name": {{ page.title | json_encode | safe }},
-      "description": {{ page.description | json_encode | safe }},
+      "@id": "{{ section.permalink }}#webpage",
+      "url": "{{ section.permalink }}",
+      "name": {{ section.title | json_encode | safe }},
+      "description": {{ section.description | json_encode | safe }},
       "inLanguage": "ru-RU",
       "isPartOf": { "@id": "{{ config.base_url }}#website" },
-      "about": { "@id": "{{ page.permalink }}#service" },
-      "breadcrumb": { "@id": "{{ page.permalink }}#breadcrumb" }
+      "about": { "@id": "{{ section.permalink }}#service" },
+      "breadcrumb": { "@id": "{{ section.permalink }}#breadcrumb" }
     },
     {
       "@type": "Service",
-      "@id": "{{ page.permalink }}#service",
-      "name": {{ page.title | json_encode | safe }},
-      "description": {{ page.description | json_encode | safe }},
-      "serviceType": {{ page.extra.service_type | json_encode | safe }},
+      "@id": "{{ section.permalink }}#service",
+      "name": {{ section.title | json_encode | safe }},
+      "description": {{ section.description | json_encode | safe }},
+      "serviceType": {{ section.extra.service_type | json_encode | safe }},
       "category": "Образование",
-      "url": "{{ page.permalink }}",
+      "url": "{{ section.permalink }}",
       "provider": { "@id": "{{ config.base_url }}#business" },
       "areaServed": [
         { "@type": "City", "name": "{{ config.extra.city }}" },
@@ -49,12 +49,12 @@
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": {{ config.extra.tutoring_hero_kicker | json_encode | safe }},
-        "itemListElement": [{% set_global n = 0 %}{% for p in config.extra.prices %}{% if p.group == page.extra.price_group %}{% if n > 0 %},{% endif %}
+        "itemListElement": [{% set_global n = 0 %}{% for p in config.extra.prices %}{% if p.group == section.extra.price_group %}{% if n > 0 %},{% endif %}
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": {{ p.name | json_encode | safe }} },
             "priceCurrency": "RUB",
-            "url": "{{ page.permalink }}#request",
+            "url": "{{ section.permalink }}#request",
             "availability": "https://schema.org/InStock"{% if p.value %},{% if p.from %}
             "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "RUB", "minPrice": {{ p.value }} }{% else %}
             "price": {{ p.value }}{% endif %}{% endif %}
@@ -66,10 +66,10 @@
     {% include "partials/schema-business.html" %},
     {
       "@type": "BreadcrumbList",
-      "@id": "{{ page.permalink }}#breadcrumb",
+      "@id": "{{ section.permalink }}#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Главная", "item": "{{ config.base_url }}" },
-        { "@type": "ListItem", "position": 2, "name": {{ config.extra.tutoring_hero_kicker | json_encode | safe }}, "item": "{{ page.permalink }}" }
+        { "@type": "ListItem", "position": 2, "name": {{ config.extra.tutoring_hero_kicker | json_encode | safe }}, "item": "{{ section.permalink }}" }
       ]
     }
   ]
@@ -153,7 +153,25 @@
   </div>
 </section>
 
-{# 4. Стоимость #}
+{# 4. Практика [ФЕЙК] #}
+<section class="l-section l-section--tight" id="case" aria-labelledby="tut-case-title">
+  <div class="wrap">
+    <div class="l-section__head">
+      <p class="l-kicker">{{ config.extra.tutoring_case_kicker }}</p>
+      <h2 id="tut-case-title">{{ config.extra.tutoring_case_title }}</h2>
+    </div>
+    <p class="fake-note">[ФЕЙК] Пример демонстрационный, заменить реальным анонимным примером перед запуском.</p>
+    {% for p in config.extra.proofs %}{% if p.group == "tutoring" %}
+    <article class="l-case tut-case">
+      <p class="l-case__task">{{ p.task }}</p>
+      <p class="l-case__solution">{{ p.solution }}</p>
+      <p class="l-case__result">{{ p.result }}</p>
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+
+{# 5. Стоимость #}
 <section class="l-section l-section--tight" id="prices" aria-labelledby="tut-prices-title">
   <div class="wrap">
     <div class="l-section__head">

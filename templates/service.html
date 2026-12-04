@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block body_class %}service prose-page{% endblock body_class %}
+{% block title %}{{ page.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block canonical %}{{ page.permalink }}{% endblock canonical %}
+{% block og_title %}{{ page.title }}{% endblock og_title %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
+{% block og_url %}{{ page.permalink }}{% endblock og_url %}
+{% block twitter_title %}{{ page.title }}{% endblock twitter_title %}
+{% block twitter_description %}{{ page.description }}{% endblock twitter_description %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.permalink }}#webpage",
+      "url": "{{ page.permalink }}",
+      "name": {{ page.title | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "inLanguage": "ru-RU",
+      "isPartOf": { "@id": "{{ config.base_url }}#website" },
+      "about": { "@id": "{{ page.permalink }}#service" }
+    },
+    {
+      "@type": "Service",
+      "@id": "{{ page.permalink }}#service",
+      "name": {{ page.title | json_encode | safe }},
+      "description": {{ page.description | json_encode | safe }},
+      "serviceType": {{ page.title | json_encode | safe }},
+      "url": "{{ page.permalink }}",
+      "provider": { "@id": "{{ config.base_url }}#business" },
+      "areaServed": [
+        { "@type": "City", "name": "{{ config.extra.city }}" },
+        { "@type": "City", "name": "{{ config.extra.city2 }}" },
+        { "@type": "Country", "name": "Россия" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock head_extra %}
+
+{% block content %}
+<nav class="breadcrumbs wrap" aria-label="Хлебные крошки">
+  <a href="{{ nav_root }}">Главная</a><span aria-hidden="true">/</span><a href="{{ nav_root }}{{ page.components[0] }}/">{{ page.components[0] }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+</nav>
+
+<section class="section service-page" aria-labelledby="service-title">
+  <div class="wrap">
+    <p class="fake-badge">[ФЕЙК] Демонстрационный контент — заменить на реальный перед запуском</p>
+    <p class="kicker">Отдельная страница услуги</p>
+    <h1 id="service-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="service-lede">{{ page.description }}</p>{% endif %}
+    {{ page.content | safe }}
+    <p class="service-cta"><a class="btn btn--accent" href="{{ nav_root }}{{ page.components[0] }}/#request">Обсудить задачу</a></p>
+  </div>
+</section>
+{% endblock content %}

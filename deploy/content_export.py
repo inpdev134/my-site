@@ -410,8 +410,6 @@ def front_matter(page, forms, services):
     }
     if page["description"]:
         fields["description"] = page["description"]
-    if page.get("robots"):
-        fields["robots"] = page["robots"]
     lines = [f"{k} = {_toml_val(v)}" for k, v in fields.items()]
 
     extra_fields = {}
@@ -435,6 +433,9 @@ def front_matter(page, forms, services):
         if f.get("format_label"):
             extra_fields["format_label"] = f["format_label"]
 
+    if page.get("robots"):
+        extra_fields["robots"] = page["robots"]
+
     if extra_fields:
         lines.append("")
         lines.append("[extra]")
@@ -443,7 +444,13 @@ def front_matter(page, forms, services):
 
 
 def write_page(page, forms, services):
-    path = CONTENT_OUT / ("_index.md" if page["slug"] == "/" else page["slug"].strip("/") + ".md")
+    slug = page["slug"].strip("/")
+    if page["slug"] == "/":
+        path = CONTENT_OUT / "_index.md"
+    elif page["slug"] in ("/it/", "/tutoring/"):
+        path = CONTENT_OUT / slug / "_index.md"
+    else:
+        path = CONTENT_OUT / (slug + ".md")
     path.parent.mkdir(parents=True, exist_ok=True)
     fm = front_matter(page, forms, services)
     body = page["body_md"] or ""

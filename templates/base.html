@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
-{% set meta_robots = "" %}{% if page is defined %}{% set meta_robots = page.extra.robots | default(value="") %}{% endif %}{% if section is defined %}{% set meta_robots = section.extra.robots | default(value="") %}{% endif %}{% if meta_robots %}
+{% set meta_robots = "" %}{% if page is defined and page.robots %}{% set meta_robots = page.robots %}{% endif %}{% if page is defined and page.extra.robots %}{% set meta_robots = page.extra.robots %}{% endif %}{% if section is defined and section.robots %}{% set meta_robots = section.robots %}{% endif %}{% if section is defined and section.extra.robots %}{% set meta_robots = section.extra.robots %}{% endif %}{% if meta_robots %}
   <meta name="robots" content="{{ meta_robots }}">{% endif %}
   <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
   <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
@@ -39,6 +39,7 @@
 {% if section is defined %}{% set comps = section.components %}{% endif %}
 {% set nav_root = "./" %}
 {% if comps | length > 0 %}{% set nav_root = "../" %}{% endif %}
+{% if comps | length > 1 %}{% set nav_root = "../../" %}{% endif %}
   <a class="skip-link" href="#main">К содержимому</a>
 
   <header class="site-header">

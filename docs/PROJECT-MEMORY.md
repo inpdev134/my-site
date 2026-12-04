@@ -14,7 +14,7 @@
 
 Решение заказчика (2026-12-02) — ВЫПОЛНЕНО: главная — короткая визитка (кто я с фото, два входа на разделы, музыка, контакты); разделы — полноценные маркетинговые страницы со своим дизайном, SEO и schema.org, форма заявки внизу; надзаголовки и служебные подписи — по-русски; терминал whoami удалён. Адреса разделов: /it/ и /tutoring/, страница /lead/ удалена (эндпоинт POST /lead для приёма заявок остаётся).
 
-Сводка изменений 2026-12-04 (рабочий цикл): убраны публичные блоки «Кейсы» и «FAQ» с /it/ и /tutoring/; кейсы считались демонстрационными, FAQ — по решению заказчика не нужен. Админка: ресурсы «Кейсы» и «FAQ» скрыты из навигации, поля kickers/faq удалены из SiteSettings. JSON-LD: EducationalService заменён на Service; WebPage.hasPart заменён на mentions; Person/ProfessionalService вынесены в partials; добавлены image/logo/priceRange и memberOf для группы «Узоры». SEO: title/description главной вынесены в pages, robots из pages поддержан, Telegram переведён в полный URL, контакты дополнены телефоном и ИНН. Цены и тексты выведены на единую матрицу.
+Сводка изменений 2026-12-04 (рабочий цикл): общая память заполнена; публичный FAQ убран, но «кейсы» возвращены как «Примеры задач» / «Практика» с явной пометкой [ФЕЙК]; админ-ресурс «Кейсы» переименован в «Примеры задач»; FAQ в БД остаётся, но не выводится. Добавлены отдельные страницы услуг service.html (noindex,nofollow, [ФЕЙК]); /it/ и /tutoring/ стали секциями с вложенными страницами. JSON-LD: EducationalService заменён на Service; WebPage.hasPart заменён на mentions; Person/ProfessionalService вынесены в partials; добавлены image/logo/priceRange и memberOf для группы «Узоры». SEO: title/description главной вынесены в pages, robots из pages выводится в `[extra] robots`, Telegram — полный URL, контакты дополнены телефоном и ИНН. Цены и тексты выведены на единую матрицу. См. docs/FAKE-CONTENT-REGISTRY.md.
 
 ## 3. Дизайн
 
@@ -48,7 +48,7 @@
 
 ## 5. Состояние на 2026-12-02 (вечер)
 
-ВЫПОЛНЕНО И ПРИНЯТО ПО ДИСКУ И HTTP: переделка структуры сайта завершена. Корень — content/_index.md (визитка, templates/index.html, 5 секций: герой с фактами, «Кто я» с фото/fallback, два входа-карточки на разделы, «Вне кода», контакты; подвал с рунами). /it/ — templates/it.html, 5 секций, JSON-LD Service + OfferCatalog (4 offers). /tutoring/ — templates/tutoring.html, 5 секций, JSON-LD Service (2 offers, 3 аудитории). Форма — templates/partials/lead-form.html + lead-note.html (honeypot + required consent checkbox; backend валидирует `consent`). base.html: nav_root, камертон в бренде по умолчанию. sass/main.scss 847 → 659 строк (мёртвые классы терминала/старых сеток удалены), партиалы _landing.scss (401 строка, 85 блоков), _it.scss, _tutoring.scss. Сборка built 47 files, exit 0. HTTP 200 на /, /it/, /tutoring/, /privacy/; /lead/ → 404 (ожидаемо). sitemap: /, /it/, /privacy/, /tutoring/.
+ВЫПОЛНЕНО И ПРИНЯТО ПО ДИСКУ И HTTP: переделка структуры сайта завершена. Корень — content/_index.md (визитка, templates/index.html, 5 секций: герой с фактами, «Кто я» с фото/fallback, два входа-карточки на разделы, «Вне кода», контакты; подвал с рунами). /it/ — templates/it.html, 6 секций, JSON-LD Service + OfferCatalog (4 offers). /tutoring/ — templates/tutoring.html, 6 секций, JSON-LD Service (2 offers, 3 аудитории). Форма — templates/partials/lead-form.html + lead-note.html (honeypot + required consent checkbox; backend валидирует `consent`). base.html: nav_root, камертон в бренде по умолчанию. sass/main.scss 847 → 659 строк (мёртвые классы терминала/старых сеток удалены), партиалы _landing.scss (401 строка, 85 блоков), _it.scss, _tutoring.scss. Сборка built 47 files, exit 0. HTTP 200 на /, /it/, /tutoring/, /privacy/; /lead/ → 404 (ожидаемо). sitemap: /, /it/, /privacy/, /tutoring/.
 
 Визуальная приёмка (браузер Koda, модель не принимает изображения — только computed-стили и дерево доступности): все 3 страницы на 390px со свежим CSS — горизонтального скролла нет, списки без маркеров, все сетки в одну колонку, декоративные водяные знаки скрыты, консоль чистая; главная дополнительно на 1280px — двухколоночные сетки (герой 660+396, «кто я» 374+695, направления 550+550), контейнер 1120. Для /it/ и /tutoring/ на вьюпорте ≥900px прямой замер не снят (эмуляция десктопа в браузере приёмки не применялась к новым вкладкам) — раскладка подтверждена CSS-правилами, но требует одного взгляда заказчика на десктопе.
 
@@ -76,7 +76,83 @@
 
 ## 7. Карта репозитория
 
-templates/base.html — каркас: nav_root (относительная навигация), камертон в block brand_extra, SEO-блоки, CSP (script-src none), block-хуки title/description/canonical/og_*/twitter_*/head_extra/body_class/theme_color/content/footer, meta robots. templates/index.html — визитка (JSON-LD: WebSite, WebPage, Person, ProfessionalService; includes schema partials). templates/it.html — лендинг IT (JSON-LD: WebPage, Service, Person, ProfessionalService, BreadcrumbList). templates/tutoring.html — лендинг наставничества (JSON-LD: WebPage, Service, Person, ProfessionalService, BreadcrumbList). templates/page.html — простая страница (privacy). templates/stub.html — заглушка корня домена, body.stub не трогать. templates/partials/schema-person.html, schema-business.html, lead-form.html (форма, контракт полей) и lead-note.html (согласие). content/_index.md (корень), it.md, tutoring.md, privacy.md.
+templates/base.html — каркас: nav_root (относительная навигация), камертон в block brand_extra, SEO-блоки, CSP (script-src none), block-хуки title/description/canonical/og_*/twitter_*/head_extra/body_class/theme_color/content/footer, meta robots. templates/index.html — визитка (JSON-LD: WebSite, WebPage, Person, ProfessionalService; includes schema partials). templates/it.html — лендинг IT (JSON-LD: WebPage, Service, Person, ProfessionalService, BreadcrumbList). templates/tutoring.html — лендинг наставничества (JSON-LD: WebPage, Service, Person, ProfessionalService, BreadcrumbList). templates/service.html — отдельные страницы услуг. templates/page.html — простая страница (privacy). templates/stub.html — заглушка корня домена, body.stub не трогать. templates/partials/schema-person.html, schema-business.html, lead-form.html (форма, контракт полей) и lead-note.html (согласие). content/_index.md (корень), it/_index.md + вложенные услуги, tutoring/_index.md + вложенные страницы, privacy.md.
 sass/main.scss — @use landing/it/tutoring, @font-face, базовая тема графит-бронза, блок главной (тема «Сцена» на body.home/it/tutoring + стили визитки), stub. sass/_landing.scss — общий каркас лендингов (контракт классов l-*). _it.scss, _tutoring.scss — уникальное страниц.
 config.toml — весь контент в [extra]: общие ключи, home_*, who_facts, knows_about, social, portrait; it_* (заголовки, тексты), it_services, steps_it, it_stack, it_facts; tutoring_*, services, steps, tutoring_formats, tutoring_facts; prices (group it/tutoring), proofs (group), faq (scope it/tutoring/all); contacts (пустые); assets (пути SVG). Порядок TOML: простые ключи — до массивов таблиц.
 docs/PROJECT-MEMORY.md (этот файл), docs/SITE-STRUCTURE.md (страницы, секции, ключи, форма, SEO, критерии), docs/DESIGN-tokens.md (палитра, SVG, контракт классов). backend/ — Laravel приёма лидов и Filament-админка контента (README обновлён). deploy/ — build-site.sh, nginx.conf (дефект кэша — раздел 4), Dockerfile.*, regru/, deploy.sh (НЕ запускать).
+
+
+## 8. Полный контекст сессии 2026-12-04 — перед запуском, для новой сессии
+
+### Цель и текущий этап
+
+Сайт inpdev.ru готовится к запуску. Сейчас не публиковать фейковые страницы/примеры на продакшн. Коммит/деплой ранее шёл на reg.ru; но в этом рабочем цикле фейковый контент добавлен локально, помечен и не должен заливаться на прод до замены.
+
+### Пользовательские решения после анализа Яндекс-SEO
+
+- Блог будет. Будет Telegram-канал и канал в MAX. Позже. Не подключать сейчас.
+- Яндекс.Метрика и Яндекс.Вебмастер подключатся, когда сайт доведён до ума. Не добавлять скрипты Метрики сейчас без обновления CSP и политики обработки данных.
+- `http→https`, `www→apex`, `301`, чистый `https://inpdev.ru`, сделают перед запуском.
+- «Нет отдельных страниц под услуги»: делаем отдельные страницы. Пока наполнить фейковым контентом, всё фейковое явно отмечать.
+- Слово «кейсы» заменяем на нормальное русское: «Примеры задач» / «Примеры решений» / «Практика». Реальные примеры позже. Пока фейки явно помечать.
+- Кейсы будут позже. Пока фейки можно накидывать, но явно отмечать `[ФЕЙК]`.
+- Статьи/блог будут позже. Не писать от имени пользователя.
+- Отзывов пока нет, пользователь только начинает деятельность. Не выдумывать отзывы/рейтинги/AggregateRating. Максимальная честность.
+- Со всем остальным пользователь согласен.
+- «занеси в общую память всё сказанное тобой и мной. Ну по уму, чтобы ии-агент сразу въехал в тему в новой сессии».
+
+### Факты о заказчике / сайте
+
+- Заказчик: Попов Иван Николаевич, inpdev, Тула. Программист-разработчик, **самозанятый**, не ИП. ИНН 7116 0913 1960. Самозанятый предоставляет чек. Статус подтверждён пользователем.
+- Стаж **26 лет в IT**. Публично убрана пометка «с 15 лет». Упоминание о том, что пользователю 41 год, остаётся только во внутренней памяти; не обязательно выводить на сайт.
+- Упоминание об автобизнесе убрано полностью. Текущая формулировка: **«26 лет в IT. От настройки сетей и эникея до крупных и сложных систем: микросервисов, баз данных, интеграций и продакшен-инфраструктуры.»** Карточка фактов: **«26 лет · в IT — от эникея до крупных и сложных систем»**.
+- `PostgreSQL` как отдельное главное слово/бренд продвижения убрать из title/description/H1. Пользователю не принципиальна конкретная СУБД; в основном опыт PostgreSQL/MySQL. Публично использовать `СУБД`, `SQL`, и при необходимости `СУБД (PostgreSQL, MySQL)`. schema `knowsAbout` может содержать PostgreSQL/MySQL, но не сводить услугу только к PostgreSQL.
+- `it_prices_note` принципиальная позиция заказчика: цена и сосредоточенность зависят от того, что за проект. Для социально значимых проектов — медицина, образование, культура, наука, общественное благо — самые низкие цены, приоритет и время. Условно больницы — дёшево, не покладая рук. Обычные коммерческие — базовая цена. Продажи, финансы, маркетинг, финтех, быстрые проекты — повышенная цена, минимальный приоритет. Не формулировать это как враждебное `«мусорные проекты»`, если можно сказать `проекты ради быстрой выгоды`. Не обещать спустя рукава; сказать про приоритет/тариф.
+- FAQ не нужен по решению заказчика; таблица `faq` остаётся, публичный блок FAQ не выводится. `FAQPage` schema не добавлять.
+- «Кейсы» слово заменено; в БД таблица `cases`, но публично `proofs` и секция `Примеры задач`.
+
+### Текущая структура
+
+- `/`, `/it/`, `/tutoring/`, `/privacy/`.
+- `/it/` и `/tutoring/` — секции Zola. Контент: `content/it/_index.md`, `content/tutoring/_index.md`.
+- Отдельные страницы услуг `templates/service.html`, `noindex,nofollow`, `[ФЕЙК]`.
+- Форма заявки на `/it/`, `/tutoring/`, POST `/lead.php`, Laravel `/lead`, production standalone PHP. `lead_type`, `consent`, honeypot. В `pages.robots` robots выводится как `[extra] robots`.
+- `docs/PROJECT-MEMORY.md`, `docs/SITE-STRUCTURE.md`, `docs/DESIGN-tokens.md`, `docs/FAKE-CONTENT-REGISTRY.md`.
+
+### Фейковый контент — жёсткое правило
+
+**Любой фейковый контент явно отмечать `[ФЕЙК]` и добавлять в `docs/FAKE-CONTENT-REGISTRY.md`.** Публичные фейковые страницы `noindex,nofollow`. Перед запуском все фейковые тексты/примеры/цены/ссылки заменить на реальные и удалить `[ФЕЙК]`. Не коммитить выдуманные отзывы, рейтинги, кейсы, метрики, клиентов. Демонстрационный текст не является подтверждением результата.
+
+### SEO-анализ Яндекса, принятые выводы
+
+- Статика без JS, быстрый вес, `robots`, sitemap, canonical, `lang`, `h1`, mobile, `robots=noindex` для фейков.
+- title/description короткие, город/запрос/бренд. Текущие title примерно 45–55, description 110–138.
+- `/it/` хаб + отдельные услуги. `/tutoring/` хаб + отдельные страницы. Блог позже.
+- Локальный SEO Тула/Новомосковск/Тульская область/Россия/онлайн. `ProfessionalService` + `LocalBusiness`, `areaServed`, contacts, `taxID`, `legalName`.
+- `Person`: `name`, `alternateName`, `jobTitle`, `knowsAbout`, `sameAs`, `image`, `worksFor`, `memberOf`. `ProfessionalService`: `name`, `legalName`, `founder`, `areaServed`, `address`, `telephone`, `email`, `image`, `logo`, `priceRange`, `sameAs`.
+- `WebSite`, `WebPage`, `BreadcrumbList`, `Service`, `OfferCatalog`, `Offer`, `priceCurrency=RUB`, `price`, `minPrice`, `availability`, `url`, `provider`. `WebPage.hasPart` не использовать; `mentions`/`about`.
+- `EducationalService` невалиден; `/tutoring/` `Service`. `Course` optional, но сейчас не нужно. `FAQPage` не добавлять. `AggregateRating`/`Review` без реальных отзывов не добавлять.
+- `schema.org` валиден синтаксически; перед запуском проверить валидатором Яндекса.
+- `noindex,nofollow` фейковых страниц; не заливать прод до замены. sitemap чистить.
+- `priceRange` поправить перед запуском: `от 1 500 до 50 000 ₽` или честный `от 1 500 ₽`.
+- `lastmod` в sitemap optional. `meta keywords` не нужны. `hreflang` не нужен без английской версии.
+- HTTP/HTTPS/www duplicates, 301, HSTS, verification, Яндекс.Вебмастер/Метрика — перед запуском, пользователь подключит.
+- Сейчас не проверяли позиции/индекс Яндекса/внешние ссылки/настройки reg.ru.
+
+### Текстовые решения
+
+- FAQ убран. Кейсы/примеры — позже реальные; пока фейк помечен.
+- Обязательный `consent` checkbox в форме. `name=consent value=1 required`, ссылка на privacy. Серверная валидация Laravel `accepted` + production PHP `in_array`.
+- `lead-note.html` больше не говорит «нажимая кнопку вы соглашаетесь», а ссылает на политику.
+- `privacy` обновлена: самозанятый, ИНН, оператор, цели, правовое основание, сроки, IP-хэш, Telegram/почта, cookie/аналитика упомянуты, права/отзыв/удаление, контакт. Перед Метрикой править.
+- `PostgreSQL` в title/description убрать; `СУБД` + `PostgreSQL/MySQL` по необходимости. `EducationalService` → `Service`. `Кейсы` → `Примеры задач`.
+- `about_text` убраны `с 15 лет`, автобизнес.
+
+### Техника
+
+- Источник истины MySQL `inpdev`, 127.0.0.1:3307. Сборка `content-export.py` перезаписывает `config.toml`, `content/*`. Правки файлов без БД могут затереться.
+- `deploy/build-site.sh`, `docker compose --profile build run --rm builder`, после изменения `content_export.py` пересобирать builder.
+- Production `deploy/regru/sync.sh`, не `deploy/deploy.sh`. Не заливать фейковые страницы.
+- CSP `script-src 'none'`, JSON-LD. `CSP` production headers. `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`.
+- `pages.robots` экспортируется в `[extra] robots`, base выводит `meta robots`.
+- `nav_root` поддерживает вложенные страницы `../`/`../../`.
