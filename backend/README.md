@@ -35,7 +35,9 @@ docker compose exec admin php artisan db:seed --class=AdminUserSeeder
 
 Редактируются таблицы контента: `site_settings`, `pages`, `facts`, `services`
 и `service_items`, `steps`, `prices`, `cases`, `faq`, `lists` и `list_items`,
-`media`, `lead_forms` и `lead_form_options`. Заявки (`leads`) и
+`media`, `lead_forms`. `service_items`/`list_items` правятся repeater-ом внутри
+`services`/`lists`; `lead_forms.services` — TagsInput, отдельного ресурса
+`lead_form_options` в админке нет. Заявки (`leads`) и
 `page_blocks` в админке намеренно отсутствуют: первые не относятся к контенту,
 вторые не участвуют в экспорте.
 
