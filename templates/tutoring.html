@@ -28,11 +28,12 @@
       "breadcrumb": { "@id": "{{ page.permalink }}#breadcrumb" }
     },
     {
-      "@type": "EducationalService",
+      "@type": "Service",
       "@id": "{{ page.permalink }}#service",
       "name": {{ page.title | json_encode | safe }},
       "description": {{ page.description | json_encode | safe }},
       "serviceType": {{ page.extra.service_type | json_encode | safe }},
+      "category": "Образование",
       "url": "{{ page.permalink }}",
       "provider": { "@id": "{{ config.base_url }}#business" },
       "areaServed": [
@@ -52,19 +53,17 @@
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": {{ p.name | json_encode | safe }} },
-            "priceCurrency": "RUB",{% if p.from %}
+            "priceCurrency": "RUB",
+            "url": "{{ page.permalink }}#request",
+            "availability": "https://schema.org/InStock"{% if p.value %},{% if p.from %}
             "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "RUB", "minPrice": {{ p.value }} }{% else %}
-            "price": {{ p.value }}{% endif %}
+            "price": {{ p.value }}{% endif %}{% endif %}
           }{% set_global n = 1 %}{% endif %}{% endfor %}
         ]
       }
     },
-    {
-      "@type": "ProfessionalService",
-      "@id": "{{ config.base_url }}#business",
-      "name": "{{ config.extra.name }} — {{ config.extra.owner_name_full }}",
-      "url": "{{ config.base_url }}"
-    },
+    {% include "partials/schema-person.html" %},
+    {% include "partials/schema-business.html" %},
     {
       "@type": "BreadcrumbList",
       "@id": "{{ page.permalink }}#breadcrumb",
@@ -79,6 +78,10 @@
 {% endblock head_extra %}
 
 {% block content %}
+<nav class="breadcrumbs wrap" aria-label="Хлебные крошки">
+  <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{{ config.extra.tutoring_hero_kicker }}</span>
+</nav>
+
 {# 1. Герой: для кого и что даёт наставничество #}
 <section class="l-hero tut-hero" aria-labelledby="tut-title">
   <img class="tut-hero__mark" src="{{ config.extra.assets.waves }}" width="1200" height="180" alt="" aria-hidden="true">
@@ -150,24 +153,7 @@
   </div>
 </section>
 
-{# 4. Пример из практики #}
-<section class="l-section l-section--tight" id="case" aria-labelledby="tut-case-title">
-  <div class="wrap">
-    <div class="l-section__head">
-      <p class="l-kicker">{{ config.extra.tutoring_case_kicker }}</p>
-      <h2 id="tut-case-title">{{ config.extra.tutoring_case_title }}</h2>
-    </div>
-    {% for p in config.extra.proofs %}{% if p.group == "tutoring" %}
-    <article class="l-case tut-case">
-      <p class="l-case__task">{{ p.task }}</p>
-      <p class="l-case__solution">{{ p.solution }}</p>
-      <p class="l-case__result">{{ p.result }}</p>
-    </article>
-    {% endif %}{% endfor %}
-  </div>
-</section>
-
-{# 5. Стоимость #}
+{# 4. Стоимость #}
 <section class="l-section l-section--tight" id="prices" aria-labelledby="tut-prices-title">
   <div class="wrap">
     <div class="l-section__head">
@@ -183,25 +169,7 @@
   </div>
 </section>
 
-{# 6. Вопросы #}
-<section class="l-section l-section--tight" id="faq" aria-labelledby="tut-faq-title">
-  <div class="wrap">
-    <div class="l-section__head">
-      <p class="l-kicker">{{ config.extra.tutoring_faq_kicker }}</p>
-      <h2 id="tut-faq-title">{{ config.extra.tutoring_faq_title }}</h2>
-    </div>
-    <div class="l-faq">
-      {% for f in config.extra.faq %}{% if f.scope == "tutoring" or f.scope == "all" %}
-      <details class="l-faq__item">
-        <summary class="l-faq__q">{{ f.q }}</summary>
-        <p class="l-faq__a">{{ f.a }}</p>
-      </details>
-      {% endif %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-{# 7. Запись на диагностику #}
+{# 5. Запись на диагностику #}
 <section class="l-cta" id="request" aria-labelledby="tut-cta-title">
   <div class="wrap l-cta__grid">
     <div class="l-cta__text">

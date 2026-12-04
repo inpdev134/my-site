@@ -108,6 +108,7 @@ class SiteSettingResource extends Resource
                                 ->maxLength(200),
                             TextInput::make('telegram')
                                 ->label('Telegram')
+                                ->helperText('Полная ссылка: https://t.me/username')
                                 ->maxLength(500),
                             TextInput::make('max_url')
                                 ->label('MAX')
@@ -270,14 +271,6 @@ class SiteSettingResource extends Resource
                                 ->label('Заголовок этапов')
                                 ->required()
                                 ->maxLength(200),
-                            TextInput::make('it_cases_kicker')
-                                ->label('Kicker кейсов')
-                                ->required()
-                                ->maxLength(100),
-                            TextInput::make('it_cases_title')
-                                ->label('Заголовок кейсов')
-                                ->required()
-                                ->maxLength(200),
                             TextInput::make('it_prices_kicker')
                                 ->label('Kicker цен')
                                 ->required()
@@ -291,14 +284,6 @@ class SiteSettingResource extends Resource
                                 ->required()
                                 ->rows(3)
                                 ->columnSpanFull(),
-                            TextInput::make('it_faq_kicker')
-                                ->label('Kicker FAQ')
-                                ->required()
-                                ->maxLength(100),
-                            TextInput::make('it_faq_title')
-                                ->label('Заголовок FAQ')
-                                ->required()
-                                ->maxLength(200),
                             TextInput::make('it_cta_title')
                                 ->label('Заголовок CTA')
                                 ->required()
@@ -343,14 +328,6 @@ class SiteSettingResource extends Resource
                                 ->label('Заголовок этапов')
                                 ->required()
                                 ->maxLength(200),
-                            TextInput::make('tutoring_case_kicker')
-                                ->label('Kicker кейса')
-                                ->required()
-                                ->maxLength(100),
-                            TextInput::make('tutoring_case_title')
-                                ->label('Заголовок кейса')
-                                ->required()
-                                ->maxLength(200),
                             TextInput::make('tutoring_prices_kicker')
                                 ->label('Kicker цен')
                                 ->required()
@@ -364,14 +341,6 @@ class SiteSettingResource extends Resource
                                 ->required()
                                 ->rows(3)
                                 ->columnSpanFull(),
-                            TextInput::make('tutoring_faq_kicker')
-                                ->label('Kicker FAQ')
-                                ->required()
-                                ->maxLength(100),
-                            TextInput::make('tutoring_faq_title')
-                                ->label('Заголовок FAQ')
-                                ->required()
-                                ->maxLength(200),
                             TextInput::make('tutoring_cta_title')
                                 ->label('Заголовок CTA')
                                 ->required()

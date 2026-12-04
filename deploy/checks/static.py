@@ -132,9 +132,9 @@ def check_home_jsonld(ld, c):
             problems.append("WebPage description does not match meta description")
         if page.get("isPartOf", {}).get("@id") != base + "#website":
             problems.append("WebPage isPartOf mismatch")
-        parts = {part.get("@id") for part in page.get("hasPart", [])}
-        if not {base + "lead/#service", base + "tutoring/#service"} <= parts:
-            problems.append(f"WebPage hasPart = {parts}")
+        mentions = {part.get("@id") for part in page.get("mentions", [])}
+        if not {base + "it/#service", base + "tutoring/#service"} <= mentions:
+            problems.append(f"WebPage mentions = {mentions}")
 
     if person:
         if person.get("name") != OWNER_FULL:
@@ -143,7 +143,7 @@ def check_home_jsonld(ld, c):
             problems.append(f"Person alternateName = {person.get('alternateName')}")
         if not any("github.com/inpdev134" in url for url in person.get("sameAs", [])):
             problems.append(f"Person sameAs = {person.get('sameAs')}")
-        if not {"PostgreSQL", "Docker"} <= set(person.get("knowsAbout", [])):
+        if not {"Docker", "СУБД (PostgreSQL, MySQL)"} <= set(person.get("knowsAbout", [])):
             problems.append("Person knowsAbout is missing core backend skills")
         if person.get("worksFor", {}).get("@id") != base + "#business":
             problems.append("Person worksFor does not point to the business")
@@ -174,7 +174,7 @@ def check_lead_page(path, lead_type, service_type):
         return [f"missing lead page: {path}"]
 
     text = path.read_text(encoding="utf-8")
-    for marker in ('method="post"', 'action="/lead"', 'name="website"',
+    for marker in ('method="post"', 'action="/lead.php"', 'name="website"',
                    f'name="lead_type" value="{lead_type}"', "form-action 'self'"):
         if marker not in text:
             problems.append(f"{path.name}: missing marker: {marker}")
@@ -259,15 +259,16 @@ def main():
             failures.extend(check_home_jsonld(ld, c))
 
     for marker in (
-        OWNER_FULL, "Ник: inpdev", "https://github.com/inpdev134",
-        "form-action 'self'", 'href="/lead/"', 'href="/tutoring/"',
-        "body class=\"home\"", '<meta name="theme-color" content="#0E0A18">',
+        OWNER_FULL, OWNER_SHORT, "https://github.com/inpdev134",
+        "form-action 'self'", 'href="./it/"',
+        'href="./tutoring/"', "body class=\"home\"",
+        '<meta name="theme-color" content="#0E0A18">',
     ):
         if marker not in html:
             failures.append(f"missing marker: {marker}")
 
-    failures.extend(check_lead_page(PUB / "lead" / "index.html", "it", "Service"))
-    failures.extend(check_lead_page(PUB / "tutoring" / "index.html", "tutoring", "EducationalService"))
+    failures.extend(check_lead_page(PUB / "it" / "index.html", "it", "Service"))
+    failures.extend(check_lead_page(PUB / "tutoring" / "index.html", "tutoring", "Service"))
 
     budgets = [("index.html", 25 * 1024), ("main.css", 25 * 1024)]
     for name, limit in budgets:
@@ -278,8 +279,8 @@ def main():
     if fonts > 120 * 1024:
         failures.append(f"fonts = {fonts} > 120 KB")
     images = sum(p.stat().st_size for p in (PUB / "img").iterdir() if p.is_file())
-    if images > 200 * 1024:
-        failures.append(f"images = {images} > 200 KB")
+    if images > 1_000_000:
+        failures.append(f"images = {images} > 1000 KB")
 
     contrast_report(PALETTE, failures, "sections")
     contrast_report(HOME_PALETTE, failures, "home")

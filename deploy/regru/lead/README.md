@@ -33,6 +33,7 @@
 ## Защита
 
 - honeypot-поле `website` — молча игнорируется;
+- обязательный checkbox `consent` + повторная валидация согласия на сервере;
 - `Origin`/`Referer` по allowlist (`allowed_origins`);
 - лимит 3 заявки за 10 минут по HMAC-хэшу IP (сырой IP не хранится);
 - ответы с `no-store`, `noindex`, `X-Robots-Tag`.

@@ -97,6 +97,11 @@ function inpdev_validate(array $data): array
         $errors[] = 'Заполните поле «сообщение».';
     }
 
+    $consent = $data['consent'] ?? null;
+    if (!in_array($consent, ['1', 'on', 'yes', 'true', 'y'], true)) {
+        $errors[] = 'Необходимо согласие на обработку персональных данных.';
+    }
+
     return $errors;
 }
 

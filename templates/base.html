@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+{% set meta_robots = "" %}{% if page is defined %}{% set meta_robots = page.extra.robots | default(value="") %}{% endif %}{% if section is defined %}{% set meta_robots = section.extra.robots | default(value="") %}{% endif %}{% if meta_robots %}
+  <meta name="robots" content="{{ meta_robots }}">{% endif %}
   <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
   <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
   <meta name="theme-color" content="{% block theme_color %}#15181E{% endblock theme_color %}">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="inpdev">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
   <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
   <meta property="og:url" content="{% block og_url %}{{ config.base_url }}{% endblock og_url %}">
   <meta property="og:image" content="{{ config.base_url }}img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="inpdev — инженер-программист и IT-наставник Иван Попов">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock twitter_title %}">
   <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
   <meta name="twitter:image" content="{{ config.base_url }}img/og.jpg">
+  <meta name="twitter:image:alt" content="inpdev — инженер-программист и IT-наставник Иван Попов">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; form-action 'self'">
   <link rel="preload" href="{{ config.extra.assets.font_heading }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ config.extra.assets.font_body }}" as="font" type="font/woff2" crossorigin>

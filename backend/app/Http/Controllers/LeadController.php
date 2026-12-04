@@ -40,11 +40,13 @@ class LeadController extends Controller
             'audience' => ['nullable', 'string', 'max:120'],
             'format' => ['nullable', Rule::in(['online', 'offline', 'any'])],
             'message' => ['required', 'string', 'max:2000'],
+            'consent' => ['accepted'],
         ], [
             'required' => 'Заполните поле «:attribute».',
             'max' => 'Поле «:attribute» слишком длинное.',
             'string' => 'Поле «:attribute» заполнено некорректно.',
             'in' => 'Поле «:attribute» заполнено некорректно.',
+            'accepted' => 'Необходимо согласие на обработку персональных данных.',
         ], [
             'lead_type' => 'тип заявки',
             'name' => 'имя',
@@ -53,6 +55,7 @@ class LeadController extends Controller
             'audience' => 'кто учится',
             'format' => 'формат',
             'message' => 'сообщение',
+            'consent' => 'согласие на обработку данных',
         ]);
 
         if ($validator->fails()) {

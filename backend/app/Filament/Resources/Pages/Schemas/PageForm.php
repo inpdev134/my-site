@@ -37,6 +37,7 @@ class PageForm
                             ->required(),
                         TextInput::make('title')
                             ->label('Title / H1')
+                            ->helperText('Для главной это только <title>; H1 берётся из «Полное ФИО владельца».')
                             ->required()
                             ->maxLength(200)
                             ->columnSpanFull(),

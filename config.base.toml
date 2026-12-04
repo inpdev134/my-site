@@ -3,8 +3,8 @@
 # deploy/content_export.py из локальной content БД (MySQL, порт 3307).
 
 base_url = "https://inpdev.ru/"
-title = "Иван Николаевич Попов — inpdev"
-description = "Иван Николаевич Попов (inpdev). Инженер-программист и IT-наставник. Тула, Новомосковск, онлайн. Бэкенд, PostgreSQL, серверы; информатика и IT-наставничество."
+title = "Иван Попов — бэкенд-разработчик и IT-наставник в Туле"
+description = "Бэкенд на PHP/Laravel, СУБД, серверы и деплой. Подготовка к ЕГЭ/ОГЭ по информатике и IT-наставничество. Тула, Новомосковск, онлайн."
 default_language = "ru"
 compile_sass = true
 generate_sitemap = true

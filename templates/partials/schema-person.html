@@ -1,0 +1,28 @@
+    {
+      "@type": "Person",
+      "@id": "{{ config.base_url }}#person",
+      "name": {{ config.extra.owner_name_full | json_encode | safe }},
+      "alternateName": {{ config.extra.name | json_encode | safe }},
+      "jobTitle": {{ config.extra.home_hero_role | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "url": "{{ config.base_url }}",
+{% if config.extra.portrait.webp %}      "image": "{{ config.base_url }}img/portrait.webp",
+{% endif %}      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{ config.extra.city }}",
+        "addressRegion": "{{ config.extra.region }}",
+        "addressCountry": "RU"
+      },
+      "worksFor": { "@id": "{{ config.base_url }}#business" },
+      "knowsAbout": [
+{% set_global k = 0 %}{% for item in config.extra.knows_about %}{% if k > 0 %},{% endif %}        {{ item | json_encode | safe }}{% set_global k = 1 %}{% endfor %}
+      ],{% if config.extra.email %}
+      "email": "{{ config.extra.email }}",{% endif %}{% if config.extra.phone %}
+      "telephone": "{{ config.extra.phone }}",{% endif %}
+      "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]{% if config.extra.music_url %},
+      "memberOf": {
+        "@type": "MusicGroup",
+        "name": "Узоры",
+        "url": "{{ config.extra.music_url }}"
+      }{% endif %}
+    }

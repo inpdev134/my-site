@@ -3,6 +3,13 @@
 {% block body_class %}home{% endblock body_class %}
 {% block theme_color %}#0E0A18{% endblock theme_color %}
 
+{% block title %}{{ section.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block og_title %}{{ section.title }}{% endblock og_title %}
+{% block og_description %}{{ section.description }}{% endblock og_description %}
+{% block twitter_title %}{{ section.title }}{% endblock twitter_title %}
+{% block twitter_description %}{{ section.description }}{% endblock twitter_description %}
+
 {% block head_extra %}
 <script type="application/ld+json">
 {
@@ -12,7 +19,7 @@
       "@type": "WebSite",
       "@id": "{{ config.base_url }}#website",
       "url": "{{ config.base_url }}",
-      "name": "inpdev",
+      "name": {{ config.extra.name | json_encode | safe }},
       "inLanguage": "ru-RU",
       "publisher": { "@id": "{{ config.base_url }}#person" }
     },
@@ -20,60 +27,18 @@
       "@type": "WebPage",
       "@id": "{{ config.base_url }}#webpage",
       "url": "{{ config.base_url }}",
-      "name": {{ config.title | json_encode | safe }},
-      "description": {{ config.description | json_encode | safe }},
+      "name": {{ section.title | json_encode | safe }},
+      "description": {{ section.description | json_encode | safe }},
       "inLanguage": "ru-RU",
       "isPartOf": { "@id": "{{ config.base_url }}#website" },
       "about": { "@id": "{{ config.base_url }}#person" },
-      "hasPart": [
+      "mentions": [
         { "@id": "{{ config.base_url }}it/#service" },
         { "@id": "{{ config.base_url }}tutoring/#service" }
       ]
     },
-    {
-      "@type": "Person",
-      "@id": "{{ config.base_url }}#person",
-      "name": {{ config.extra.owner_name_full | json_encode | safe }},
-      "alternateName": {{ config.extra.name | json_encode | safe }},
-      "jobTitle": {{ config.extra.home_hero_role | json_encode | safe }},
-      "description": {{ config.description | json_encode | safe }},
-      "url": "{{ config.base_url }}",
-{% if config.extra.portrait.webp %}      "image": "{{ config.base_url }}{{ config.extra.portrait.webp | trim }}",
-{% endif %}      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "{{ config.extra.city }}",
-        "addressRegion": "{{ config.extra.region }}",
-        "addressCountry": "RU"
-      },
-      "worksFor": { "@id": "{{ config.base_url }}#business" },
-      "knowsAbout": [
-{% set_global k = 0 %}{% for item in config.extra.knows_about %}{% if k > 0 %},{% endif %}        {{ item | json_encode | safe }}{% set_global k = 1 %}{% endfor %}
-      ],{% if config.extra.email %}
-      "email": "{{ config.extra.email }}",{% endif %}{% if config.extra.phone %}
-      "telephone": "{{ config.extra.phone }}",{% endif %}
-      "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "{{ config.base_url }}#business",
-      "name": "{{ config.extra.name }} — {{ config.extra.owner_name_full }}",
-      "url": "{{ config.base_url }}",
-      "founder": { "@id": "{{ config.base_url }}#person" },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "{{ config.extra.city }}",
-        "addressRegion": "{{ config.extra.region }}",
-        "addressCountry": "RU"
-      },
-      "areaServed": [
-        { "@type": "City", "name": "{{ config.extra.city }}" },
-        { "@type": "City", "name": "{{ config.extra.city2 }}" },
-        { "@type": "Country", "name": "Россия" }
-      ],{% if config.extra.phone %}
-      "telephone": "{{ config.extra.phone }}",{% endif %}{% if config.extra.email %}
-      "email": "{{ config.extra.email }}",{% endif %}
-      "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]
-    }
+    {% include "partials/schema-person.html" %},
+    {% include "partials/schema-business.html" %}
   ]
 }
 </script>
@@ -176,18 +141,19 @@
   <div class="wrap">
     <p class="kicker">{{ config.extra.home_contacts_kicker }}</p>
     <h2 id="contacts-title">{{ config.extra.home_contacts_title }}</h2>
-{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email %}
+{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email or config.extra.phone %}
 {% if has_contacts %}
     <ul class="contacts__list">
 {% if config.extra.telegram %}      <li><span>Telegram</span><a href="{{ config.extra.telegram }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.max_url %}      <li><span>MAX</span><a href="{{ config.extra.max_url }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.vk_url %}      <li><span>VK</span><a href="{{ config.extra.vk_url }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.email %}      <li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+{% endif %}{% if config.extra.phone %}      <li><span>Телефон</span><a href="tel:{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>
 {% endif %}    </ul>
 {% else %}
     <p class="contacts-empty">Контакты скоро появятся — напишите через форму на странице направления.</p>
 {% endif %}
-    <p class="contacts__place">{{ config.extra.location_line }}</p>
+    <p class="contacts__place">{{ config.extra.location_line }} · {{ config.extra.legacy }}{% if config.extra.inn %} · ИНН {{ config.extra.inn }}{% endif %}</p>
   </div>
 </section>
 {% endblock content %}

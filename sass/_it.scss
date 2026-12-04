@@ -13,7 +13,6 @@
 }
 .it-hero .l-hero__grid { position: relative; }
 .it-services .l-card__num::before { content: "// "; color: var(--muted); }
-.it-cases .l-case { background: transparent; }
 @media (max-width: 900px) {
   .it-hero__mark { display: none; }
 }

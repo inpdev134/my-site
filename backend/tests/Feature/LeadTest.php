@@ -25,6 +25,7 @@ class LeadTest extends TestCase
             'contact' => '@ivan',
             'service' => 'Бэкенд и серверы',
             'message' => 'Нужна помощь с API',
+            'consent' => '1',
         ], $override);
     }
 
@@ -81,6 +82,14 @@ class LeadTest extends TestCase
         $response = $this->post('/lead', $this->payload(['website' => 'https://spam.example']), ['Origin' => 'http://localhost']);
 
         $response->assertOk()->assertSee('Заявка принята');
+        $this->assertDatabaseCount('leads', 0);
+    }
+
+    public function test_it_requires_consent(): void
+    {
+        $response = $this->post('/lead', $this->payload(['consent' => null]), ['Origin' => 'http://localhost']);
+
+        $response->assertStatus(422)->assertSee('Необходимо согласие на обработку персональных данных');
         $this->assertDatabaseCount('leads', 0);
     }
 

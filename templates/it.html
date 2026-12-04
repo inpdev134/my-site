@@ -33,6 +33,7 @@
       "name": {{ page.title | json_encode | safe }},
       "description": {{ page.description | json_encode | safe }},
       "serviceType": {{ page.extra.service_type | json_encode | safe }},
+      "category": "IT-услуги",
       "url": "{{ page.permalink }}",
       "provider": { "@id": "{{ config.base_url }}#business" },
       "areaServed": [
@@ -47,19 +48,17 @@
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": {{ p.name | json_encode | safe }} },
-            "priceCurrency": "RUB",{% if p.from %}
+            "priceCurrency": "RUB",
+            "url": "{{ page.permalink }}#request",
+            "availability": "https://schema.org/InStock"{% if p.value %},{% if p.from %}
             "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "RUB", "minPrice": {{ p.value }} }{% else %}
-            "price": {{ p.value }}{% endif %}
+            "price": {{ p.value }}{% endif %}{% endif %}
           }{% set_global n = 1 %}{% endif %}{% endfor %}
         ]
       }
     },
-    {
-      "@type": "ProfessionalService",
-      "@id": "{{ config.base_url }}#business",
-      "name": "{{ config.extra.name }} — {{ config.extra.owner_name_full }}",
-      "url": "{{ config.base_url }}"
-    },
+    {% include "partials/schema-person.html" %},
+    {% include "partials/schema-business.html" %},
     {
       "@type": "BreadcrumbList",
       "@id": "{{ page.permalink }}#breadcrumb",
@@ -74,6 +73,10 @@
 {% endblock head_extra %}
 
 {% block content %}
+<nav class="breadcrumbs wrap" aria-label="Хлебные крошки">
+  <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{{ config.extra.it_hero_kicker }}</span>
+</nav>
+
 {# 1. Герой: заголовок, лид, кнопки, карточка фактов со стеком #}
 <section class="l-hero it-hero" aria-labelledby="it-title">
   <img class="it-hero__mark" src="{{ config.extra.assets.tuning_fork }}" width="380" height="380" alt="" aria-hidden="true">
@@ -146,26 +149,7 @@
   </div>
 </section>
 
-{# 4. Кейсы #}
-<section class="l-section l-section--tight it-cases" id="cases" aria-labelledby="it-cases-title">
-  <div class="wrap">
-    <div class="l-section__head">
-      <p class="l-kicker">{{ config.extra.it_cases_kicker }}</p>
-      <h2 id="it-cases-title">{{ config.extra.it_cases_title }}</h2>
-    </div>
-    <div class="l-cases">
-      {% for p in config.extra.proofs %}{% if p.group == "it" %}
-      <article class="l-case">
-        <p class="l-case__task">{{ p.task }}</p>
-        <p class="l-case__solution">{{ p.solution }}</p>
-        <p class="l-case__result">{{ p.result }}</p>
-      </article>
-      {% endif %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-{# 5. Цены #}
+{# 4. Цены #}
 <section class="l-section l-section--tight" id="prices" aria-labelledby="it-prices-title">
   <div class="wrap">
     <div class="l-section__head">
@@ -181,25 +165,7 @@
   </div>
 </section>
 
-{# 6. Вопросы #}
-<section class="l-section l-section--tight" id="faq" aria-labelledby="it-faq-title">
-  <div class="wrap">
-    <div class="l-section__head">
-      <p class="l-kicker">{{ config.extra.it_faq_kicker }}</p>
-      <h2 id="it-faq-title">{{ config.extra.it_faq_title }}</h2>
-    </div>
-    <div class="l-faq">
-      {% for f in config.extra.faq %}{% if f.scope == "it" or f.scope == "all" %}
-      <details class="l-faq__item">
-        <summary class="l-faq__q">{{ f.q }}</summary>
-        <p class="l-faq__a">{{ f.a }}</p>
-      </details>
-      {% endif %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-{# 7. Заявка #}
+{# 5. Заявка #}
 <section class="l-cta" id="request" aria-labelledby="it-cta-title">
   <div class="wrap l-cta__grid">
     <div class="l-cta__text">

@@ -16,34 +16,37 @@
 
 ## 2. Секции страниц
 
-/it/: 1 герой (h1, лид, две кнопки, карточка фактов и стек) → 2 услуги (3 карточки it_services) → 3 как проходит работа (4 шага steps_it) → 4 кейсы (3, group=it) → 5 цены (4, group=it) → 6 вопросы (scope it или all, 3) → 7 заявка (форма). Якоря: #services, #steps, #cases, #prices, #faq, #request.
+/it/: хлебные крошки → 1 герой (h1, лид, две кнопки, карточка фактов и стек) → 2 услуги (5 карточек it_services) → 3 как проходит работа (4 шага steps_it) → 4 цены (4, group=it) → 5 заявка (форма). Якоря: #services, #steps, #prices, #request. Блоки «Кейсы» и «FAQ» убраны: кейсы были демонстрационными, FAQ не нужен заказчику.
 
-/tutoring/: 1 герой → 2 с кем работаю (2 карточки services) → 3 как проходят занятия (4 шага steps) → 4 пример из практики (1, group=tutoring) → 5 стоимость (2, group=tutoring) → 6 вопросы (scope tutoring или all, 6) → 7 запись (форма). Якори: #audience, #steps, #case, #prices, #faq, #request.
+/tutoring/: хлебные крошки → 1 герой → 2 с кем работаю (3 карточки services) → 3 как проходят занятия (4 шага steps) → 4 стоимость (2, group=tutoring) → 5 запись (форма). Якори: #audience, #steps, #prices, #request. Блоки «Пример из практики» и «FAQ» убраны.
 
-Главная-визитка (выполнено): герой (h1, роль, лид, две кнопки, карточка 3 фактов who_facts) → кто я (about_text, home_who_more, фото portrait или запасная карточка без фото) → направления (две карточки-входа на /it/ и /tutoring/) → вне кода (music, только если music_url непуст) → контакты (до 4 каналов, при пустых — служебная строка) → подвал с рунами. Якоря: #profile, #about, #directions, #music, #contacts.
+Главная-визитка (выполнено): герой (h1, роль, лид, две кнопки, карточка 3 фактов who_facts) → кто я (about_text, home_who_more, фото portrait или запасная карточка без фото) → направления (две карточки-входа на /it/ и /tutoring/) → вне кода (music, только если music_url непуст) → контакты (telegram, VK, почта, телефон + служебная строка; ИНН в строке локации) → подвал с рунами. Якоря: #profile, #about, #directions, #music, #contacts.
 
 ## 3. Контент-ключи config.toml (секция [extra])
 
 - Общие: name, legacy, city, city2, region, location_line, lead_endpoint, contacts (telegram, max_url, vk_url, email, phone, phone_href), github, music_url, copyright_year, inn, cancellation.
-- Главная: headline, hero_kicker, subhead, about_text, about_music, music_card_*, home_* (16 ключей: hero_kicker, hero_role, who_kicker, who_title, who_more, dirs_kicker, dirs_title, it_*, tutoring_*, music_kicker, contacts_kicker, contacts_title), who_facts (3), knows_about (13), portrait.
-- /it/: it_services (3 карточки), steps_it (4), prices (group=it, 4), proofs (group=it, 3), faq (scope it или all, 3), it_stack, it_facts (3), it_* (заголовки и тексты, 20 ключей).
-- /tutoring/: services (2), steps (4), prices (group=tutoring, 2), proofs (group=tutoring, 1), faq (scope tutoring или all, 6), tutoring_formats, tutoring_facts (3), tutoring_* (заголовки и тексты, 21 ключ).
-- Теги-фильтры: у каждого [[extra.faq]] — scope (it, tutoring, all); у каждого [[extra.proofs]] — group (it, tutoring); у [[extra.prices]] — group.
+- Главная: headline, hero_kicker, subhead, about_text, about_music, music_card_*, home_* (16 ключей: hero_kicker, hero_role, who_kicker, who_title, who_more, dirs_kicker, dirs_title, it_*, tutoring_*, music_kicker, contacts_kicker, contacts_title), who_facts (3), knows_about (15), portrait.
+- /it/: it_services (5 карточек), steps_it (4), prices (group=it, 4), it_stack, it_facts (3), it_* (заголовки и тексты). Данные cases/faq остаются в БД, но публично не выводятся.
+- /tutoring/: services (3 карточки), steps (4), prices (group=tutoring, 2), tutoring_formats, tutoring_facts (3), tutoring_* (заголовки и тексты). Данные cases/faq остаются в БД, но публично не выводятся.
+- Публичные секции: /it/ — hero, services, steps, prices, request; /tutoring/ — hero, audience, steps, prices, request; главная — hero, about, directions, music, contacts.
 - Порядок TOML: простые ключи секции — до массивов таблиц ([[extra.*]]); ключ, стоящий после массива таблиц, попадает в его последний элемент.
 
-## 4. Форма заявки (контракт, не менять)
+## 4. Форма заявки
 
 Include templates/partials/lead-form.html, подпись согласия — templates/partials/lead-note.html. method=post, action={{ config.extra.lead_endpoint }} (на своём сервере /lead, nginx → Laravel).
 
-Поля: lead_type (hidden, it или tutoring из page.extra.lead_type); name (required, maxlength 80); contact (required, 255); service (select из page.extra.services); audience (только tutoring, 120); format (только tutoring: any, online, offline); message (required, textarea, 2000); website (honeypot, tabindex -1, скрыт). Кнопка — page.extra.submit_label.
+Поля: lead_type (hidden, it или tutoring из page.extra.lead_type); name (required, maxlength 80); contact (required, 255); service (select из page.extra.services); audience (только tutoring, 120); format (только tutoring: any, online, offline); message (required, textarea, 2000); consent (required checkbox, value=1, согласие на обработку персональных данных, ссылка на privacy); website (honeypot, tabindex -1, скрыт). Кнопка — page.extra.submit_label. Бэкенд повторно валидирует `consent` через `accepted`.
 
 ## 5. SEO и schema.org
 
-- title и description главной — config.title / config.description (front matter _index.md их не использует); разделов — из front matter страницы; canonical и og:url — config.base_url + путь (https://inpdev.ru/ — корень домена); og/twitter — из title и description.
+- title и description главной — из pages (section.title / section.description для корня; page.title / page.description для /it/, /tutoring/, /privacy/); для главной теперь задаются в pages и переносятся через front matter. canonical и og:url — config.base_url + путь (https://inpdev.ru/ — корень домена); og/twitter — из title и description.
 - Ссылки навигации — относительные через nav_root (вычисляется в base.html): на главной ./ , на страницах ../ . SEO-адреса (canonical, og:image, JSON-LD @id) — абсолютные через config.base_url. Ассеты — корневые (/main.css, /img/...).
 - JSON-LD /it/: @graph из WebPage, Service (serviceType, areaServed, hasOfferCatalog из цен группы it), ProfessionalService (#business), BreadcrumbList.
-- JSON-LD /tutoring/: то же с EducationalService (audience: две EducationalAudience и одна Audience) и ценами группы tutoring.
-- JSON-LD главной: Person, ProfessionalService, WebSite, WebPage — пересматривается в задаче T3.
+- JSON-LD /tutoring/: Service с audience (две EducationalAudience и одна Audience) и ценами группы tutoring.
+- JSON-LD главной: WebSite, WebPage, Person, ProfessionalService. Person/ProfessionalService вынесены в partials/schema-person.html и partials/schema-business.html и подключаются на всех страницах.
+- JSON-LD: Person.image без двойного слэша; WebPage.mentions вместо hasPart; у ProfessionalService есть priceRange, logo, image и контакты; музыкальная группа вынесена в Person.memberOf, а не в sameAs.
+- Видимые хлебные крошки на /it/ и /tutoring/ совпадают с BreadcrumbList.
+- Title/description главной берутся из pages (section.title/section.description), а не из config.base.toml. Поле pages.robots экспортируется и выводится meta robots.
 - CSP в base.html: script-src none — допустим только script type=application/ld+json.
 
 ## 6. Критерии приёмки (по каталогу public/)

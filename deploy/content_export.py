@@ -410,6 +410,8 @@ def front_matter(page, forms, services):
     }
     if page["description"]:
         fields["description"] = page["description"]
+    if page.get("robots"):
+        fields["robots"] = page["robots"]
     lines = [f"{k} = {_toml_val(v)}" for k, v in fields.items()]
 
     extra_fields = {}
