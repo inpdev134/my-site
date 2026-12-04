@@ -289,6 +289,14 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .form-result { padding: 96px 0; }
 .form-result h1 { margin-bottom: 24px; }
 .form-result ul { color: var(--muted); margin-bottom: 24px; }
+.call-notice {
+  padding: 12px 14px;
+  border: 1px solid rgba(240, 201, 107, .45);
+  border-radius: 10px;
+  background: rgba(240, 201, 107, .10);
+  color: var(--warn);
+  font-weight: 600;
+}
 
 // Подвал и статическая страница
 .site-footer { background: var(--surface); border-top: 1px solid var(--border); }
@@ -302,6 +310,11 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   color: var(--muted);
 }
 .footer__inner p { margin: 0; }
+.fake-footnote {
+  flex-basis: 100%;
+  font-size: .8rem;
+  color: var(--warn);
+}
 .prose h1 { font-size: clamp(2rem, 4vw, 3rem); }
 .prose h2 { margin-top: 40px; font-size: 1.35rem; }
 .prose p { max-width: 70ch; color: var(--muted); }

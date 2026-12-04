@@ -19,8 +19,7 @@
         { "@type": "City", "name": "{{ config.extra.city }}" },
         { "@type": "City", "name": "{{ config.extra.city2 }}" },
         { "@type": "Country", "name": "Россия" }
-      ],{% if config.extra.phone %}
-      "telephone": "{{ config.extra.phone }}",{% endif %}{% if config.extra.email %}
+      ],{% if config.extra.email %}
       "email": "{{ config.extra.email }}",{% endif %}
       "sameAs": [{% set_global s = 0 %}{% for link in config.extra.social %}{% if link %}{% if s > 0 %},{% endif %}{{ link | json_encode | safe }}{% set_global s = 1 %}{% endif %}{% endfor %}]
     }

@@ -141,14 +141,13 @@
   <div class="wrap">
     <p class="kicker">{{ config.extra.home_contacts_kicker }}</p>
     <h2 id="contacts-title">{{ config.extra.home_contacts_title }}</h2>
-{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email or config.extra.phone %}
+{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email %}
 {% if has_contacts %}
     <ul class="contacts__list">
 {% if config.extra.telegram %}      <li><span>Telegram</span><a href="{{ config.extra.telegram }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.max_url %}      <li><span>MAX</span><a href="{{ config.extra.max_url }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.vk_url %}      <li><span>VK</span><a href="{{ config.extra.vk_url }}" target="_blank" rel="noopener">Написать</a></li>
 {% endif %}{% if config.extra.email %}      <li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
-{% endif %}{% if config.extra.phone %}      <li><span>Телефон</span><a href="tel:{{ config.extra.phone_href }}">{{ config.extra.phone }}</a></li>
 {% endif %}    </ul>
 {% else %}
     <p class="contacts-empty">Контакты скоро появятся — напишите через форму на странице направления.</p>

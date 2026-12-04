@@ -11,6 +11,9 @@
   <main id="main" class="wrap form-result">
     <h1>Заявка принята</h1>
     <p>Спасибо! Я посмотрю сообщение и отвечу в ближайшее время.</p>
+    <?php if (!empty($callNotice)): ?>
+      <p class="call-notice" role="status">Поступит звонок с номера +7 (915) ***–*6–91</p>
+    <?php endif; ?>
     <p><a class="btn btn--outline" href="/">Вернуться на сайт</a></p>
   </main>
 </body>

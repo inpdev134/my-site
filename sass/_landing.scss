@@ -316,14 +316,22 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 2px;
   padding: 1px 5px;
   margin: 0 1px;
+  border: none;
   border-radius: 4px;
   background: rgba(240, 201, 107, .14);
   color: var(--warn);
+  font: inherit;
   font-weight: 700;
+  line-height: inherit;
   cursor: help;
   outline: none;
+}
+.fake-star {
+  font-size: .75em;
+  line-height: 1;
 }
 .fake-mark::after {
   content: attr(data-tip);
@@ -349,9 +357,14 @@
   pointer-events: none;
 }
 .fake-mark:hover::after,
-.fake-mark:focus::after {
+.fake-mark:focus::after,
+.fake-mark:active::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+/* Сенсорные устройства: нет hover, подсказка дублируется видимой сноской. */
+@media (hover: none) {
+  .fake-mark::after { display: none; }
 }
 .service-lede { max-width: 68ch; color: var(--muted); }
 .service-cta { margin-top: 28px; }

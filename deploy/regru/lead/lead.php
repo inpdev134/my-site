@@ -61,4 +61,4 @@ $validated = [
 inpdev_store($validated, $ipHash, $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
 inpdev_notify($validated);
 
-inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php'));
+inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php', ['callNotice' => inpdev_is_phone_contact($validated['contact'])]));

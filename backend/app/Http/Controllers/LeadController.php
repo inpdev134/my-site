@@ -81,6 +81,20 @@ class LeadController extends Controller
 
         $notifier->send($lead);
 
-        return view('leads.thanks');
+        return view('leads.thanks', [
+            'callNotice' => $this->contactHasPhone((string) $data['contact']),
+        ]);
+    }
+
+    private function contactHasPhone(string $contact): bool
+    {
+        $contact = trim($contact);
+        if ($contact === '' || filter_var($contact, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+
+        $digits = preg_replace('/\D+/', '', $contact) ?? '';
+
+        return strlen($digits) >= 7;
     }
 }

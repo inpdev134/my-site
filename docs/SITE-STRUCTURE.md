@@ -20,11 +20,11 @@
 
 /tutoring/: хлебные крошки → 1 герой → 2 с кем работаю (3 карточки services + отдельные страницы) → 3 как проходят занятия (4 шага steps) → 4 практика [ФЕЙК] → 5 стоимость (2, group=tutoring) → 6 запись (форма). Якори: #audience, #steps, #case, #prices, #request. FAQ убран. Отдельные страницы (service.html, noindex,nofollow, [ФЕЙК]): /tutoring/ege/, /tutoring/oge/, /tutoring/task-27/, /tutoring/student/, /tutoring/it-choice/, /tutoring/ai-tools/.
 
-Главная-визитка (выполнено): герой (h1, роль, лид, две кнопки, карточка 3 фактов who_facts) → кто я (about_text, home_who_more, фото portrait или запасная карточка без фото) → направления (две карточки-входа на /it/ и /tutoring/) → вне кода (music, только если music_url непуст) → контакты (telegram, VK, почта, телефон + служебная строка; ИНН в строке локации) → подвал с рунами. Якоря: #profile, #about, #directions, #music, #contacts.
+Главная-визитка (выполнено): герой (h1, роль, лид, две кнопки, карточка 3 фактов who_facts) → кто я (about_text, home_who_more, фото portrait или запасная карточка без фото) → направления (две карточки-входа на /it/ и /tutoring/) → вне кода (music, только если music_url непуст) → контакты (telegram, VK, почта + служебная строка; ИНН в строке локации; телефон владельца не публиковать) → подвал с рунами. Якоря: #profile, #about, #directions, #music, #contacts.
 
 ## 3. Контент-ключи config.toml (секция [extra])
 
-- Общие: name, legacy, city, city2, region, location_line, lead_endpoint, contacts (telegram, max_url, vk_url, email, phone, phone_href), github, music_url, copyright_year, inn, cancellation.
+- Общие: name, legacy, city, city2, region, location_line, lead_endpoint, contacts (telegram, max_url, vk_url, email; phone/phone_href в БД не выводятся), github, music_url, copyright_year, inn, cancellation.
 - Главная: headline, hero_kicker, subhead, about_text, about_music, music_card_*, home_* (16 ключей: hero_kicker, hero_role, who_kicker, who_title, who_more, dirs_kicker, dirs_title, it_*, tutoring_*, music_kicker, contacts_kicker, contacts_title), who_facts (3), knows_about (15), portrait.
 - /it/: it_services (5 карточек + отдельные страницы услуг service.html), steps_it (4), prices (group=it, 4), it_stack, it_facts (3), it_* (заголовки и тексты). cases (`proofs`, `[ФЕЙК]`) публично выводятся как «Примеры задач»; faq остаётся в БД, но не выводится.
 - /tutoring/: services (3 карточки), steps (4), prices (group=tutoring, 2), tutoring_formats, tutoring_facts (3), tutoring_* (заголовки и тексты). Данные cases/faq остаются в БД, но публично не выводятся.

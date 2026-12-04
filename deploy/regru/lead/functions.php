@@ -105,6 +105,18 @@ function inpdev_validate(array $data): array
     return $errors;
 }
 
+function inpdev_is_phone_contact(string $contact): bool
+{
+    $contact = trim($contact);
+    if ($contact === '' || filter_var($contact, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+
+    $digits = preg_replace('/\D+/', '', $contact) ?? '';
+
+    return strlen($digits) >= 7;
+}
+
 function inpdev_email(string $to, string $subject, string $text): void
 {
     if ($to === '') {

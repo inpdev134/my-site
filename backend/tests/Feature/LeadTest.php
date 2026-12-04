@@ -85,6 +85,21 @@ class LeadTest extends TestCase
         $this->assertDatabaseCount('leads', 0);
     }
 
+    public function test_call_notice_shown_when_contact_is_phone(): void
+    {
+        $response = $this->post('/lead', $this->payload(['contact' => '+7 915 694-46-91']), ['Origin' => 'http://localhost']);
+
+        $response->assertOk()->assertSee('Поступит звонок с номера +7 (915) ***–*6–91');
+        $this->assertDatabaseHas('leads', ['contact' => '+7 915 694-46-91']);
+    }
+
+    public function test_call_notice_not_shown_when_contact_is_not_phone(): void
+    {
+        $response = $this->post('/lead', $this->payload(['contact' => '@ivan']), ['Origin' => 'http://localhost']);
+
+        $response->assertOk()->assertDontSee('Поступит звонок с номера');
+    }
+
     public function test_it_requires_consent(): void
     {
         $response = $this->post('/lead', $this->payload(['consent' => null]), ['Origin' => 'http://localhost']);
