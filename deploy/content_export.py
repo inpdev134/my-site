@@ -397,7 +397,12 @@ def build_extra(settings, facts, services, steps, prices, cases, faq, lists, med
     return extra
 
 
-def front_matter(page, forms):
+def _service_titles(services, group):
+    """Список наименований услуг группы — единственный источник для выпадающего списка заявки."""
+    return [s.get("title", "") for s in services.get(group, [])]
+
+
+def front_matter(page, forms, services):
     """Возвращает строку front matter для страницы (без ограничителей +++)."""
     fields = {
         "title": page["title"],
@@ -410,6 +415,7 @@ def front_matter(page, forms):
     extra_fields = {}
     if page["slug"] in ("/it/", "/tutoring/"):
         f = forms.get(page["slug"], {})
+        group = "it_services" if page["slug"] == "/it/" else "services"
         extra_fields = {
             "lead_type": f.get("lead_type", "it"),
             "price_group": f.get("price_group", "it"),
@@ -418,7 +424,7 @@ def front_matter(page, forms):
             "name_label": f.get("name_label", "Ваше имя"),
             "contact_label": f.get("contact_label", "Контакт"),
             "service_label": f.get("service_label", "Услуга"),
-            "services": f.get("services", []),
+            "services": _service_titles(services, group),
             "message_label": f.get("message_label", "Сообщение"),
             "submit_label": f.get("submit_label", "Отправить"),
         }
@@ -434,10 +440,10 @@ def front_matter(page, forms):
     return "\n".join(lines)
 
 
-def write_page(page, forms):
+def write_page(page, forms, services):
     path = CONTENT_OUT / ("_index.md" if page["slug"] == "/" else page["slug"].strip("/") + ".md")
     path.parent.mkdir(parents=True, exist_ok=True)
-    fm = front_matter(page, forms)
+    fm = front_matter(page, forms, services)
     body = page["body_md"] or ""
     content = f"+++\n{fm}\n+++\n\n{body}\n" if body else f"+++\n{fm}\n+++\n"
     path.write_text(content, encoding="utf-8")
@@ -472,7 +478,7 @@ def main() -> int:
     print(f"wrote {CONFIG_OUT}")
 
     for page in pages:
-        p = write_page(page, forms)
+        p = write_page(page, forms, services)
         print(f"wrote {p}")
 
     print("export ok")

@@ -162,7 +162,7 @@ def main() -> int:
         "video_poster": extra.get("video", {}).get("poster") if isinstance(extra.get("video"), dict) else None,
         "video_poster_width": extra.get("video", {}).get("poster_width", 1280) if isinstance(extra.get("video"), dict) else 1280,
         "video_poster_height": extra.get("video", {}).get("poster_height", 720) if isinstance(extra.get("video"), dict) else 720,
-        "portrait_src": None,
+        "portrait_src": extra.get("portrait", {}).get("webp") or extra.get("portrait", {}).get("avif") or "",
         "portrait_alt": extra.get("portrait", {}).get("alt", "Портрет") if isinstance(extra.get("portrait"), dict) else "Портрет",
         "portrait_width": extra.get("portrait", {}).get("width", 960) if isinstance(extra.get("portrait"), dict) else 960,
         "portrait_height": extra.get("portrait", {}).get("height", 1200) if isinstance(extra.get("portrait"), dict) else 1200,
@@ -312,10 +312,9 @@ def main() -> int:
         media_rows,
     )
 
-    # ------------------------------------------------------- lead_forms + options
-    sql("DELETE FROM `lead_form_options`")
+    # ------------------------------------------------------- lead_forms
     sql("DELETE FROM `lead_forms`")
-    form_rows, opt_rows = [], []
+    form_rows = []
     for p in sorted(CONTENT.glob("*.md")):
         if p.name == "_index.md" or p.name == "privacy.md":
             continue
@@ -331,18 +330,12 @@ def main() -> int:
             pe.get("audience_label"), pe.get("format_label"),
             pe.get("message_label", "Сообщение"), pe.get("submit_label", "Отправить"),
         ))
-        for j, s in enumerate(pe.get("services", [])):
-            opt_rows.append((slug, s, j))
     sql(
         "INSERT INTO `lead_forms` "
         "(`page_slug`,`lead_type`,`price_group`,`service_type`,`lead`,`name_label`,`contact_label`,"
         "`service_label`,`services`,`audience_label`,`format_label`,`message_label`,`submit_label`) "
         "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
         form_rows,
-    )
-    sql(
-        "INSERT INTO `lead_form_options` (`page_slug`,`value`,`sort_order`) VALUES (%s,%s,%s)",
-        opt_rows,
     )
 
     cur.close()

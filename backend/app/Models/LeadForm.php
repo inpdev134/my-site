@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LeadForm extends Model
 {
@@ -27,10 +26,5 @@ class LeadForm extends Model
     public function page(): BelongsTo
     {
         return $this->belongsTo(Page::class, 'page_slug', 'slug');
-    }
-
-    public function options(): HasMany
-    {
-        return $this->hasMany(LeadFormOption::class, 'page_slug', 'page_slug')->orderBy('sort_order');
     }
 }

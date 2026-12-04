@@ -150,35 +150,6 @@ CREATE TABLE `pages` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Страницы: slug, шаблон, мета, тело, флаг публикации';
 
 -- ------------------------------------------------------------------
--- 3. page_blocks — повторяющиеся блоки секций на страницах
--- ------------------------------------------------------------------
-DROP TABLE IF EXISTS `page_blocks`;
-CREATE TABLE `page_blocks` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `page_slug` varchar(60) NOT NULL,
-  `code` varchar(60) NOT NULL COMMENT 'hero/about/dirs/music/contacts/services/steps/cases/prices/faq/cta и т.п.',
-  `kicker` varchar(200) DEFAULT NULL,
-  `title` varchar(200) DEFAULT NULL,
-  `subtitle` varchar(200) DEFAULT NULL,
-  `lead` text DEFAULT NULL COMMENT 'короткий вводный абзац',
-  `body` text DEFAULT NULL,
-  `body_extra` text DEFAULT NULL,
-  `note` text DEFAULT NULL,
-  `cta_primary` varchar(200) DEFAULT NULL,
-  `cta_secondary` varchar(200) DEFAULT NULL,
-  `cta_title` varchar(200) DEFAULT NULL,
-  `cta_text` text DEFAULT NULL,
-  `price_text` varchar(80) DEFAULT NULL,
-  `link_url` varchar(300) DEFAULT NULL,
-  `sort_order` int unsigned NOT NULL DEFAULT 0,
-  `is_published` tinyint unsigned NOT NULL DEFAULT 1,
-  PRIMARY KEY (`id`),
-  KEY `page_blocks_page_slug` (`page_slug`),
-  KEY `page_blocks_code` (`code`),
-  CONSTRAINT `page_blocks_page_fk` FOREIGN KEY (`page_slug`) REFERENCES `pages` (`slug`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Блоки секций страниц (код, заголовки, тексты, порядок)';
-
--- ------------------------------------------------------------------
 -- 4. facts — карточки «N лет · что» (кто я / услуги / наставничество)
 -- ------------------------------------------------------------------
 DROP TABLE IF EXISTS `facts`;
@@ -315,9 +286,8 @@ CREATE TABLE `media` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Медиа: портрет, постер видео, og-картинка';
 
 -- ------------------------------------------------------------------
--- 14. lead_forms + 15. lead_form_options — настройки форм заявок
+-- 14. lead_forms — настройки форм заявок
 -- ------------------------------------------------------------------
-DROP TABLE IF EXISTS `lead_form_options`;
 DROP TABLE IF EXISTS `lead_forms`;
 CREATE TABLE `lead_forms` (
   `page_slug` varchar(60) NOT NULL COMMENT '/it/ или /tutoring/',
@@ -336,18 +306,8 @@ CREATE TABLE `lead_forms` (
   PRIMARY KEY (`page_slug`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Настройки формы заявки на странице';
 
-CREATE TABLE `lead_form_options` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `page_slug` varchar(60) NOT NULL,
-  `value` varchar(200) NOT NULL COMMENT 'вариант выпадающего списка',
-  `sort_order` int unsigned NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`),
-  KEY `lead_form_options_page` (`page_slug`),
-  CONSTRAINT `lead_form_options_page_fk` FOREIGN KEY (`page_slug`) REFERENCES `pages` (`slug`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Варианты select формы заявки (дубли services)';
-
 -- ------------------------------------------------------------------
--- 16. leads — заявки (пишут PHP / Laravel приёмщики)
+-- 15. leads — заявки (пишут PHP / Laravel приёмщики)
 -- ------------------------------------------------------------------
 DROP TABLE IF EXISTS `leads`;
 CREATE TABLE `leads` (
