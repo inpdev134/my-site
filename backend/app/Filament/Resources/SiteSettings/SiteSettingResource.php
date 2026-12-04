@@ -6,8 +6,6 @@ use UnitEnum;
 use App\Filament\Resources\SiteSettings\Pages\ManageSiteSettings;
 use App\Models\SiteSetting;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -125,18 +123,9 @@ class SiteSettingResource extends Resource
                             TextInput::make('inn')
                                 ->label('ИНН')
                                 ->maxLength(20),
-                            TextInput::make('price_range')
-                                ->label('Диапазон цен')
-                                ->maxLength(50),
-                            TextInput::make('cta_primary')
-                                ->label('CTA: основная')
-                                ->maxLength(200),
                             TextInput::make('cta_secondary')
                                 ->label('CTA: вторая')
                                 ->maxLength(200),
-                            TextInput::make('cta_github')
-                                ->label('CTA: GitHub')
-                                ->maxLength(100),
                         ])->columns(2),
                         Tab::make('Главная')->schema([
                             TextInput::make('hero_kicker')
@@ -319,16 +308,6 @@ class SiteSettingResource extends Resource
                                 ->required()
                                 ->rows(3)
                                 ->columnSpanFull(),
-                            TextArea::make('services_intro')
-                                ->label('Вступление к услугам')
-                                ->rows(3)
-                                ->columnSpanFull(),
-                            TextInput::make('terminal_offstage_cmd')
-                                ->label('Терминал: команда')
-                                ->maxLength(200),
-                            TextInput::make('terminal_offstage_out')
-                                ->label('Терминал: вывод')
-                                ->maxLength(200),
                         ])->columns(2),
                         Tab::make('Наставничество')->schema([
                             TextInput::make('tutoring_hero_kicker')
@@ -406,17 +385,6 @@ class SiteSettingResource extends Resource
                                 ->label('Правила отмены занятий')
                                 ->rows(3)
                                 ->columnSpanFull(),
-                            TextArea::make('tutoring_intro')
-                                ->label('Вступление')
-                                ->rows(3)
-                                ->columnSpanFull(),
-                            TextInput::make('tutoring_card_title')
-                                ->label('Заголовок карточки')
-                                ->maxLength(200),
-                            TextArea::make('tutoring_card_desc')
-                                ->label('Описание карточки')
-                                ->rows(3)
-                                ->columnSpanFull(),
                         ])->columns(2),
                         Tab::make('Медиа')->schema([
                             TextInput::make('video_src')
@@ -474,11 +442,7 @@ class SiteSettingResource extends Resource
             ->recordActions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions([]);
     }
 
     public static function getPages(): array

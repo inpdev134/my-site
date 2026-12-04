@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\LeadForms\Pages;
 
 use App\Filament\Resources\LeadForms\LeadFormResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ManageRecords;
 
 class ManageLeadForms extends ManageRecords
@@ -12,8 +11,6 @@ class ManageLeadForms extends ManageRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            CreateAction::make(),
-        ];
+        return [];
     }
 }

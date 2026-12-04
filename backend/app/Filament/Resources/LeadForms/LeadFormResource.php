@@ -12,6 +12,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -37,6 +38,11 @@ class LeadFormResource extends Resource
     protected static ?string $pluralModelLabel = 'Формы заявок';
 
     protected static ?int $navigationSort = 11;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -75,11 +81,10 @@ class LeadFormResource extends Resource
                                 ->required()
                                 ->rows(3)
                                 ->columnSpanFull(),
-                            Textarea::make('services')
-                                ->label('Варианты услуг (JSON-массив)')
+                            TagsInput::make('services')
+                                ->label('Варианты услуг')
                                 ->required()
-                                ->rows(4)
-                                ->helperText('Например: ["Сайт", "Бот", "Автоматизация"]')
+                                ->helperText('По одному варианту; хранится как JSON-массив, не нужно редактировать скобки и кавычки.')
                                 ->columnSpanFull(),
                         ]),
                         Tab::make('Подписи полей')->schema([

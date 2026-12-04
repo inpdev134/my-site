@@ -261,9 +261,7 @@ def load_pages(conn):
 
 # ---------------------------------------------------------------- writers
 
-def build_extra(settings, facts, services, steps, prices, cases, faq, lists, media, forms):
-    p = media.get("portrait", {})
-    v = media.get("video_poster", {})
+def build_extra(settings, facts, services, steps, prices, cases, faq, lists, media):
     assets = {
         "css": "/main.css", "favicon": "/img/favicon.svg", "og": "/img/og.jpg",
         "font_heading": "/fonts/onest-700.woff2", "font_body": "/fonts/inter-400.woff2",
@@ -466,7 +464,7 @@ def main() -> int:
     with BASE_TOML.open("rb") as fh:
         base = tomllib.load(fh)
 
-    extra = build_extra(settings, facts, services, steps, prices, cases, faq, lists, media, forms)
+    extra = build_extra(settings, facts, services, steps, prices, cases, faq, lists, media)
     config = dict(base)
     config["extra"] = extra
 

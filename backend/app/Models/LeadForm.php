@@ -20,6 +20,10 @@ class LeadForm extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'services' => 'array',
+    ];
+
     public function page(): BelongsTo
     {
         return $this->belongsTo(Page::class, 'page_slug', 'slug');
