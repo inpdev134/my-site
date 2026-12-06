@@ -2,7 +2,7 @@ FROM debian:bookworm-slim
 ARG ZOLA_VERSION=0.23.6
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl tar gzip brotli python3 python3-pymysql \
+ && apt-get install -y --no-install-recommends ca-certificates curl tar gzip brotli python3 \
  && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" -o /tmp/zola.tgz \
@@ -11,8 +11,6 @@ RUN curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSIO
 
 COPY deploy/build-site.sh /usr/local/bin/build-site.sh
 COPY deploy/minify_html.py /usr/local/bin/minify_html.py
-COPY deploy/content_db/import_from_config.py /usr/local/bin/content-import.py
-COPY deploy/content_export.py /usr/local/bin/content-export.py
-RUN chmod +x /usr/local/bin/build-site.sh /usr/local/bin/minify_html.py /usr/local/bin/content-import.py /usr/local/bin/content-export.py
+RUN chmod +x /usr/local/bin/build-site.sh /usr/local/bin/minify_html.py
 WORKDIR /site
 ENTRYPOINT ["/usr/local/bin/build-site.sh"]

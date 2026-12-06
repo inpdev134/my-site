@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% block body_class %}home{% endblock body_class %}
-{% block theme_color %}#0E0A18{% endblock theme_color %}
 
 {% block title %}{{ section.title }}{% endblock title %}
 {% block description %}{{ section.description }}{% endblock description %}
@@ -31,135 +30,180 @@
       "description": {{ section.description | json_encode | safe }},
       "inLanguage": "ru-RU",
       "isPartOf": { "@id": "{{ config.base_url }}#website" },
-      "about": { "@id": "{{ config.base_url }}#person" },
-      "mentions": [
-        { "@id": "{{ config.base_url }}it/#service" },
-        { "@id": "{{ config.base_url }}tutoring/#service" }
-      ]
+      "about": { "@id": "{{ config.base_url }}#person" }
     },
-    {% include "partials/schema-person.html" %},
-    {% include "partials/schema-business.html" %}
+    {
+      "@type": "Person",
+      "@id": "{{ config.base_url }}#person",
+      "name": {{ config.extra.owner_name_full | json_encode | safe }},
+      "alternateName": {{ config.extra.name | json_encode | safe }},
+      "url": "{{ config.base_url }}",
+      "image": "{{ config.base_url }}img/portrait.webp",
+      "jobTitle": {{ config.extra.hero_role | json_encode | safe }},
+      "description": {{ section.description | json_encode | safe }},
+      "birthDate": "{{ config.extra.birth_date_iso }}",
+      "nationality": { "@type": "Country", "name": "Россия" },
+      "email": {{ config.extra.email | json_encode | safe }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ config.extra.city | json_encode | safe }},
+        "addressRegion": {{ config.extra.region | json_encode | safe }},
+        "addressCountry": "RU"
+      },
+      "knowsAbout": {{ config.extra.knows_about | json_encode | safe }},
+      "sameAs": {{ config.extra.social | json_encode | safe }},
+      "memberOf": {
+        "@type": "MusicGroup",
+        "name": "Узоры",
+        "url": {{ config.extra.music_url | json_encode | safe }}
+      }
+    }
   ]
 }
 </script>
 {% endblock head_extra %}
 
 {% block content %}
-{# 1. Герой визитки: кто я и чем занимаюсь #}
-<section class="section hero-home" id="profile" aria-labelledby="profile-title">
-  <div class="wrap hero-home__grid">
-    <div class="hero-home__intro">
-      <p class="hero-home__status"><span class="dot dot--ok" aria-hidden="true"></span>{{ config.extra.home_hero_kicker }}</p>
-      <h1 id="profile-title">{{ config.extra.owner_name_full }}</h1>
-      <p class="hero-home__role">{{ config.extra.home_hero_role }}</p>
-      <p class="hero-home__lede">{{ config.extra.subhead }}</p>
-      <div class="hero-home__actions">
-        <a class="btn btn--accent" href="./it/">{{ config.extra.cta_secondary }}</a>
-        <a class="btn btn--outline" href="./tutoring/">{{ config.extra.home_tutoring_title }}</a>
+<section class="section hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">{{ config.extra.hero_kicker }}</p>
+      <h1 id="hero-title">{{ config.extra.owner_name_short }}</h1>
+      <p class="hero-role">{{ config.extra.hero_role }}</p>
+      <p class="hero-lede">{{ config.extra.hero_lede }}</p>
+      <p class="hero-tagline">{{ config.extra.hero_tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#contacts">{{ config.extra.hero_cta }}</a>
+        <a class="btn btn-outline" href="#projects">{{ config.extra.hero_cta_secondary }}</a>
       </div>
     </div>
-    <aside class="hero-home__aside" aria-label="Кратко обо мне">
-      <ul class="l-facts">
-        {% for f in config.extra.who_facts %}
-        <li class="l-fact"><span class="l-fact__value">{{ f.value }}</span><span class="l-fact__label">{{ f.label }}</span></li>
-        {% endfor %}
-      </ul>
-    </aside>
-  </div>
-</section>
-
-{# 2. Кто я: фото и текст #}
-<section class="section about" id="about" aria-labelledby="about-title">
-  <div class="wrap about__grid">
-    <figure class="about__portrait">
-      {% if config.extra.portrait.webp or config.extra.portrait.avif %}
-      <picture>
-        {% if config.extra.portrait.avif %}<source type="image/avif" srcset="{{ config.extra.portrait.avif }}">{% endif %}
-        <img src="{{ config.extra.portrait.webp | default(value=config.extra.portrait.avif) }}" width="{{ config.extra.portrait.width }}" height="{{ config.extra.portrait.height }}" loading="lazy" alt="{{ config.extra.portrait.alt }}">
-      </picture>
-      {% else %}
-      <div class="about__portrait-fallback" aria-hidden="true">
-        <img src="{{ config.extra.assets.waves }}" width="320" height="48" alt="">
-        <span>Фотография появится позже</span>
-      </div>
-      {% endif %}
+    <figure class="hero-photo">
+      <img src="{{ config.extra.assets.portrait }}" width="960" height="1280" alt="Иван Попов" fetchpriority="high">
     </figure>
-    <div class="about__col">
-      <p class="kicker">{{ config.extra.home_who_kicker }}</p>
-      <h2 id="about-title">{{ config.extra.home_who_title }}</h2>
-      <div class="about__text">
-        <p>{{ config.extra.about_text }}</p>
-        <p>{{ config.extra.home_who_more }}</p>
-      </div>
-    </div>
   </div>
 </section>
 
-{# 3. Направления: два входа на разделы #}
-<section class="section section--tight dirs" id="directions" aria-labelledby="dirs-title">
+<section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <p class="kicker">{{ config.extra.home_dirs_kicker }}</p>
-    <h2 id="dirs-title">{{ config.extra.home_dirs_title }}</h2>
-    <div class="dirs__grid">
-      <a class="dir-card" href="./it/">
-        <span class="dir-card__num" aria-hidden="true">01</span>
-        <h3 class="dir-card__title">{{ config.extra.home_it_title }}</h3>
-        <p class="dir-card__desc">{{ config.extra.home_it_desc }}</p>
-        <span class="dir-card__price">{{ config.extra.home_it_price }}</span>
-        <span class="dir-card__cta">Подробнее <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="dir-card" href="./tutoring/">
-        <span class="dir-card__num" aria-hidden="true">02</span>
-        <h3 class="dir-card__title">{{ config.extra.home_tutoring_title }}</h3>
-        <p class="dir-card__desc">{{ config.extra.home_tutoring_desc }}</p>
-        <span class="dir-card__price">{{ config.extra.home_tutoring_price }}</span>
-        <span class="dir-card__cta">Подробнее <span aria-hidden="true">→</span></span>
-      </a>
+    <p class="kicker">{{ config.extra.about_kicker }}</p>
+    <h2 id="about-title">{{ config.extra.about_title }}</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        {% for p in config.extra.about_paragraphs %}
+        <p>{{ p }}</p>
+        {% endfor %}
+      </div>
+      <aside class="profile-card" aria-label="Краткие сведения">
+        <dl class="profile-list">
+          <dt>Дата рождения</dt>
+          <dd>{{ config.extra.birth_date }}</dd>
+          <dt>Национальность</dt>
+          <dd>{{ config.extra.nationality }}</dd>
+          <dt>Город</dt>
+          <dd>{{ config.extra.city }}</dd>
+          <dt>Статус</dt>
+          <dd>{{ config.extra.legacy }}</dd>
+        </dl>
+        <ul class="facts">
+          {% for f in config.extra.facts %}
+          <li class="fact"><strong>{{ f.value }}</strong><span>{{ f.label }}</span></li>
+          {% endfor %}
+        </ul>
+        <ul class="chips" aria-label="Технологии">
+          {% for skill in config.extra.knows_about %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
 
-{# 4. Вне кода: музыка #}
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <p class="kicker">{{ config.extra.projects_kicker }}</p>
+    <h2 id="projects-title">{{ config.extra.projects_title }}</h2>
+    <p class="section-lede">{{ config.extra.projects_lede }}</p>
+    <div class="cards">
+      {% for card in config.extra.projects %}
+      <article class="card">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="code" aria-labelledby="code-title">
+  <div class="wrap">
+    <p class="kicker">{{ config.extra.code_kicker }}</p>
+    <h2 id="code-title">{{ config.extra.code_title }}</h2>
+    <p class="section-lede">{{ config.extra.code_lede }}</p>
+    <div class="code-list">
+      {% for item in config.extra.code_projects %}
+      <article class="code-card">
+        <div>
+          <h3><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
+          <p class="code-meta">{{ item.meta }}</p>
+        </div>
+        <div>
+          <p>{{ item.text }}</p>
+          <a class="text-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.link_label }} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="section-foot"><a class="text-link" href="{{ config.extra.github }}" target="_blank" rel="noopener">{{ config.extra.github_label }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section" id="lessons" aria-labelledby="lessons-title">
+  <div class="wrap">
+    <p class="kicker">{{ config.extra.lessons_kicker }}</p>
+    <h2 id="lessons-title">{{ config.extra.lessons_title }}</h2>
+    <p class="section-lede">{{ config.extra.lessons_lede }}</p>
+    <div class="cards">
+      {% for card in config.extra.lessons %}
+      <article class="card">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="lessons-note">{{ config.extra.lessons_note }}</p>
+    <p class="section-foot"><a class="btn btn-accent" href="#contacts">Записаться на занятие</a></p>
+  </div>
+</section>
+
 {% if config.extra.music_url %}
-<section class="section section--tight music" id="music" aria-labelledby="music-title">
+<section class="section section-tight" id="music" aria-labelledby="music-title">
   <div class="wrap">
-    <aside class="music-card">
-      <img class="music-card__logo" src="{{ config.extra.assets.uzory_logo }}" width="48" height="48" alt="" aria-hidden="true">
-      <div>
-        <p class="kicker">{{ config.extra.home_music_kicker }}</p>
-        <h2 class="music-card__title" id="music-title">{{ config.extra.music_card_title }}</h2>
-        <p class="music-card__text">{{ config.extra.about_music }}</p>
-        <a class="music-card__cta" href="{{ config.extra.music_url }}" target="_blank" rel="noopener">{{ config.extra.music_card_cta }} <span aria-hidden="true">→</span></a>
+    <div class="music-card">
+      <img class="music-logo" src="{{ config.extra.assets.uzory_logo }}" width="72" height="72" alt="Логотип группы «Узоры»">
+      <div class="music-body">
+        <p class="kicker">{{ config.extra.music_kicker }}</p>
+        <h2 id="music-title">{{ config.extra.music_title }}</h2>
+        <p>{{ config.extra.music_text }}</p>
+        <a class="text-link" href="{{ config.extra.music_url }}" target="_blank" rel="noopener">{{ config.extra.music_cta }} <span aria-hidden="true">→</span></a>
       </div>
-    </aside>
+    </div>
   </div>
 </section>
 {% endif %}
 
-{# 5. Контакты #}
-<section class="section section--tight profile-contacts" id="contacts" aria-labelledby="contacts-title">
+<section class="section" id="contacts" aria-labelledby="contacts-title">
   <div class="wrap">
-    <p class="kicker">{{ config.extra.home_contacts_kicker }}</p>
-    <h2 id="contacts-title">{{ config.extra.home_contacts_title }}</h2>
-{% set has_contacts = config.extra.telegram or config.extra.max_url or config.extra.vk_url or config.extra.email %}
-{% if has_contacts %}
-    <ul class="contacts__list">
-{% if config.extra.telegram %}      <li><span>Telegram</span><a href="{{ config.extra.telegram }}" target="_blank" rel="noopener">Написать</a></li>
-{% endif %}{% if config.extra.max_url %}      <li><span>MAX</span><a href="{{ config.extra.max_url }}" target="_blank" rel="noopener">Написать</a></li>
-{% endif %}{% if config.extra.vk_url %}      <li><span>VK</span><a href="{{ config.extra.vk_url }}" target="_blank" rel="noopener">Написать</a></li>
-{% endif %}{% if config.extra.email %}      <li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
-{% endif %}    </ul>
-{% else %}
-    <p class="contacts-empty">Контакты скоро появятся — напишите через форму на странице направления.</p>
-{% endif %}
-    <p class="contacts__place">{{ config.extra.location_line }} · {{ config.extra.legacy }}{% if config.extra.inn %} · ИНН {{ config.extra.inn }}{% endif %}</p>
+    <p class="kicker">{{ config.extra.contacts_kicker }}</p>
+    <h2 id="contacts-title">{{ config.extra.contacts_title }}</h2>
+    <p class="section-lede">{{ config.extra.contacts_lede }}</p>
+    <ul class="contacts">
+      <li><span>Telegram</span><a href="{{ config.extra.telegram }}" target="_blank" rel="noopener">{{ config.extra.telegram_label }}</a></li>
+      <li><span>Почта</span><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+      <li><span>VK</span><a href="{{ config.extra.vk_url }}" target="_blank" rel="noopener">{{ config.extra.vk_label }}</a></li>
+      <li><span>GitHub</span><a href="{{ config.extra.github }}" target="_blank" rel="noopener">{{ config.extra.github_label }}</a></li>
+    </ul>
+    <p class="contacts-place">{{ config.extra.location_line }} · {{ config.extra.legacy }}</p>
   </div>
 </section>
 {% endblock content %}
-
-{% block footer %}
-<div class="wrap">
-  <img class="footer-runes" src="{{ config.extra.assets.runes_strip }}" width="1200" height="40" alt="" aria-hidden="true">
-</div>
-{{ super() }}
-{% endblock footer %}

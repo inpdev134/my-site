@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block body_class %}not-found{% endblock body_class %}
+{% block title %}Страница не найдена — Иван Попов{% endblock title %}
+{% block description %}Запрошенная страница не найдена. Вернуться на главную сайта inpdev.ru.{% endblock description %}
+
+{% block content %}
+<section class="section hero" aria-labelledby="not-found-title">
+  <div class="wrap">
+    <p class="kicker">404</p>
+    <h1 id="not-found-title">Страница не найдена</h1>
+    <p class="hero-lede">По этому адресу ничего нет. Возможно, страница переехала или была удалена.</p>
+    <p><a class="btn btn-accent" href="/">На главную</a></p>
+  </div>
+</section>
+{% endblock content %}

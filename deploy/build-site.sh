@@ -7,9 +7,7 @@ mkdir -p public
 find public -mindepth 1 -delete
 rm -rf .build
 
-# Контент из локальной MySQL -> config.toml + content/*.md (источник истины — БД).
-python3 /usr/local/bin/content-export.py
-
+# Сайт статический: config.toml и content/*.md — единственный источник контента.
 zola build --output-dir .build
 python3 /usr/local/bin/minify_html.py .build
 cp -a .build/. public/

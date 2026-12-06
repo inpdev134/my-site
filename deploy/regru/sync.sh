@@ -1,21 +1,18 @@
 #!/bin/sh
-# Синхронизация собранной статики + приёмщика заявок на shared-хостинг reg.ru по SSH.
+# Синхронизация собранной статики на shared-хостинг reg.ru по SSH.
 #
 #   deploy/regru/sync.sh            — сборка + заливка
 #   deploy/regru/sync.sh --dry-run  — репетиция, ничего не заливая
 #   deploy/regru/sync.sh --no-build — не собирать, залить текущий public/
 #
 # Вход по SSH-ключу. Статика — в www/<домен>/ (корень сайта nginx).
-# Приёмщик заявок — lead.php в корне сайта, а код/конфиг/логи — в
-# $HOME/inpdev-lead/ (вне web-root, не отдаётся по HTTP).
+# Бэкенд и приёмник заявок больше не используются: сайт полностью статический.
 set -eu
 
 cd "$(dirname "$0")/../.."
 DOMAIN="inpdev.ru"
 HOST="u3746102@inpdev.ru"
 REMOTE="/var/www/u3746102/data/www/${DOMAIN}"
-HOME_REMOTE="/var/www/u3746102/data"
-LEAD_DIR="$HOME_REMOTE/inpdev-lead"
 SSH_OPTS="-o StrictHostKeyChecking=yes -o PubkeyAuthentication=yes -o PasswordAuthentication=no -o BatchMode=yes"
 
 DRY=""
@@ -34,44 +31,15 @@ if [ "$BUILD" = 1 ]; then
 fi
 
 # Защита от заливки пустого каталога.
-for f in index.html main.css it/index.html tutoring/index.html sitemap.xml; do
+for f in index.html main.css sitemap.xml robots.txt 404.html; do
   [ -s "public/$f" ] || { printf 'public/%s missing or empty — abort\n' "$f" >&2; exit 1; }
 done
 
 printf '%s\n' "==> rsync public/ -> ${HOST}:${REMOTE}/ ${DRY}"
-# --delete вычистит старые файлы (gate.php, старый .htaccess и т.п.),
-# но тронет ни lead.php (живой приёмщик), ни .well-known (certbot).
+# --delete вычистит старые страницы и lead.php, но сохранит .well-known (certbot).
 rsync -rlptz --delete --itemize-changes \
-  --exclude='.git*' --exclude='lead.php' --exclude='.well-known' \
+  --exclude='.git*' --exclude='.well-known' \
   -e "ssh $SSH_OPTS" public/ "${HOST}:${REMOTE}/" $DRY
-
-# --- приёмщик заявок ---
-printf '%s\n' "==> deploy lead receiver"
-if [ -z "$DRY" ]; then
-  ssh $SSH_OPTS $HOST "mkdir -p ${LEAD_DIR}/logs"
-else
-  printf '%s\n' '==> dry run: remote mkdir/lead.php skipped'
-fi
-
-# точка входа в web-root
-rsync -lptz --itemize-changes \
-  -e "ssh $SSH_OPTS" deploy/regru/lead/lead.php "${HOST}:${REMOTE}/lead.php" $DRY
-
-# код и шаблоны вне web-root (config.php не перезаписываем — он живой на сервере)
-for f in bootstrap.php functions.php cli.php thanks.php error.php; do
-  rsync -lptz --itemize-changes \
-    -e "ssh $SSH_OPTS" "deploy/regru/lead/$f" "${HOST}:${LEAD_DIR}/$f" $DRY
-done
-
-# пример конфига (для справки)
-rsync -lptz \
-  -e "ssh $SSH_OPTS" deploy/regru/lead/config.example.php "${HOST}:${LEAD_DIR}/config.example.php" $DRY
-
-# При первом деплое создать config.php из примера, если ещё нет.
-if [ -z "$DRY" ]; then
-  ssh $SSH_OPTS $HOST \
-    "if [ ! -f ${LEAD_DIR}/config.php ]; then cp ${LEAD_DIR}/config.example.php ${LEAD_DIR}/config.php && chmod 600 ${LEAD_DIR}/config.php && echo 'config.php created — fill in real credentials'; fi" || true
-fi
 
 if [ -n "$DRY" ]; then
   printf '%s\n' '==> dry run done'
@@ -80,23 +48,17 @@ fi
 
 printf '%s\n' '==> check'
 FAIL=0
-for p in / /it/ /tutoring/ /privacy/; do
+for p in / /sitemap.xml /robots.txt /main.css /404.html; do
   code="$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://${DOMAIN}${p}" || echo 000)"
   printf '%s -> %s\n' "$p" "$code"
   [ "$code" = "200" ] || FAIL=1
 done
 
-# Приёмщик заявок: GET -> 303, POST с чужого Origin -> 403.
-leadGet="$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://${DOMAIN}/lead.php" || echo 000)"
-printf '/lead.php GET -> %s\n' "$leadGet"
-[ "$leadGet" = "303" ] || FAIL=1
-
-leadPost="$(curl -s -o /dev/null -w '%{http_code}' -m 20 -X POST \
-  -H 'Origin: https://evil.example' \
-  -d 'lead_type=it&name=x&contact=x&message=x' \
-  "https://${DOMAIN}/lead.php" || echo 000)"
-printf '/lead.php POST bad-origin -> %s\n' "$leadPost"
-[ "$leadPost" = "403" ] || FAIL=1
+for p in /it/ /tutoring/ /privacy/ /lead.php; do
+  code="$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://${DOMAIN}${p}" || echo 000)"
+  printf '%s -> %s (ожидается 404)\n' "$p" "$code"
+  [ "$code" = "404" ] || FAIL=1
+done
 
 # TLS: без -k — проверяем доверие сертификата.
 verify="$(curl -s -o /dev/null -w '%{ssl_verify_result}' -m 20 "https://${DOMAIN}/" || echo fail)"

@@ -1,89 +1,82 @@
-# DESIGN-токены — палитра «Сцена» (body.home, body.it, body.tutoring)
+# DESIGN-токены — inpdev.ru
 
-Подготовлено агентом Designer (T1-identity) для исполнителей T2/T3 (frontend).
-Значения ТОЧНЫЕ, утверждены заказчиком. Вставлять в `sass/main.scss` в блок
-`body.home` **вместо** старых переменных (`--accent: #A78BFA`, `--accent-hi: #C4B5FD`
-и старого hero-градиента с rgba(167,139,250,.14)). Файл main.scss этим документом
-НЕ меняется — только передаётся фрагмент ниже.
+Дата: 2026-12-06. Оформление одной страницы-визитки. Палитра «Сцена» сохранена с прежней версии сайта, но CSS переписан с нуля под новую структуру.
 
-## 1. SCSS-фрагмент (вставлять дословно)
+## 1. Палитра
 
-```scss
-// Палитра «Сцена» — только главная (body.home)
-body.home {
-  --bg:        #0E0A18; // фон сцены
-  --surface:   #171322; // карточки
-  --surface-2: #211A30; // приподнятые поверхности
-  --border:    #332947; // тонкие границы
-  --text:      #F2ECFF; // основной текст (холодный белый)
-  --muted:     #B9A9D4; // вторичный текст (сиреневый дым)
-  --accent:    #F5B84C; // янтарь прожектора — главный акцент
-  --accent-hi: #FFD07A; // янтарь на hover/active
-  --accent-2:  #FF6B5E; // коралл — точечно, не более ~5% площади
-  --ok:        #8BD5C7; // статус «доступен»
-  --warn:      #F0C96B; // статус «нагрузка/внимание»
-
-  background:
-    radial-gradient(720px 420px at 85% -8%, rgba(245, 184, 76, .10) 0%, transparent 65%),
-    radial-gradient(900px 520px at 50% -10%, #24133F 0%, var(--bg) 70%) fixed;
+```css
+:root {
+  --bg:        #0E0A18; /* фон */
+  --surface:   #171322; /* карточки */
+  --surface-2: #211A30; /* приподнятые поверхности */
+  --border:    #332947; /* границы */
+  --text:      #F2ECFF; /* основной текст */
+  --muted:     #B9A9D4; /* вторичный текст */
+  --accent:    #F5B84C; /* янтарь, главный акцент */
+  --accent-hi: #FFD07A; /* hover */
+  --accent-2:  #FF6B5E; /* коралл, точечно */
+  --ok:        #8BD5C7; /* статус */
 }
 ```
 
-Примечания по миграции:
-- `--accent` меняет природу с фиолетового на янтарный — проверить, что ссылки/кнопки
-  `.btn--accent` (текст `var(--bg)` на янтаре) остаются контрастными (контраст
-  #0E0A18 на #F5B84C ≈ 9.4:1 — отлично).
-- `--accent-2` в старом блоке отсутствовал — добавить как новую переменную; использовать
-  только для микро-акцентов (маркер «live», редкие бейджи), не для кнопок.
-- Водяной знак камертона в hero (`uzory-tuning-fork.svg` как background/inline img):
-  opacity ≤ 0.05.
-- Блок `body.stub` со старыми фиолетовыми переменными НЕ трогать (вне задачи).
+Фон: радиальные градиенты `rgba(245,184,76,.09)` и `#24133F` на `--bg`, плюс зерно `static/img/grain.svg` с opacity `0.03`.
 
-## 2. SVG-ассеты (static/img/)
+## 2. Шрифты
 
-| Файл | viewBox | Роль | Ограничение |
-|---|---|---|---|
-| `uzory-tuning-fork.svg` | 0 0 1000 1000 | E1: камертон как в логотипе группы: два параллельных зубца вверх, основание, ножка вниз по центру. Fill #FFFFFF, без stroke. Читается от 34px (шапка) до 380px (водяной знак hero). | ≤ 2 КБ |
-| `uzory-waves.svg` | 0 0 320 48 | E2: три волны одна над другой (шаг 15 ед.), затухание opacity 1 → .55 → .25, живая неровность амплитуд и дрейф средней линии. Хвост реверберации. | ≤ 2 КБ |
-| `uzory-waves-marker.svg` | 0 0 24 24 | E2-маркер: одна волна, затухание вправо через linearGradient (#F5B84C → прозрачный). Для списков/буллетов/ссылок. | ≤ 0.5 КБ |
-| `uzory-runes-strip.svg` | 0 0 1200 40 | E3: декоративная руническая полоса «в духе зоры» для подвала. Stroke #B9A9D4, opacity .35, переменная толщина 2–3, нерегулярные промежутки. Декорация, aria-hidden. | ≤ 3 КБ |
-| `wave-bg.svg` | 0 0 320 96 | E4: тайлируемая спокойная волна для фона `body::after`, repeat 320×96, opacity .055; поверх grain, под контентом. | ≤ 1 КБ |
-
-Правила использования:
-- Все ассеты чистый stroke, без скриптов/фильтров/масок/текста — совместимо с CSP
-  `script-src 'none'` из base.html.
-- При подключении в шаблон добавить пути в `[extra.assets]` config.toml
-  (это делает агент, правящий config.toml): `fork`, `waves`, `waves_marker`, `runes`.
-- На светлом фоне (если понадобится) цвета инвертируются знаком логотипа:
-  янтарь остаётся янтарём, тёмный штрих лого -> здесь он и есть светлый.
-- Слово «зоры»/«Узоры» читаемым текстом нигде не воспроизводится (запрет заказчика);
-  E3 — только дух букв, не копия надписи.
-
-## 3. Применение и контракт классов (обновлено 2026-12-02)
-
-- Палитра из раздела 1 применена в sass/main.scss сразу на трёх селекторах: body.home, body.it, body.tutoring. Фрагмент в разделе 1 приведён в исходном виде задания; актуальный источник — main.scss.
-- body.stub по-прежнему не трогать.
-- Партиалы: sass/_landing.scss — общий каркас лендингов, sass/_it.scss — уникальное для /it/, sass/_tutoring.scss — уникальное для /tutoring/. Подключены директивой @use в начале main.scss. Новый общий блок — только в _landing.scss, уникальный — в партиале страницы.
-- Правила: без calc() со сложением; в шаблонах без HTML-энтити; все тексты — из config.toml; ноль JavaScript (только JSON-LD).
-
-### Контракт классов лендингов (префикс l-)
-
-| Блок | Классы | Назначение |
+| Роль | Шрифт | Файл |
 |---|---|---|
-| Надзаголовок | l-kicker | моно-надзаголовок с янтарным штрихом |
-| Герой | l-hero, l-hero__grid, l-hero__main, l-hero__title, l-hero__lede, l-hero__actions, l-hero__aside | первый экран: текст слева, карточка фактов справа |
-| Факты | l-facts, l-fact, l-fact__value, l-fact__label | три факта в карточке героя |
-| Теги | l-tags | капсулы стека или форматов |
-| Декор | l-decor | декоративная волна |
-| Секция | l-section, l-section--tight, l-section__head, l-section__lead | секция с надзаголовком и заголовком h2 |
-| Сетка | l-grid, l-grid--2 | auto-fit сетка карточек, двухколоночная |
-| Карточка | l-card, l-card__num, l-card__title, l-card__aud, l-card__list, l-card__price, l-card__cta | услуга или аудитория |
-| Шаги | l-steps, l-step, l-step__num, l-step__title, l-step__text | лента из четырёх шагов |
-| Примеры задач | l-cases, l-case, l-case__task, l-case__solution, l-case__result | задача, решение, результат |
-| Цены | l-prices, l-price, l-price__name, l-price__value, l-prices__note | строки прайса |
-| Вопросы | l-faq, l-faq__item, l-faq__q, l-faq__a | details и summary без JavaScript |
-| Заявка | l-cta, l-cta__grid, l-cta__text, l-cta__title, l-cta__lead, l-cta__note, l-cta__form | форма через partials/lead-form.html |
-| Уникальное /it/ | it-hero, it-hero__mark | водяной камертон, номера с двумя слэшами |
-| Уникальное /tutoring/ | tut-hero, tut-hero__mark, tut-hero__title, tut-aud, tut-case | волна внизу героя, аудитории, пример с янтарной чертой |
+| Заголовки | Onest 700 | `/fonts/onest-700.woff2` |
+| Текст | Inter 400/500 | `/fonts/inter-400.woff2`, `/fonts/inter-500.woff2` |
+| Надзаголовки, мета | JetBrains Mono 400 | `/fonts/jetbrainsmono-400.woff2` |
 
-Структура страниц и контент-ключи config.toml — в docs/SITE-STRUCTURE.md.
+`font-display: swap`. Заголовки — с отрицательным tracking, моно — с увеличенным.
+
+## 3. Сетка и ритм
+
+- контейнер: `min(1120px, calc(100% - 48px))`, на мобильном — `calc(100% - 32px)`;
+- секции: `padding: clamp(56px, 7vw, 96px) 0`, разделитель — `1px solid var(--border)`;
+- герой: две колонки `1.08fr / 0.92fr`, на ширине ≤900 px — одна;
+- «Обо мне»: `1.18fr / 0.82fr`, на ≤900 px — одна;
+- карточки: `repeat(auto-fit, minmax(230px, 1fr))`;
+- контакты: `repeat(auto-fit, minmax(230px, 1fr))`;
+- `scroll-margin-top: 88px` у секций с id.
+
+## 4. Классы
+
+| Блок | Классы |
+|---|---|
+| Каркас | `wrap`, `site-header`, `header-inner`, `site-footer`, `footer-inner`, `footer-meta`, `footer-runes` |
+| Бренд | `brand`, `brand-mark`, `brand-dot` |
+| Навигация | `nav`, `mobile-menu`, `mobile-menu-panel` |
+| Секция | `section`, `section-tight`, `kicker`, `section-lede`, `section-foot` |
+| Герой | `hero`, `hero-grid`, `hero-copy`, `hero-role`, `hero-lede`, `hero-tagline`, `hero-actions`, `hero-photo` |
+| Кнопки | `btn`, `btn-accent`, `btn-outline` |
+| Обо мне | `about-grid`, `about-text`, `profile-card`, `profile-list`, `facts`, `fact`, `chips` |
+| Проекты и занятия | `cards`, `card` |
+| Код | `code-list`, `code-card`, `code-meta`, `text-link` |
+| Музыка | `music-card`, `music-logo`, `music-body` |
+| Контакты | `contacts`, `contacts-place` |
+| 404 | `not-found` (body), использует `hero` |
+
+## 5. Ассеты
+
+| Файл | Роль |
+|---|---|
+| `static/img/uzory-tuning-fork.svg` | знак в шапке, 30×30 |
+| `static/img/uzory-runes-strip.svg` | полоса в подвале, opacity `.32` |
+| `static/img/uzory-waves.svg` | декор карточки музыки, opacity `.16` |
+| `static/img/uzory-waves-marker.svg` | резерв |
+| `static/img/grain.svg` | зерно поверх фона |
+| `static/img/portrait.webp` | фото 960×1280 |
+| `static/img/uzory-logo.webp` | логотип группы 144×144 |
+| `static/img/og.jpg` | OG-картинка 1200×630 |
+| `static/img/favicon.svg` | иконка |
+
+## 6. Правила
+
+- Ноль JavaScript; мобильное меню — нативный `<details>`.
+- Один `h1` на страницу.
+- Контраст: текст `--text` на `--bg` и `--surface` — высокий; акцент используется для ссылок и надзаголовков.
+- Фокус: `outline: 2px solid var(--accent); outline-offset: 3px`.
+- `prefers-reduced-motion` отключает плавный скролл.
+- Без тяжёлых теней и градиентных «маркетинговых» блоков: только тонкие границы и спокойные поверхности.

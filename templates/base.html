@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
-{% set meta_robots = "" %}{% if page is defined and page.robots %}{% set meta_robots = page.robots %}{% endif %}{% if page is defined and page.extra.robots %}{% set meta_robots = page.extra.robots %}{% endif %}{% if section is defined and section.robots %}{% set meta_robots = section.robots %}{% endif %}{% if section is defined and section.extra.robots %}{% set meta_robots = section.extra.robots %}{% endif %}{% if meta_robots %}
-  <meta name="robots" content="{{ meta_robots }}">{% endif %}
   <link rel="canonical" href="{% block canonical %}{{ config.base_url }}{% endblock canonical %}">
   <link rel="icon" href="{{ config.extra.assets.favicon }}" type="image/svg+xml">
-  <meta name="theme-color" content="{% block theme_color %}#15181E{% endblock theme_color %}">
+  <meta name="theme-color" content="{% block theme_color %}#0E0A18{% endblock theme_color %}">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="inpdev">
@@ -21,12 +19,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="inpdev — инженер-программист и IT-наставник Иван Попов">
+  <meta property="og:image:alt" content="Иван Попов — инженер-программист и преподаватель">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock twitter_title %}">
   <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
   <meta name="twitter:image" content="{{ config.base_url }}img/og.jpg">
-  <meta name="twitter:image:alt" content="inpdev — инженер-программист и IT-наставник Иван Попов">
+  <meta name="twitter:image:alt" content="Иван Попов — инженер-программист и преподаватель">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; form-action 'self'">
   <link rel="preload" href="{{ config.extra.assets.font_heading }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ config.extra.assets.font_body }}" as="font" type="font/woff2" crossorigin>
@@ -34,37 +32,33 @@
   {% block head_extra %}{% endblock head_extra %}
 </head>
 <body class="{% block body_class %}{% endblock body_class %}">
-{% set comps = [] %}
-{% if page is defined %}{% set comps = page.components %}{% endif %}
-{% if section is defined %}{% set comps = section.components %}{% endif %}
-{% set nav_root = "./" %}
-{% if comps | length > 0 %}{% set nav_root = "../" %}{% endif %}
-{% if comps | length > 1 %}{% set nav_root = "../../" %}{% endif %}
   <a class="skip-link" href="#main">К содержимому</a>
 
-  <div class="site-dev-badge" role="note">Сайт в стадии разработки</div>
-
   <header class="site-header">
-    <div class="wrap header__inner">
-      <a class="wordmark" href="{{ nav_root }}" aria-label="inpdev — на главную">{% block brand_extra %}<img class="brand-fork" src="{{ config.extra.assets.tuning_fork }}" width="34" height="34" alt="" aria-hidden="true">{% endblock brand_extra %}inpdev<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="inpdev — на главную">
+        <img class="brand-mark" src="{{ config.extra.assets.tuning_fork }}" width="30" height="30" alt="" aria-hidden="true">
+        inpdev<span class="brand-dot" aria-hidden="true">.</span>
+      </a>
 
       <nav class="nav" aria-label="Основная навигация">
-        <a href="{{ nav_root }}">Главная</a>
-        <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ nav_root }}it/">IT-услуги</a>
-        <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ nav_root }}tutoring/">Наставничество</a>
-        <span class="nav__sep" aria-hidden="true">·</span>
-        <a href="{{ nav_root }}#contacts">Контакты</a>
+        <a href="#about">Обо мне</a>
+        <a href="#projects">Проекты</a>
+        <a href="#code">Код</a>
+        <a href="#lessons">Занятия</a>
+        <a href="#music">Музыка</a>
+        <a href="#contacts">Контакты</a>
       </nav>
 
       <details class="mobile-menu">
         <summary>Меню</summary>
-        <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
-          <a href="{{ nav_root }}">Главная</a>
-          <a href="{{ nav_root }}it/">IT-услуги</a>
-          <a href="{{ nav_root }}tutoring/">Наставничество</a>
-          <a href="{{ nav_root }}#contacts">Контакты</a>
+        <nav class="mobile-menu-panel" aria-label="Мобильная навигация">
+          <a href="#about">Обо мне</a>
+          <a href="#projects">Проекты</a>
+          <a href="#code">Код</a>
+          <a href="#lessons">Занятия</a>
+          <a href="#music">Музыка</a>
+          <a href="#contacts">Контакты</a>
         </nav>
       </details>
     </div>
@@ -72,16 +66,15 @@
 
   <main id="main">{% block content %}{% endblock content %}</main>
 
-  {% block footer %}
   <footer class="site-footer">
-    <div class="wrap footer__inner">
-      <p>{{ config.extra.legacy }}{% if config.extra.inn %} · ИНН {{ config.extra.inn }}{% endif %}</p>
-      {% if config.extra.github %}<p><a href="{{ config.extra.github }}">GitHub: inpdev134</a></p>{% endif %}
-      <p><a href="{{ nav_root }}privacy/">Политика обработки данных</a></p>
-      <p>© {{ config.extra.copyright_year }} {{ config.extra.name }}</p>
-      <p class="fake-footnote" role="note"><span class="fake-star" aria-hidden="true">*</span> <strong>[ФЕЙК]</strong> и <strong>*</strong> отмечают фейковую заглушку: контент сгенерирован нейросетью для примера и будет заменён реальными данными.</p>
+    <div class="wrap footer-inner">
+      <img class="footer-runes" src="{{ config.extra.assets.runes_strip }}" width="1200" height="40" alt="" aria-hidden="true">
+      <div class="footer-meta">
+        <p>© {{ config.extra.copyright_year }} {{ config.extra.owner_name_short }}</p>
+        <p>{{ config.extra.legacy }} · ИНН {{ config.extra.inn }}</p>
+        <p>{{ config.extra.location_line }}</p>
+      </div>
     </div>
   </footer>
-  {% endblock footer %}
 </body>
 </html>
