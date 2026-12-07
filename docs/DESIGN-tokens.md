@@ -48,11 +48,11 @@
 | Каркас | `wrap`, `site-header`, `header-inner`, `site-footer`, `footer-inner`, `footer-meta`, `footer-runes` |
 | Бренд | `brand`, `brand-mark`, `brand-dot` |
 | Навигация | `nav`, `mobile-menu`, `mobile-menu-panel` |
-| Секция | `section`, `section-tight`, `kicker`, `section-lede`, `section-foot` |
+| Секция | `section`, `section-tight`, `section--surface`, `kicker`, `section-lede`, `section-foot` |
 | Герой | `hero`, `hero-grid`, `hero-copy`, `hero-role`, `hero-lede`, `hero-tagline`, `hero-actions`, `hero-photo` |
 | Кнопки | `btn`, `btn-accent`, `btn-outline` |
 | Обо мне | `about-grid`, `about-text`, `profile-card`, `profile-list`, `facts`, `fact`, `chips` |
-| Проекты и занятия | `cards`, `card` |
+| Проекты и занятия | `cards`, `card`, `cards-4`, `cards-3` |
 | Код | `code-list`, `code-card`, `code-meta`, `text-link` |
 | Музыка | `music-card`, `music-logo`, `music-body` |
 | Контакты | `contacts`, `contacts-place` |
@@ -77,6 +77,10 @@
 - Ноль JavaScript; мобильное меню — нативный `<details>`.
 - Один `h1` на страницу.
 - Контраст: текст `--text` на `--bg` и `--surface` — высокий; акцент используется для ссылок и надзаголовков.
+- Надзаголовки `kicker` имеют янтарный штрих `kicker::before`.
+- Карточки `card` имеют верхнюю акцентную линию `card::before` и hover-подсветку без смены геометрии.
+- Проекты используют `cards-4`, занятия — `cards-3`; на мобильном колонки сворачиваются в одну.
+- Секции `section--surface` слегка выделены тонким градиентом.
 - Фокус: `outline: 2px solid var(--accent); outline-offset: 3px`.
 - `prefers-reduced-motion` отключает плавный скролл.
 - Без тяжёлых теней и градиентных «маркетинговых» блоков: только тонкие границы и спокойные поверхности.

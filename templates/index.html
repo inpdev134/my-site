@@ -119,12 +119,12 @@
   </div>
 </section>
 
-<section class="section" id="projects" aria-labelledby="projects-title">
+<section class="section section--surface" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <p class="kicker">{{ config.extra.projects_kicker }}</p>
     <h2 id="projects-title">{{ config.extra.projects_title }}</h2>
     <p class="section-lede">{{ config.extra.projects_lede }}</p>
-    <div class="cards">
+    <div class="cards cards-4">
       {% for card in config.extra.projects %}
       <article class="card">
         <h3>{{ card.title }}</h3>
@@ -158,12 +158,12 @@
   </div>
 </section>
 
-<section class="section" id="lessons" aria-labelledby="lessons-title">
+<section class="section section--surface" id="lessons" aria-labelledby="lessons-title">
   <div class="wrap">
     <p class="kicker">{{ config.extra.lessons_kicker }}</p>
     <h2 id="lessons-title">{{ config.extra.lessons_title }}</h2>
     <p class="section-lede">{{ config.extra.lessons_lede }}</p>
-    <div class="cards">
+    <div class="cards cards-3">
       {% for card in config.extra.lessons %}
       <article class="card">
         <h3>{{ card.title }}</h3>
