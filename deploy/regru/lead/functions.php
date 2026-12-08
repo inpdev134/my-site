@@ -104,16 +104,55 @@ function inpdev_validate(array $data): array
     return $errors;
 }
 
-function inpdev_is_phone_contact(string $contact): bool
+function inpdev_contact_type(string $contact): string
 {
     $contact = trim($contact);
-    if ($contact === '' || filter_var($contact, FILTER_VALIDATE_EMAIL)) {
-        return false;
+    if ($contact === '') {
+        return 'unknown';
     }
 
-    $digits = preg_replace('/\D+/', '', $contact) ?? '';
+    if (filter_var($contact, FILTER_VALIDATE_EMAIL)) {
+        return 'email';
+    }
 
-    return strlen($digits) >= 7;
+    $candidate = $contact;
+
+    // Telegram: @username, t.me/username, https://t.me/..., telegram.me/...
+    if (preg_match('/^telegram\s*:\s*(@?[A-Za-z0-9_]{4,32})$/i', $candidate)) {
+        return 'telegram';
+    }
+
+    if (preg_match('/^telegram\s+(@?[A-Za-z0-9_]{4,32})$/i', $candidate)) {
+        return 'telegram';
+    }
+
+    if (preg_match('/^@[A-Za-z0-9_]{4,32}$/', $candidate)) {
+        return 'telegram';
+    }
+
+    if (preg_match('~^(?:https?://)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)/[A-Za-z0-9_+]+(?:[/?#].*)?$~i', $candidate)) {
+        return 'telegram';
+    }
+
+    if (preg_match('~^tg://resolve\?domain=[A-Za-z0-9_]+$~i', $candidate)) {
+        return 'telegram';
+    }
+
+    // Телефон: +7 / 8 / 9, международный формат, пробелы, скобки, дефисы, тире.
+    $phone = preg_replace('/^tel:/i', '', $contact);
+    $phone = trim((string) $phone);
+    $normalized = preg_replace('/[\s().\-\x{2013}\x{2014}]+/u', '', $phone) ?? '';
+
+    if (preg_match('/^(?:\+?\d{7,15})$/', $normalized)) {
+        return 'phone';
+    }
+
+    return 'unknown';
+}
+
+function inpdev_is_phone_contact(string $contact): bool
+{
+    return inpdev_contact_type($contact) === 'phone';
 }
 
 function inpdev_email(string $to, string $subject, string $text): void

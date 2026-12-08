@@ -959,6 +959,19 @@ h1 {
   padding: clamp(48px, 8vw, 96px) 0;
 }
 
+.call-notice {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.form-result .contacts {
+  margin: 24px 0;
+}
+
 @media (max-width: 900px) {
   .hero-grid,
   .about-grid {

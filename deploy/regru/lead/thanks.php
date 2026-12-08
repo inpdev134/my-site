@@ -11,6 +11,20 @@
   <main id="main" class="wrap form-result">
     <h1>Заявка принята</h1>
     <p>Спасибо. Я посмотрю сообщение и отвечу.</p>
+
+    <?php $contactType = $contactType ?? 'unknown'; ?>
+
+    <?php if ($contactType === 'phone'): ?>
+      <p class="call-notice" role="status">Поступит звонок с номера +7 (915) ***-**-91</p>
+    <?php else: ?>
+      <p>Мои контакты, если удобно написать напрямую:</p>
+      <ul class="contacts">
+        <li><span>Почта</span><a href="mailto:nevermindwano@yandex.ru">nevermindwano@yandex.ru</a></li>
+        <li><span>Telegram</span><a href="https://t.me/NevermindWano" target="_blank" rel="noopener">@NevermindWano</a></li>
+        <li><span>MAX</span><a href="https://max.ru/u/f9LHodD0cOJGY3jwvLaNsBL6Axo2sMWfCscUeelxH73saOS0RB1AmPgXtZ0" target="_blank" rel="noopener">Профиль</a></li>
+      </ul>
+    <?php endif; ?>
+
     <p><a class="btn btn-outline" href="/">Вернуться на сайт</a></p>
   </main>
 </body>

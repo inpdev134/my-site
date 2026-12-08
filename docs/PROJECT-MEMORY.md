@@ -25,10 +25,14 @@
 ## 3. Форма заявки
 
 - Коротко: `name`, `contact`, `message`, `consent`; hidden `lead_type=it`; honeypot `website`.
-- `contact` — почта или Telegram.
+- `contact` — любой контакт: почта, Telegram, номер телефона. В форме поле называется **«Контакты»**.
 - `consent` — согласие на обработку данных для ответа; серверная проверка `accepted`-аналогом (`1`, `on`, `yes`, `true`, `y`).
 - `POST /lead.php`; `GET /lead.php` → 303 на `/`.
 - Ответы `thanks.php` / `error.php`.
+- Ответ после отправки зависит от типа `contact`:
+  - **телефон** → `Поступит звонок с номера +7 (915) ***-**-91`;
+  - **почта / Telegram** → мои почта, Telegram, MAX; **без номера телефона**;
+  - остальные контакты → мои контакты без номера телефона.
 - PHP-приёмник `deploy/regru/lead`; в web-root заливается только `lead.php`, остальное — `$HOME/inpdev-lead`.
 - `$HOME/inpdev-lead/config.php` на сервере, `chmod 600`, не в репозитории. `config.example.php` — шаблон. Деплой создаёт `config.php` из примера только если его нет.
 - MySQL `leads`; `php cli.php migrate`. Поля заявки пишутся в БД; уведомления через `mail()` и/или Telegram, если настроены.

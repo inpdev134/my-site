@@ -53,12 +53,18 @@
 Поля:
 - hidden `lead_type` = `it`;
 - `name` — required, maxlength 80;
-- `contact` — почта или Telegram, required, maxlength 255;
+- `contact` — **«Контакты»**, почта, Telegram, номер телефона, required, maxlength 255;
 - `message` — суть задачи, required, maxlength 2000;
 - `consent` — required checkbox, `value="1"`, согласие на обработку данных для ответа;
 - `website` — honeypot, скрыто от людей, `tabindex="-1"`, `autocomplete="off"`.
 
 Ответы — `deploy/regru/lead/thanks.php` / `deploy/regru/lead/error.php`, `noindex,nofollow`.
+
+После отправки ответ зависит от контакта:
+- телефон → `Поступит звонок с номера +7 (915) ***-**-91`;
+- почта или Telegram → мои почта, Telegram, MAX; без номера телефона;
+- остальные контакты → мои контакты без номера телефона.
+
 Сервер повторно валидирует поля, включая `consent`; защита — honeypot, Origin/Referer allowlist, лимит 3 заявки за 10 минут по HMAC-хэшу IP. Сырой IP не хранится.
 
 ## 5. PHP + MySQL на shared-хостинге

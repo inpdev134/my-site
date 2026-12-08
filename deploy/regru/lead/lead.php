@@ -23,7 +23,7 @@ if ($method !== 'POST') {
 
 // Honeypot: скрытое поле заполняют только боты — молча принимаем, не сохраняем.
 if (!empty($_POST['website'] ?? '')) {
-    inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php'));
+    inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php', ['contactType' => 'unknown']));
 }
 
 // Проверка источника (Origin/Referer).
@@ -61,4 +61,5 @@ $validated = [
 inpdev_store($validated, $ipHash, $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
 inpdev_notify($validated);
 
-inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php'));
+$contactType = inpdev_contact_type($validated['contact']);
+inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php', ['contactType' => $contactType]));
