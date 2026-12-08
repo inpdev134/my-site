@@ -82,7 +82,7 @@
 
 ## 6. SEO
 
-- title `Иван Попов — инженер-программист и преподаватель`;
+- title `Иван Попов — инженер-программист`;
 - canonical / og:url — `https://inpdev.ru/`;
 - JSON-LD `@graph`: `WebSite`, `WebPage`, `Person`;
 - `Person`: `name`, `alternateName`, `url`, `image`, `jobTitle`, `description`, `birthDate`, `email`, `address`, `knowsAbout`, `sameAs`, `memberOf` (MusicGroup «Узоры»);
