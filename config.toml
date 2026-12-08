@@ -46,7 +46,7 @@ about_paragraphs = [
 
 projects_kicker = "Чем занимаюсь"
 projects_title = "Проекты"
-projects_lede = "Бэкенд, базы данных, серверы, деплой, интеграции. Разберу задачу и доведу до результата."
+projects_lede = "Бэкенд, базы данных, серверы, деплой, интеграции. Разберусь в любом инструменте или сделаю своё."
 
 
 lessons_kicker = "Частные уроки"
@@ -72,7 +72,7 @@ contacts_kicker = "Связаться"
 contacts_title = "Контакты"
 contacts_lede = "Telegram, почта, VK, GitHub. Отвечаю в течение дня."
 
-knows_about = ["PHP", "свои фреймворки", "PostgreSQL", "MySQL", "SQL", "Docker", "Nginx", "Linux", "Redis", "Python", "C#", "бэкенд-разработка", "информатика", "программирование"]
+knows_about = ["PHP", "PostgreSQL", "MySQL", "SQL", "Docker", "Nginx", "Linux", "Redis", "Python", "C#", "бэкенд-разработка", "информатика", "программирование"]
 social = ["https://github.com/inpdev134", "https://vk.ru/nevermind_wano", "https://t.me/NevermindWano", "https://vk.ru/rockuzory"]
 
 [extra.assets]
@@ -102,7 +102,7 @@ label = "и онлайн"
 
 [[extra.projects]]
 title = "Бэкенд и API"
-text = "PHP, свои фреймворки, интеграции, автоматизация."
+text = "PHP, интеграции, автоматизация, новые решения."
 
 [[extra.projects]]
 title = "Базы данных"

@@ -63,7 +63,7 @@
 
 ## 5. PHP + MySQL на shared-хостинге
 
-Статический сайт не использует фреймворк. Для формы достаточно PHP + MySQL.
+Для формы достаточно PHP + MySQL.
 
 - `lead.php` — web-root;
 - `bootstrap.php`, `functions.php`, `cli.php`, `thanks.php`, `error.php` — `$HOME/inpdev-lead/`;
