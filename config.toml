@@ -27,6 +27,8 @@ vk_url = "https://vk.ru/nevermind_wano"
 vk_label = "vk.ru/nevermind_wano"
 github = "https://github.com/inpdev134"
 github_label = "github.com/inpdev134"
+max_url = "https://max.ru/u/f9LHodD0cOJGY3jwvLaNsBL6Axo2sMWfCscUeelxH73saOS0RB1AmPgXtZ0"
+max_channel_url = "https://max.ru/se15263629_biz"
 music_url = "https://vk.ru/rockuzory"
 music_label = "Группа «Узоры»"
 
@@ -70,10 +72,10 @@ request_submit = "Отправить"
 
 contacts_kicker = "Связаться"
 contacts_title = "Контакты"
-contacts_lede = "Telegram, почта, VK, GitHub. Отвечаю в течение дня."
+contacts_lede = "Telegram, почта, VK, MAX, MAX-канал, GitHub. Отвечаю в течение дня."
 
 knows_about = ["PHP", "PostgreSQL", "MySQL", "SQL", "Docker", "Nginx", "Linux", "Redis", "Python", "C#", "бэкенд-разработка", "информатика", "программирование"]
-social = ["https://github.com/inpdev134", "https://vk.ru/nevermind_wano", "https://t.me/NevermindWano", "https://vk.ru/rockuzory"]
+social = ["https://github.com/inpdev134", "https://vk.ru/nevermind_wano", "https://t.me/NevermindWano", "https://max.ru/u/f9LHodD0cOJGY3jwvLaNsBL6Axo2sMWfCscUeelxH73saOS0RB1AmPgXtZ0", "https://max.ru/se15263629_biz", "https://vk.ru/rockuzory"]
 
 [extra.assets]
 css = "/main.css"

@@ -9,10 +9,12 @@
 - Email: `nevermindwano@yandex.ru`
 - Telegram: https://t.me/NevermindWano
 - VK: https://vk.ru/nevermind_wano
+- MAX profile: https://max.ru/u/f9LHodD0cOJGY3jwvLaNsBL6Axo2sMWfCscUeelxH73saOS0RB1AmPgXtZ0
+- MAX channel: https://max.ru/se15263629_biz
 - GitHub: https://github.com/inpdev134
 - Группа «Узоры»: https://vk.ru/rockuzory
 
-Телефон владельца на сайте не публикуется. Контакты — почта, Telegram, VK, GitHub. Отдельно заявку можно оставить формой.
+Телефон владельца на сайте не публикуется. Контакты — почта, Telegram, VK, MAX, MAX-канал, GitHub. Отдельно заявку можно оставить формой.
 
 ## 2. Что за сайт
 
