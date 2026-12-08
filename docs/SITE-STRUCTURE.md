@@ -1,80 +1,109 @@
 # Структура сайта — inpdev.ru
 
-Дата: 2026-12-06. Сайт — одна статическая страница-визитка. Память проекта — `docs/PROJECT-MEMORY.md`, оформление — `docs/DESIGN-tokens.md`.
+Дата: 2026-12-08. Одна статическая страница-визитка + отдельный PHP-приёмник заявок. Память проекта — `docs/PROJECT-MEMORY.md`, оформление — `docs/DESIGN-tokens.md`.
 
 ## 1. Страницы
 
 | Адрес | Шаблон | Содержимое |
 |---|---|---|
-| `/` | `templates/index.html` | Визитка: герой, обо мне, проекты, код, занятия, музыка, контакты |
-| `/404.html` | `templates/404.html` | Страница «Страница не найдена» |
+| `/` | `templates/index.html` | Визитка |
+| `/404.html` | `templates/404.html` | Страница не найдена |
+| `POST /lead.php` | `deploy/regru/lead/lead.php` | Приёмник формы; `GET /lead.php` → 303 на `/` |
 
-Других страниц нет. `/it/`, `/tutoring/`, `/privacy/`, `/lead.php` должны отдавать 404.
+На `/` нет других блоков. `/it/`, `/tutoring/`, `/privacy/` должны отдавать 404. `/lead.php` не должен отдавать 404.
 
 `content/_index.md` — front matter главной: `title`, `description`, `template = "index.html"`.
 
-## 2. Секции главной
+## 2. Секции
 
 1. `#top` — герой: имя, роль, лид, фраза «Делаю проекты и даю частные уроки», кнопки, фото.
-2. `#about` — «Обо мне»: 4 абзаца, карточка с датой рождения, национальностью, городом и статусом, факты, чипы технологий.
-3. `#projects` — «Проекты»: вводный текст и 4 карточки направлений.
-4. `#code` — «Примеры кода»: 3 проекта со ссылками на GitHub.
-5. `#lessons` — «Занятия»: 3 карточки аудиторий, формат и кнопка записи.
-6. `#music` — «Музыка»: карточка группы «Узоры».
-7. `#contacts` — «Контакты»: Telegram, почта, VK, GitHub, локация.
+2. `#about` — **«Кто я и откуда»**: краткая биография, дата рождения, город, статус, факты, технологии.
+3. `#projects` — **«Проекты»**: 4 короткие карточки.
+4. `#lessons` — **«Занятия»**: 3 карточки аудиторий, формат, запись.
+5. `#music` — **«Музыка»**: группа «Узоры».
+6. `#request` — **«Оставить заявку»**: короткая форма.
+7. `#contacts` — **«Контакты»**: Telegram, почта, VK, GitHub; локация.
 
-Шапка: бренд `inpdev.`, навигация по якорям, мобильное меню на `<details>`. Подвал: руническая полоса, copyright, самозанятый, ИНН, локация.
+**Единственная ссылка на код — GitHub в «Контактах»**; отдельный раздел с примерами кода удалён.
+Подвал: руническая полоса, copyright, самозанятый, ИНН, локация.
 
-## 3. Ключи `config.toml`
+## 3. Контент
 
-Простые ключи в `[extra]`:
+Единственный источник — `config.toml`. Короткие тексты, без маркетинговых блоков, цен, кейсов, отзывов и `[ФЕЙК]`.
 
-- владелец: `owner_name_short`, `owner_name_full`, `birth_date`, `birth_date_iso`, `nationality`, `city`, `city2`, `region`, `location_line`, `legacy`, `inn`, `copyright_year`;
-- контакты: `email`, `telegram`, `telegram_label`, `vk_url`, `vk_label`, `github`, `github_label`, `music_url`, `music_label`;
+Общие ключи `[extra]`:
+- владелец: `owner_name_short`, `owner_name_full`, `birth_date`, `birth_date_iso`, `city`, `city2`, `region`, `location_line`, `legacy`, `inn`, `copyright_year`;
+- контакты: `lead_endpoint`, `email`, `telegram`, `telegram_label`, `vk_url`, `vk_label`, `github`, `github_label`, `music_url`, `music_label`;
 - герой: `hero_kicker`, `hero_role`, `hero_lede`, `hero_tagline`, `hero_cta`, `hero_cta_secondary`;
-- секции: `about_kicker`, `about_title`, `about_paragraphs`, `projects_kicker`, `projects_title`, `projects_lede`, `code_kicker`, `code_title`, `code_lede`, `lessons_kicker`, `lessons_title`, `lessons_lede`, `lessons_note`, `music_kicker`, `music_title`, `music_text`, `music_cta`, `contacts_kicker`, `contacts_title`, `contacts_lede`;
-- списки: `knows_about`, `social`.
+- «Кто я и откуда»: `about_title`, `about_paragraphs`, `facts`, `knows_about`;
+- проекты: `projects_kicker`, `projects_title`, `projects_lede`, `projects`;
+- занятия: `lessons_kicker`, `lessons_title`, `lessons_lede`, `lessons_note`, `lessons`;
+- музыка: `music_kicker`, `music_title`, `music_text`, `music_cta`;
+- форма: `request_kicker`, `request_title`, `request_lede`, `request_name`, `request_contact`, `request_message`, `request_consent`, `request_submit`;
+- контакты: `contacts_kicker`, `contacts_title`, `contacts_lede`, `social`.
 
-Массивы таблиц: `[[extra.facts]]` (value, label), `[[extra.projects]]` (title, text), `[[extra.code_projects]]` (title, meta, text, url, link_label), `[[extra.lessons]]` (title, text).
+Массивы таблиц: `[[extra.facts]]`, `[[extra.projects]]`, `[[extra.lessons]]`. Порядок TOML: простые ключи — до массивов таблиц.
 
-`[extra.assets]`: `css`, `favicon`, `og`, `portrait`, `tuning_fork`, `waves`, `waves_marker`, `runes_strip`, `uzory_logo`, `font_heading`, `font_body`.
+## 4. Форма заявки
 
-Порядок TOML: простые ключи и массивы строк — до массивов таблиц.
+```html
+<form method="post" action="/lead.php" accept-charset="UTF-8">
+```
 
-## 4. SEO и разметка
+Поля:
+- hidden `lead_type` = `it`;
+- `name` — required, maxlength 80;
+- `contact` — почта или Telegram, required, maxlength 255;
+- `message` — суть задачи, required, maxlength 2000;
+- `consent` — required checkbox, `value="1"`, согласие на обработку данных для ответа;
+- `website` — honeypot, скрыто от людей, `tabindex="-1"`, `autocomplete="off"`.
 
-- title: `Иван Попов — инженер-программист и преподаватель`;
-- description: `Попов Иван Николаевич — инженер-программист из Тулы. Разработка и поддержка проектов, частные уроки информатики и программирования.`;
-- canonical, OG и Twitter — из `config.base_url` и title/description;
+Ответы — `deploy/regru/lead/thanks.php` / `deploy/regru/lead/error.php`, `noindex,nofollow`.
+Сервер повторно валидирует поля, включая `consent`; защита — honeypot, Origin/Referer allowlist, лимит 3 заявки за 10 минут по HMAC-хэшу IP. Сырой IP не хранится.
+
+## 5. PHP + MySQL на shared-хостинге
+
+Статический сайт не использует фреймворк. Для формы достаточно PHP + MySQL.
+
+- `lead.php` — web-root;
+- `bootstrap.php`, `functions.php`, `cli.php`, `thanks.php`, `error.php` — `$HOME/inpdev-lead/`;
+- `config.php` — `$HOME/inpdev-lead/`, права `600`, не в репозитории; шаблон `config.example.php`;
+- `config.php` не перезаписывается деплоем; создаётся из примера только если отсутствует;
+- БД: таблица `leads`; создать командой `php cli.php migrate`;
+- уведомления: `mail()` и/или Telegram, если настроены; заявка пишется в БД в любом случае.
+
+Подробности — `deploy/regru/lead/README.md`.
+
+## 6. SEO
+
+- title `Иван Попов — инженер-программист и преподаватель`;
+- canonical / og:url — `https://inpdev.ru/`;
 - JSON-LD `@graph`: `WebSite`, `WebPage`, `Person`;
-- `Person`: `name`, `alternateName`, `url`, `image`, `jobTitle`, `description`, `birthDate`, `nationality`, `email`, `address`, `knowsAbout`, `sameAs`, `memberOf` (MusicGroup «Узоры»);
-- sitemap содержит только `/`;
-- `robots.txt` разрешает индексацию и указывает sitemap;
-- CSP: `script-src 'none'`, разрешён только JSON-LD.
+- `Person`: `name`, `alternateName`, `url`, `image`, `jobTitle`, `description`, `birthDate`, `email`, `address`, `knowsAbout`, `sameAs`, `memberOf` (MusicGroup «Узоры»);
+- sitemap — только `/`; robots разрешает индексацию;
+- CSP `script-src 'none'`; `form-action 'self'`; разрешён JSON-LD; JavaScript не используется.
 
-## 5. Сборка и проверка
+## 7. Сборка и проверка
 
 ```sh
 BUILD_UID=$(id -u) BUILD_GID=$(id -g) docker compose --profile build run --rm builder
-docker compose up -d --force-recreate site
+docker compose restart site
 ```
 
 Проверка:
+- `built N files`;
+- HTTP 200 `/`, `/main.css`, `/sitemap.xml`, `/robots.txt`, `/404.html`, `/lead.php GET`;
+- HTTP 404 `/it/`, `/tutoring/`, `/privacy/`; `/lead.php` не 404;
+- `POST /lead.php` с чужим Origin → 403; honeypot → 200 без записи; ошибки формы → 422;
+- `POST /lead.php` с валидными полями → `Заявка принята`; строка в `leads`;
+- один `h1`, без `[ФЕЙК]`, цен, `Примеры кода`;
+- ширина 360/390 px без горизонтального скролла; на 1280 px — двухколоночные герой и «Кто я».
 
-- сборка завершается строкой `built N files`;
-- HTTP 200: `/`, `/main.css`, `/sitemap.xml`, `/robots.txt`, `/404.html`;
-- HTTP 404: `/it/`, `/tutoring/`, `/privacy/`, `/lead.php`;
-- ровно один `h1`, шесть `h2` (секции about/projects/code/lessons/music/contacts), один `main`;
-- нет `[ФЕЙК]`, форм, цен, `lead.php`, «Сайт в стадии разработки»;
-- JSON-LD парсится как JSON и содержит `WebSite`, `WebPage`, `Person`;
-- ширина 360/390 px: `scrollWidth` не больше `innerWidth`, нет элементов за вьюпортом;
-- на 1280 px — двухколоночные герой и «Обо мне», навигация видна; на мобильном — меню `<details>`.
-
-## 6. Публикация
+## 8. Публикация
 
 ```sh
 deploy/regru/sync.sh --dry-run --no-build
 deploy/regru/sync.sh
 ```
 
-`sync.sh` собирает сайт, заливает `public/` по SSH с `--delete`, сохраняет `.well-known`, проверяет основные адреса и 404 на старые разделы. Приёмник заявок и Laravel на хостинг больше не заливаются.
+Скрипт заливает `public/`, `lead.php`, PHP-файлы приёмника и `config.example.php`; `public/` синхронизируется с `--delete`, `.well-known` сохраняется. Старый `lead.php`, если он есть, заменяется заново. Не публиковать `config.php`.

@@ -53,7 +53,7 @@
 | Кнопки | `btn`, `btn-accent`, `btn-outline` |
 | Обо мне | `about-grid`, `about-text`, `profile-card`, `profile-list`, `facts`, `fact`, `chips` |
 | Проекты и занятия | `cards`, `card`, `cards-4`, `cards-3` |
-| Код | `code-list`, `code-card`, `code-meta`, `text-link` |
+| Заявка | `request-form`, `request-form__fields`, `form-field`, `form-field--full`, `form-consent`, `honeypot` |
 | Музыка | `music-card`, `music-logo`, `music-body` |
 | Контакты | `contacts`, `contacts-place` |
 | 404 | `not-found` (body), использует `hero` |

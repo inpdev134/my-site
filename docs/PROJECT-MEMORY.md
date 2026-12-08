@@ -1,10 +1,10 @@
 # Память проекта inpdev.ru
 
-Дата актуализации: 2026-12-06. Сайт переделан в статическую визитку-презентацию. Этот файл — единый контекст для следующих исполнителей. Структура страницы — `docs/SITE-STRUCTURE.md`, оформление — `docs/DESIGN-tokens.md`.
+Дата актуализации: 2026-12-08. Сайт — лаконичная статическая визитка + простая форма заявки. Этот файл — контекст для следующих исполнителей. Структура страницы — `docs/SITE-STRUCTURE.md`, оформление — `docs/DESIGN-tokens.md`.
 
 ## 1. Владелец
 
-Попов Иван Николаевич, 10.07.1985, русский, Тула. Инженер-программист и преподаватель. Самозанятый, ИНН 7116 0913 1960, чек предоставляет.
+Попов Иван Николаевич, 10.07.1985, Тула. Инженер-программист и преподаватель. Самозанятый, ИНН 7116 0913 1960, чек предоставляет.
 
 - Email: `nevermindwano@yandex.ru`
 - Telegram: https://t.me/NevermindWano
@@ -12,117 +12,78 @@
 - GitHub: https://github.com/inpdev134
 - Группа «Узоры»: https://vk.ru/rockuzory
 
-Телефон владельца на сайте не публикуется. Контакты — только почта, Telegram, VK, GitHub.
+Телефон владельца на сайте не публикуется. Контакты — почта, Telegram, VK, GitHub. Отдельно заявку можно оставить формой.
 
 ## 2. Что за сайт
 
-Одна страница-визитка без маркетинга: кто такой, чем занимается, примеры кода, частные уроки, музыка, контакты. Никаких цен, прайсов, кейсов, отзывов, форм заявок, бейджей «сайт в разработке» и пометок `[ФЕЙК]`.
+Одна страница-визитка без маркетинга. **«Делаю проекты и даю частные уроки.»** Без цен, прайсов, кейсов, отзывов, бейджей «сайт в разработке», `[ФЕЙК]`, лишней воды. Раздел «Кто я и откуда». Единственная ссылка на код — GitHub.
 
-Ключевая формулировка: **«Делаю проекты и даю частные уроки.»**
+Адрес: https://inpdev.ru/ . Хостинг — shared reg.ru, nginx, PHP 8.2 CGI + MySQL. Сам сайт — статика; JavaScript отсутствует; CSP `script-src 'none'`. Заявки принимает отдельный `lead.php`, CSP `form-action 'self'`.
 
-Адрес: https://inpdev.ru/ (корень домена). Хостинг — shared reg.ru, nginx. Сайт полностью статический: HTML, CSS, JSON-LD. JavaScript отсутствует, CSP `script-src 'none'`.
+## 3. Форма заявки
 
-## 3. Контент
+- Коротко: `name`, `contact`, `message`, `consent`; hidden `lead_type=it`; honeypot `website`.
+- `contact` — почта или Telegram.
+- `consent` — согласие на обработку данных для ответа; серверная проверка `accepted`-аналогом (`1`, `on`, `yes`, `true`, `y`).
+- `POST /lead.php`; `GET /lead.php` → 303 на `/`.
+- Ответы `thanks.php` / `error.php`.
+- PHP-приёмник `deploy/regru/lead`; в web-root заливается только `lead.php`, остальное — `$HOME/inpdev-lead`.
+- `$HOME/inpdev-lead/config.php` на сервере, `chmod 600`, не в репозитории. `config.example.php` — шаблон. Деплой создаёт `config.php` из примера только если его нет.
+- MySQL `leads`; `php cli.php migrate`. Поля заявки пишутся в БД; уведомления через `mail()` и/или Telegram, если настроены.
+- Защита: Origin/Referer allowlist, honeypot, лимит 3/10 минут по HMAC-хэшу IP; сырой IP не хранится; PDO prepared statements.
 
-Единственный источник — файлы в git:
+## 4. Контент
 
-- `config.toml` — все тексты, контакты, карточки, списки;
-- `content/_index.md` — front matter главной (title, description, template);
-- `templates/base.html` — каркас, шапка, подвал, SEO, CSP;
-- `templates/index.html` — вся страница и JSON-LD;
-- `templates/404.html` — страница 404;
-- `sass/main.scss` — все стили;
-- `static/` — шрифты, изображения, robots.txt.
+Единственный источник — `config.toml` + `content/_index.md`. `templates/base.html`, `templates/index.html`, `templates/404.html`, `sass/main.scss`, `static/`.
 
-MySQL, Filament-админка и Laravel-бэкенд больше **не участвуют** в сборке сайта. Они оставлены в репозитории как архив и запускаются только явно:
+MySQL/Filament/`backend/` старого конвейера **не участвуют** в сборке сайта. Они оставлены как архив. Не возвращать `content_export.py`. Приём формы на shared-хостинге не требует старого backend-контейнера.
 
-```sh
-docker compose --profile legacy up -d
-```
+## 5. Сборка
 
-Историческая схема «MySQL → content_export.py → config.toml» отключена. Не возвращать её без явного решения владельца: она перезапишет новую визитку старым контентом.
-
-## 4. Сборка
-
-Zola 0.23.6 в Docker. Системной Zola нет.
+Zola 0.23.6 в Docker.
 
 ```sh
 cd /home/nevermind/Projects/inpdev134.ru
 BUILD_UID=$(id -u) BUILD_GID=$(id -g) docker compose --profile build run --rm builder
 ```
 
-Скрипт сборки — `deploy/build-site.sh`: очищает `public/`, запускает `zola build`, минифицирует HTML, копирует результат, делает `.gz` и `.br`. При падении сборки `public/` остаётся пустым — сразу исправлять и пересобирать.
+`deploy/build-site.sh`: очистить `public/`, `zola build`, минификация HTML, `.gz`, `.br`. При падении `public/` пуст. После изменения `deploy/build-site.sh` или `deploy/minify_html.py` пересобрать builder. Локально `docker compose restart site`, предпросмотр http://localhost:8100/ .
 
-После изменения `deploy/build-site.sh` или `deploy/minify_html.py` нужно пересобрать образ builder:
-
-```sh
-docker compose --profile build build builder
-```
-
-Локальный предпросмотр: http://localhost:8100/ . Контейнер сайта:
+## 6. Публикация
 
 ```sh
-docker compose up -d --force-recreate site
+deploy/regru/sync.sh --dry-run --no-build
+deploy/regru/sync.sh
 ```
 
-`deploy/nginx.conf` и `deploy/headers.conf` смонтированы в контейнер, пересборка образа сайта для их правок не нужна.
+Каталог `/var/www/u3746102/data/www/inpdev.ru/`. `public/` → web-root, `--delete`, `.well-known` сохраняется. `lead.php`, `bootstrap.php`, `functions.php`, `cli.php`, `thanks.php`, `error.php`, `config.example.php` заливаются; `config.php` не перезаписывается. `deploy/deploy.sh` — архивный VPS-стек, не применять.
 
-## 5. Публикация
+**Проверки:** `/`, `/sitemap.xml`, `/robots.txt`, `/main.css`, `/404.html`, `/lead.php GET` — 200; `GET /lead.php` — 303; `POST` с чужим Origin — 403; `/it/`, `/tutoring/`, `/privacy/` — 404. `/lead.php` не должен быть 404. TLS Let’s Encrypt. HTTP→HTTPS и www→apex — только панель reg.ru. Заголовки безопасности shared-хостинга — панель.
 
-Только `deploy/regru/sync.sh` (rsync по SSH-ключу, `--delete`, защита от пустого `public/`).
+**Осталось на стороне панели reg.ru:** проверить `http→https`, `www→apex`, TLS, заголовки. DNS `AAAA` не должен указывать на недоступный IPv6; нужен только корректный `A`, если IPv6 не подтверждён хостингом.
 
-```sh
-deploy/regru/sync.sh --dry-run --no-build   # репетиция
-deploy/regru/sync.sh                        # сборка + заливка
-```
+## 7. Бэкап перед переделкой
 
-Каталог на хостинге: `/var/www/u3746102/data/www/inpdev.ru/`. Скрипт проверяет `/`, `/sitemap.xml`, `/robots.txt`, `/main.css`, `/404.html` и то, что старые `/it/`, `/tutoring/`, `/privacy/`, `/lead.php` отдают 404. `.well-known` сохраняется.
+- git-тег `backup/pre-vizitka-2026-12-06`; ветка `backup-branch/pre-vizitka-2026-12-06`; старый commit `5983081`;
+- `/home/nevermind/Projects/backups/inpdev134.ru-pre-vizitka-2026-12-06.tar.gz`;
+- `/home/nevermind/Projects/backups/inpdev-db-2026-12-06.sql`;
+- `/home/nevermind/Projects/backups/public-pre-vizitka-2026-12-06/`.
 
-`deploy/deploy.sh` — старый VPS-стек (docker + certbot), для хостинга не применять.
-
-Первый деплой новой визитки выполнен 2026-12-06. Проверки прошли: `/`, `/sitemap.xml`, `/robots.txt`, `/main.css`, `/404.html` — 200; `/it/`, `/tutoring/`, `/privacy/`, `/lead.php` — 404. TLS-сертификат доверенный, срок — около 85 дней.
-
-Осталось на стороне панели reg.ru (из SSH не настраивается): `http://inpdev.ru/` и `https://www.inpdev.ru/` сейчас отдают 200 вместо редиректа на `https://inpdev.ru/`; HTTP→HTTPS и www→apex нужно включить в панели. Заголовки безопасности (CSP и др.) на shared-хостинге тоже задаются панелью, локальный `deploy/headers.conf` на прод не попадает.
-
-## 6. Бэкап перед переделкой
-
-Создан 2026-12-06:
-
-- git-тег и ветка `backup/pre-vizitka-2026-12-06` (старое состояние `master`);
-- `/home/nevermind/Projects/backups/inpdev134.ru-pre-vizitka-2026-12-06.tar.gz` — весь каталог, включая `.git` и `public/` (без root-овых `deploy/letsencrypt` и `deploy/certs`);
-- `/home/nevermind/Projects/backups/inpdev-db-2026-12-06.sql` — дамп MySQL `inpdev`;
-- `/home/nevermind/Projects/backups/public-pre-vizitka-2026-12-06/` — старая сборка.
-
-Новая работа ведётся в ветке `new-site`.
-
-## 7. Что удалено из старого сайта
-
-- разделы `/it/`, `/tutoring/` и страницы услуг;
-- цены, кейсы/«примеры задач», FAQ;
-- формы заявок и приёмник `lead.php`;
-- страница `/privacy/` (персональные данные через формы больше не собираются);
-- бейдж «Сайт в стадии разработки» и сноски `[ФЕЙК]`;
-- маркетинговые тексты и CTA;
-- админка и MySQL из конвейера сборки.
-
-Старые файлы доступны в бэкапе и в ветке `backup/pre-vizitka-2026-12-06`.
+Архив tar не включает root-овые `deploy/letsencrypt` и `deploy/certs`. Текущая ветка `master`.
 
 ## 8. Факты для текстов
 
-- 26 лет в IT: от настройки сетей и «эникея» до микросервисов, CRM, ERP, собственной платформы.
-- Работал в «Тулателекоме»; 11 лет — звукорежиссёр в городском культурно-досуговом центре Тулы.
-- 2018–2020 — фриланс: Laravel, WordPress, Vue/Nuxt, парсеры, LEMP.
-- С 2020 — собственная платформа: мультитенантность, PostgreSQL + ClickHouse, DB-first.
-- Учился в ТулГУ на «физике металлов» (не окончил — не писать «окончил»).
-- Стек: PHP/Laravel, PostgreSQL/MySQL, SQL, Docker, Nginx, Linux, Redis, ClickHouse, Python, C#, Rust.
-- Публичные проекты: `site-backend` (Laravel 11, PHP 8.4, мультидоменный бэкенд), `mmos` (Python, LangGraph, FastAPI, Celery, Tauri/Svelte/Rust), этот сайт (Zola, SCSS, Docker).
+- 26 лет в IT; от настройки сетей и «эникея» до бэкенда, баз данных и серверов.
+- PHP, PostgreSQL/MySQL, SQL, Docker, Nginx, Linux, Redis, ClickHouse, Python, C#; **не сводить всё к одному фреймворку**; можно писать свои фреймворки.
+- Для занятий: школьники 9–11 классов, студенты 1–2 курса, взрослые; информатика, программирование, алгоритмы, базы данных; ЕГЭ/ОГЭ; онлайн, Тула, Новомосковск; занятие 60 минут; стоимость по запросу.
+- Музыка: группа «Узоры», Тула.
 
 ## 9. Правила правки
 
-- Не добавлять цены, отзывы, рейтинги, клиентов, кейсы и «фейковые» примеры.
-- Не добавлять JavaScript, счётчики и сторонние скрипты без обновления CSP и политики.
+- Не добавлять цены, отзывы, рейтинги, клиентов, кейсы, `[ФЕЙК]`, маркетинг.
 - Не публиковать телефон владельца.
-- Имя в текстах — в именительном падеже: Tera не склоняет.
-- Не писать «окончил ТулГУ»: образование неоконченное.
-- Не возвращать `content_export.py` и MySQL в сборку.
-- После правок собирать сайт и проверять HTTP локально до заливки.
+- Не привязывать сайт к одному фреймворку; наличие архивного `backend/` не влияет на сборку визитки.
+- Не добавлять JavaScript, сторонние скрипты, аналитику без CSP и согласия.
+- Не писать «окончил ТулГУ»; образование неоконченное.
+- Имя в именительном падеже.
+- После правок собирать, проверять локально, заливать `sync.sh`.

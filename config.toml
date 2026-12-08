@@ -12,7 +12,6 @@ owner_name_short = "Иван Попов"
 owner_name_full = "Попов Иван Николаевич"
 birth_date = "10 июля 1985 года"
 birth_date_iso = "1985-07-10"
-nationality = "Русский"
 city = "Тула"
 city2 = "Новомосковск"
 region = "Тульская область"
@@ -20,6 +19,7 @@ location_line = "Тула, Новомосковск, онлайн"
 legacy = "Самозанятый"
 inn = "7116 0913 1960"
 copyright_year = "2026"
+lead_endpoint = "/lead.php"
 email = "nevermindwano@yandex.ru"
 telegram = "https://t.me/NevermindWano"
 telegram_label = "@NevermindWano"
@@ -37,10 +37,9 @@ hero_tagline = "Делаю проекты и даю частные уроки."
 hero_cta = "Написать"
 hero_cta_secondary = "Смотреть проекты"
 
-about_kicker = "Кто я"
-about_title = "Обо мне"
+about_title = "Кто я и откуда"
 about_paragraphs = [
-  "Попов Иван Николаевич, 10.07.1985, русский. Живу в Туле.",
+  "Попов Иван Николаевич, 10.07.1985. Живу в Туле.",
   "26 лет в IT. От настройки сетей и «эникея» до бэкенда, баз данных и серверов. Самозанятый, чек предоставляю.",
   "Играю в рок-группе «Узоры»."
 ]
@@ -49,9 +48,6 @@ projects_kicker = "Чем занимаюсь"
 projects_title = "Проекты"
 projects_lede = "Бэкенд, базы данных, серверы, деплой, интеграции. Разберу задачу и доведу до результата."
 
-code_kicker = "Открытый код"
-code_title = "Примеры кода"
-code_lede = "Публичные репозитории."
 
 lessons_kicker = "Частные уроки"
 lessons_title = "Занятия"
@@ -63,11 +59,20 @@ music_title = "Музыка"
 music_text = "Группа «Узоры», Тула."
 music_cta = "Слушать и смотреть"
 
+request_kicker = "Заявка"
+request_title = "Оставить заявку"
+request_lede = "Коротко опишите задачу. Отвечу на почту или в мессенджер."
+request_name = "Имя"
+request_contact = "Почта или Telegram"
+request_message = "Что нужно"
+request_consent = "Согласие на обработку данных для ответа"
+request_submit = "Отправить"
+
 contacts_kicker = "Связаться"
 contacts_title = "Контакты"
 contacts_lede = "Telegram, почта, VK, GitHub. Отвечаю в течение дня."
 
-knows_about = ["PHP", "Laravel", "PostgreSQL", "MySQL", "SQL", "Docker", "Nginx", "Linux", "Redis", "Python", "C#", "бэкенд-разработка", "информатика", "программирование"]
+knows_about = ["PHP", "свои фреймворки", "PostgreSQL", "MySQL", "SQL", "Docker", "Nginx", "Linux", "Redis", "Python", "C#", "бэкенд-разработка", "информатика", "программирование"]
 social = ["https://github.com/inpdev134", "https://vk.ru/nevermind_wano", "https://t.me/NevermindWano", "https://vk.ru/rockuzory"]
 
 [extra.assets]
@@ -97,7 +102,7 @@ label = "и онлайн"
 
 [[extra.projects]]
 title = "Бэкенд и API"
-text = "Laravel, PHP, интеграции, автоматизация."
+text = "PHP, свои фреймворки, интеграции, автоматизация."
 
 [[extra.projects]]
 title = "Базы данных"
@@ -111,26 +116,6 @@ text = "Docker, Nginx, Linux, CI/CD, мониторинг."
 title = "Разбор и переделка"
 text = "Аудит, инциденты, технический долг, проекты после нейросетей."
 
-[[extra.code_projects]]
-title = "site-backend"
-meta = "Laravel 11 · PHP 8.4"
-text = "Мультидоменный бэкенд: каталог, фиды, заявки, CRM, мониторинг."
-url = "https://github.com/inpdev134/site-backend"
-link_label = "Репозиторий"
-
-[[extra.code_projects]]
-title = "mmos"
-meta = "Python · LangGraph · FastAPI · Tauri"
-text = "Оркестрация запросов между локальными и облачными моделями."
-url = "https://github.com/inpdev134/mmos"
-link_label = "Репозиторий"
-
-[[extra.code_projects]]
-title = "Этот сайт"
-meta = "Zola · SCSS · Docker"
-text = "Статическая визитка без JavaScript."
-url = "https://github.com/inpdev134/my-site"
-link_label = "Репозиторий"
 
 [[extra.lessons]]
 title = "Школьникам 9–11 классов"
