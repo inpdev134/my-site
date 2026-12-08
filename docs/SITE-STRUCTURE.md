@@ -34,7 +34,7 @@
 Общие ключи `[extra]`:
 - владелец: `owner_name_short`, `owner_name_full`, `birth_date`, `birth_date_iso`, `city`, `city2`, `region`, `location_line`, `legacy`, `inn`, `copyright_year`;
 - контакты: `lead_endpoint`, `email`, `telegram`, `telegram_label`, `vk_url`, `vk_label`, `max_url`, `max_channel_url`, `github`, `github_label`, `music_url`, `music_label`;
-- герой: `hero_kicker`, `hero_role`, `hero_lede`, `hero_tagline`, `hero_cta`, `hero_cta_secondary`;
+- герой: `hero_kicker`, `hero_role`, `hero_tagline`, `hero_cta`, `hero_cta_secondary`;
 - «Кто я и откуда»: `about_title`, `about_paragraphs`, `facts`, `knows_about`;
 - проекты: `projects_kicker`, `projects_title`, `projects_lede`, `projects`;
 - занятия: `lessons_kicker`, `lessons_title`, `lessons_lede`, `lessons_note`, `lessons`;
