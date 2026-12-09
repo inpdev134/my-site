@@ -49,7 +49,7 @@
 | Бренд | `brand`, `brand-mark`, `brand-dot` |
 | Навигация | `nav`, `mobile-menu`, `mobile-menu-panel` |
 | Секция | `section`, `section-tight`, `section--surface`, `kicker`, `section-lede`, `section-foot` |
-| Герой | `hero`, `hero-grid`, `hero-copy`, `hero-role`, `hero-lede`, `hero-tagline`, `hero-actions`, `hero-photo` |
+| Герой | `hero`, `hero-grid`, `hero-copy`, `hero-role`, `hero-lede` `hero-actions`, `hero-photo` |
 | Кнопки | `btn`, `btn-accent`, `btn-outline` |
 | Обо мне | `about-grid`, `about-text`, `profile-card`, `profile-list`, `facts`, `fact`, `chips` |
 | Проекты и занятия | `cards`, `card`, `cards-4`, `cards-3` |

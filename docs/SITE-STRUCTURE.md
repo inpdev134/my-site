@@ -16,7 +16,7 @@
 
 ## 2. Секции
 
-1. `#top` — герой: имя, роль, лид, фраза «Делаю проекты и даю частные уроки», кнопки, фото.
+1. `#top` — герой: имя, роль, кнопка заявки, фото.
 2. `#about` — **«Кто я и откуда»**: краткая биография, дата рождения, город, статус, факты, технологии.
 3. `#projects` — **«Проекты»**: 4 короткие карточки.
 4. `#lessons` — **«Занятия»**: 3 карточки аудиторий, формат, запись.
@@ -34,7 +34,7 @@
 Общие ключи `[extra]`:
 - владелец: `owner_name_short`, `owner_name_full`, `birth_date`, `birth_date_iso`, `city`, `city2`, `region`, `location_line`, `legacy`, `inn`, `copyright_year`;
 - контакты: `lead_endpoint`, `email`, `telegram`, `telegram_label`, `vk_url`, `vk_label`, `max_url`, `max_channel_url`, `github`, `github_label`, `music_url`, `music_label`;
-- герой: `hero_kicker`, `hero_role`, `hero_tagline`, `hero_cta`, `hero_cta_secondary`;
+- герой: `hero_kicker`, `hero_role`, `hero_cta`;
 - «Кто я и откуда»: `about_title`, `about_paragraphs`, `facts`, `knows_about`;
 - проекты: `projects_kicker`, `projects_title`, `projects_lede`, `projects`;
 - занятия: `lessons_kicker`, `lessons_title`, `lessons_lede`, `lessons_note`, `lessons`;
