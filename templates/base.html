@@ -25,10 +25,11 @@
   <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
   <meta name="twitter:image" content="{{ config.base_url }}img/og.jpg">
   <meta name="twitter:image:alt" content="Иван Попов — инженер-программист">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; form-action 'self'">
   <link rel="preload" href="{{ config.extra.assets.font_heading }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ config.extra.assets.font_body }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ config.extra.assets.css }}">
+  <script src="/js/form-loader.js" defer></script>
   {% block head_extra %}{% endblock head_extra %}
 </head>
 <body class="{% block body_class %}{% endblock body_class %}">

@@ -77,12 +77,12 @@ function inpdev_validate(array $data): array
     }
 
     $service = $data['service'] ?? null;
-    if ($service !== null && $service !== '' && mb_strlen($service) > 120) {
+    if ($service !== null && $service !== '' && (!is_string($service) || mb_strlen($service) > 120)) {
         $errors[] = 'Поле «услуга» слишком длинное.';
     }
 
     $audience = $data['audience'] ?? null;
-    if ($audience !== null && $audience !== '' && mb_strlen($audience) > 120) {
+    if ($audience !== null && $audience !== '' && (!is_string($audience) || mb_strlen($audience) > 120)) {
         $errors[] = 'Поле «кто учится» слишком длинное.';
     }
 
@@ -179,6 +179,7 @@ function inpdev_notify(array $lead): void
         'Услуга: '.($lead['service'] ?: 'не указана'),
         $lead['audience'] ? 'Кто учится: '.$lead['audience'] : null,
         $lead['format'] ? 'Формат: '.$lead['format'] : null,
+        inpdev_contact_type((string) $lead['contact']) === 'phone' ? 'Перезвонить по телефону: '.(($lead['recall'] ?? false) ? 'да' : 'нет') : null,
         'Сообщение: '.$lead['message'],
         'Время: '.date('d.m.Y H:i'),
     ]);
@@ -218,13 +219,55 @@ function inpdev_notify(array $lead): void
     }
 }
 
-function inpdev_store(array $validated, string $ipHash, string $source, string $userAgent): void
+function inpdev_find_matching_lead(array $validated, string $ipHash, string $source, string $userAgent): ?int
+{
+    $pdo = INPDEV_PDO;
+    $stmt = $pdo->prepare(
+        "SELECT `id` FROM `leads`
+         WHERE `lead_type` = ?
+           AND `name` = ?
+           AND `contact` = ?
+           AND `message` = ?
+           AND `ip_hash` = ?
+           AND `source` = ?
+           AND `user_agent` = ?
+           AND COALESCE(`service`, '') = COALESCE(?, '')
+           AND COALESCE(`audience`, '') = COALESCE(?, '')
+           AND COALESCE(`format`, '') = COALESCE(?, '')
+         ORDER BY `id` DESC
+         LIMIT 1"
+    );
+    $stmt->execute([
+        $validated['lead_type'],
+        $validated['name'],
+        $validated['contact'],
+        $validated['message'],
+        $ipHash,
+        $source,
+        $userAgent,
+        $validated['service'] ?? null,
+        $validated['audience'] ?? null,
+        $validated['format'] ?? null,
+    ]);
+
+    $id = $stmt->fetchColumn();
+    return $id === false ? null : (int) $id;
+}
+
+function inpdev_set_recall(int $leadId, bool $recall): void
+{
+    $pdo = INPDEV_PDO;
+    $stmt = $pdo->prepare('UPDATE `leads` SET `recall` = ? WHERE `id` = ?');
+    $stmt->execute([$recall ? 1 : 0, $leadId]);
+}
+
+function inpdev_store(array $validated, string $ipHash, string $source, string $userAgent, bool $recall = false): void
 {
     $pdo = INPDEV_PDO;
     $stmt = $pdo->prepare(
         'INSERT INTO `leads`
-         (`lead_type`,`name`,`contact`,`service`,`audience`,`format`,`message`,`source`,`user_agent`,`ip_hash`)
-         VALUES (?,?,?,?,?,?,?,?,?,?)'
+         (`lead_type`,`name`,`contact`,`service`,`audience`,`format`,`message`,`recall`,`source`,`user_agent`,`ip_hash`)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?)'
     );
     $stmt->execute([
         $validated['lead_type'],
@@ -234,6 +277,7 @@ function inpdev_store(array $validated, string $ipHash, string $source, string $
         $validated['audience'] ?? null,
         $validated['format'] ?? null,
         $validated['message'],
+        $recall ? 1 : 0,
         $source,
         $userAgent,
         $ipHash,

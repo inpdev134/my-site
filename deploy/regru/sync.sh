@@ -55,6 +55,9 @@ fi
 rsync -lptz --itemize-changes \
   -e "ssh $SSH_OPTS" deploy/regru/lead/lead.php "${HOST}:${REMOTE}/lead.php" $DRY
 
+rsync -lptz --itemize-changes \
+  -e "ssh $SSH_OPTS" deploy/regru/lead/recall.php "${HOST}:${REMOTE}/recall.php" $DRY
+
 for f in bootstrap.php functions.php cli.php thanks.php error.php; do
   rsync -lptz --itemize-changes \
     -e "ssh $SSH_OPTS" "deploy/regru/lead/$f" "${HOST}:${LEAD_DIR}/$f" $DRY

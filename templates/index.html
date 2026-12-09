@@ -168,7 +168,7 @@
     <h2 id="request-title">{{ config.extra.request_title }}</h2>
     <p class="section-lede">{{ config.extra.request_lede }}</p>
 
-    <form class="request-form" method="post" action="{{ config.extra.lead_endpoint }}" accept-charset="UTF-8">
+    <form class="request-form" method="post" action="{{ config.extra.lead_endpoint }}" accept-charset="UTF-8" data-recall-endpoint="/recall.php">
       <input type="hidden" name="lead_type" value="it">
 
       <div class="request-form__fields">

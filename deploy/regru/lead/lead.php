@@ -58,8 +58,16 @@ $validated = [
     'message' => trim($_POST['message'] ?? ''),
 ];
 
-inpdev_store($validated, $ipHash, $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
-inpdev_notify($validated);
+$recall = in_array($_POST['recall'] ?? null, ['1', 'on', 'yes', 'true', 'y'], true);
+
+inpdev_store($validated, $ipHash, $_SERVER['HTTP_REFERER'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '', $recall);
+
+$notifyLead = $validated;
+$notifyLead['recall'] = $recall;
+inpdev_notify($notifyLead);
 
 $contactType = inpdev_contact_type($validated['contact']);
-inpdev_response(200, inpdev_render($home . '/inpdev-lead/thanks.php', ['contactType' => $contactType]));
+inpdev_response(200, inpdev_render(
+    $home . '/inpdev-lead/thanks.php',
+    ['contactType' => $contactType, 'recall' => $recall]
+));

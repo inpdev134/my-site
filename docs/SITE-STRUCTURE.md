@@ -47,7 +47,7 @@
 ## 4. Форма заявки
 
 ```html
-<form method="post" action="/lead.php" accept-charset="UTF-8">
+<form method="post" action="/lead.php" accept-charset="UTF-8" data-recall-endpoint="/recall.php">
 ```
 
 Поля:
@@ -58,20 +58,23 @@
 - `consent` — required checkbox, `value="1"`, согласие на обработку данных для ответа;
 - `website` — honeypot, скрыто от людей, `tabindex="-1"`, `autocomplete="off"`.
 
-Ответы — `deploy/regru/lead/thanks.php` / `deploy/regru/lead/error.php`, `noindex,nofollow`.
+**JS + AJAX.** На первое `submit` лениво загружается `/js/form-loader.js`, затем `/js/request-form.js`. `form-loader` снимает `FormData` в момент нажатия кнопки `Отправить`. `request-form` отправляет `fetch POST /recall.php`. Без JS работает обычная отправка в `/lead.php`.
 
-После отправки ответ зависит от контакта:
-- телефон → `Поступит звонок с номера +7 (915) ***-**-91`;
-- почта или Telegram → мои почта, Telegram, MAX; без номера телефона;
+**Ответы.** AJAX — JSON; no-JS — `thanks.php` / `error.php`, `noindex,nofollow`. После отправки:
+- **телефон** + `recall=1` → `Поступит звонок с номера +7 (915) ***-**-91`;
+- **телефон** + `recall=0` → заявка принята без перезвона;
+- **почта или Telegram** → мои почта, Telegram, MAX; без номера телефона;
 - остальные контакты → мои контакты без номера телефона.
 
-Сервер повторно валидирует поля, включая `consent`; защита — honeypot, Origin/Referer allowlist, лимит 3 заявки за 10 минут по HMAC-хэшу IP. Сырой IP не хранится.
+**Телефон + всплывашка.** Если `inpdev_contact_type(contact) === phone` и `recall` ещё не передан, `/recall.php` возвращает `needsRecall`. JS показывает `<dialog>`: `Хотите, чтобы я перезвонил по этому номеру?`, кнопки `Перезвонить` / `Отмена`. Согласие выражается нажатием кнопки; доступна отмена (`Отмена`, `cancel`, `Escape`). Второй AJAX-запрос повторяет все исходные поля + `recall=1` или `recall=0`. Отмена перезвона не отменяет саму заявку. `recall` — bool в MySQL `leads.recall`.
+
+Сервер повторно валидирует поля, включая `consent`; защита — honeypot, Origin/Referer allowlist, лимит 3 заявки за 10 минут по HMAC-хэшу IP. Сырой IP не хранится. `/recall.php` проверяет совпадение с уже существующей заявкой и обновляет `recall`, не создавая дубль; иначе сохраняет новую заявку.
 
 ## 5. PHP + MySQL на shared-хостинге
 
 Для формы достаточно PHP + MySQL.
 
-- `lead.php` — web-root;
+- `lead.php`, `recall.php` — web-root;
 - `bootstrap.php`, `functions.php`, `cli.php`, `thanks.php`, `error.php` — `$HOME/inpdev-lead/`;
 - `config.php` — `$HOME/inpdev-lead/`, права `600`, не в репозитории; шаблон `config.example.php`;
 - `config.php` не перезаписывается деплоем; создаётся из примера только если отсутствует;
@@ -87,7 +90,7 @@
 - JSON-LD `@graph`: `WebSite`, `WebPage`, `Person`;
 - `Person`: `name`, `alternateName`, `url`, `image`, `jobTitle`, `description`, `birthDate`, `email`, `address`, `knowsAbout`, `sameAs`, `memberOf` (MusicGroup «Узоры»);
 - sitemap — только `/`; robots разрешает индексацию;
-- CSP `script-src 'none'`; `form-action 'self'`; разрешён JSON-LD; JavaScript не используется.
+- CSP `script-src 'self'`; `form-action 'self'`; JSON-LD + собственный локальный JS; без inline-скриптов и сторонних библиотек.
 
 ## 7. Сборка и проверка
 

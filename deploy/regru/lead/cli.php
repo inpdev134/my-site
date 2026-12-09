@@ -28,6 +28,7 @@ switch ($command) {
                 `audience` varchar(120) DEFAULT NULL,
                 `format` varchar(16) DEFAULT NULL,
                 `message` text NOT NULL,
+                `recall` tinyint(1) NOT NULL DEFAULT 0,
                 `source` varchar(255) DEFAULT NULL,
                 `user_agent` varchar(255) DEFAULT NULL,
                 `ip_hash` char(64) NOT NULL,
@@ -38,6 +39,10 @@ switch ($command) {
                 KEY `leads_lead_type` (`lead_type`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         ");
+        $recallColumn = $pdo->query("SHOW COLUMNS FROM `leads` LIKE 'recall'")->fetch();
+        if (!$recallColumn) {
+            $pdo->exec("ALTER TABLE `leads` ADD COLUMN `recall` tinyint(1) NOT NULL DEFAULT 0 AFTER `message`");
+        }
         echo "leads table ensured\n";
         break;
 

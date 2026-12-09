@@ -13,9 +13,14 @@
     <p>Спасибо. Я посмотрю сообщение и отвечу.</p>
 
     <?php $contactType = $contactType ?? 'unknown'; ?>
+    <?php $recall = $recall ?? false; ?>
 
     <?php if ($contactType === 'phone'): ?>
-      <p class="call-notice" role="status">Поступит звонок с номера +7 (915) ***-**-91</p>
+      <?php if ($recall): ?>
+        <p class="call-notice" role="status">Поступит звонок с номера +7 (915) ***-**-91</p>
+      <?php else: ?>
+        <p role="status">Заявка принята. Звонить не буду.</p>
+      <?php endif; ?>
     <?php else: ?>
       <p>Мои контакты, если удобно написать напрямую:</p>
       <ul class="contacts">
